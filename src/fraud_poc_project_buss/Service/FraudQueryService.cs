@@ -13,7 +13,7 @@ namespace fraud_poc_project_buss.Service
         }
 
         public async Task<IEnumerable<FraudEventRecord>> QueryEventsAsync(FraudQueryDto query)
-            => await _repository.QueryFraudEventsAsync(query, false).ConfigureAwait(false);
+            => await _repository.QueryFraudEventsAsync(query).ConfigureAwait(false);
 
         public async Task<IReadOnlyList<FraudRuleSetRecord>?> GetRuleResultsAsync(long fraudEventId)
         {

@@ -54,7 +54,10 @@ namespace fraud_poc_project_buss
                 RuleCode = RuleCode,
                 RuleDescription = RuleDescription,
                 IsTriggered = triggered,
-                ScoreContribution = triggered ? _scoreContribution : 0m
+                ScoreContribution = triggered ? _scoreContribution : 0m,
+                Evidence = triggered
+                    ? $"{history!.RecentCount + 1} transactions within {_windowMinutes} minute(s), limit {_maxTransactions}"
+                    : null
             };
         }
 
@@ -109,7 +112,11 @@ namespace fraud_poc_project_buss
                 RuleCode = RuleCode,
                 RuleDescription = RuleDescription,
                 IsTriggered = triggered,
-                ScoreContribution = triggered ? _scoreContribution : 0m
+                ScoreContribution = triggered ? _scoreContribution : 0m,
+                Evidence = triggered
+                    // Invariant culture, so the stored explanation reads the same on every server
+                    ? FormattableString.Invariant($"Amount {Math.Abs(tx.Amount):N2} is above {_multiplier:N1} times the average of {history!.AverageAmount:N2} over {history.BaselineCount} earlier transaction(s)")
+                    : null
             };
         }
 

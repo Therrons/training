@@ -93,10 +93,11 @@ externalSecrets:
   k8sSecretName: fraud-poc-api-secrets
   # Map of keys to pull from AWS; change "remoteKey" to the actual AWS secret name or SSM path.
   data:
-    - secretKey: DB_Id
+    # secretKey names must match the env var names the app reads (DB_USERNAME / DB_PASSWORD)
+    - secretKey: DB_USERNAME
       remoteRef:
         key: /fraud-poc-api/dev/db/id
-    - secretKey: DB_Secret
+    - secretKey: DB_PASSWORD
       remoteRef:
         key: /fraud-poc-api/dev/db/secret
 

@@ -78,6 +78,22 @@ namespace fraud_poc_project_buss.Tests.FraudRules
         }
 
         [Fact]
+        public void Evaluate_WhenTriggered_ExplainsTheComparisonInEvidence()
+        {
+            var result = CreateRule().Evaluate(WithAmount(6000m), new CustomerHistory(0, 20, 1000m));
+
+            result.Evidence.Should().Be("Amount 6,000.00 is above 5.0 times the average of 1,000.00 over 20 earlier transaction(s)");
+        }
+
+        [Fact]
+        public void Evaluate_WhenNotTriggered_HasNoEvidence()
+        {
+            var result = CreateRule().Evaluate(WithAmount(100m), new CustomerHistory(0, 20, 1000m));
+
+            result.Evidence.Should().BeNull();
+        }
+
+        [Fact]
         public void Evaluate_WhenDisabled_NeverTriggers()
         {
             var rule = CreateRule(enabled: false);

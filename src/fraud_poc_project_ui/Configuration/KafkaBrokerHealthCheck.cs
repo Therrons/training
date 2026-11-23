@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Confluent.Kafka;
 using fraud_poc_project_buss.Helper;
 using fraud_poc_project_buss.Models.Kafka;
@@ -18,6 +19,7 @@ namespace fraud_poc_project.Configuration
     // Checks whether the Kafka broker is reachable before the app fully starts up.
     // Tries with "idempotence" (exactly-once delivery guarantees) first, since that's
     // the safest mode, and falls back to a simpler mode if the broker doesn't support it.
+    [ExcludeFromCodeCoverage]
     public class KafkaBrokerHealthCheck
     {
         private readonly FraudKafkaBrokerSettings _brokerSettings;

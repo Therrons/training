@@ -30,26 +30,34 @@ $$;
 
 /**================================**=================================================**/
 -- sp_insert_fraud_rule_result - one rule result per (event, rule). Re-saving overwrites.
+-- The parameter list changes, so the previous overload is dropped first.
 /**================================**=================================================**/
+DROP PROCEDURE IF EXISTS "${Schema}".sp_insert_fraud_rule_result(bigint, varchar, varchar, boolean, numeric);
+
 CREATE OR REPLACE PROCEDURE "${Schema}".sp_insert_fraud_rule_result(
     IN p_fraud_event_id     bigint,
     IN p_rule_code          varchar(100),
     IN p_rule_description   varchar(500),
     IN p_is_triggered       boolean,
-    IN p_score_contribution numeric(5,2)
+    IN p_score_contribution numeric(5,2),
+    IN p_evidence           text
 )
 LANGUAGE 'plpgsql'
 AS $BODY$
 BEGIN
     INSERT INTO "${Schema}".fraud_rule_result (
-        fraud_event_id, rule_code, rule_description, is_triggered, score_contribution
+        fraud_event_id, rule_code, rule_description, is_triggered, score_contribution, evidence
     )
     VALUES (
-        p_fraud_event_id, p_rule_code, p_rule_description, p_is_triggered, p_score_contribution
+        p_fraud_event_id, p_rule_code, p_rule_description, p_is_triggered, p_score_contribution, p_evidence
     )
     ON CONFLICT (fraud_event_id, rule_code) DO UPDATE SET
         rule_description   = EXCLUDED.rule_description,
         is_triggered       = EXCLUDED.is_triggered,
-        score_contribution = EXCLUDED.score_contribution;
+        score_contribution = EXCLUDED.score_contribution,
+        evidence           = EXCLUDED.evidence;
 END;
 $BODY$;
+
+ALTER PROCEDURE "${Schema}".sp_insert_fraud_rule_result(bigint, varchar, varchar, boolean, numeric, text)
+    OWNER TO "${db_user}";

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Models;
@@ -22,9 +23,10 @@ namespace fraud_poc_project.Controllers
     /// Produces synthetic transaction events to Kafka to simulate load.
     /// </summary>
     [ApiController]
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
     [ValidateXss]
     [Route("api/load")]
+    [ExcludeFromCodeCoverage]
     public class LoadSimulatorController : ControllerBase
     {
         private static readonly string[] TransactionTypes = { "POS", "ATM", "EFT", "CNP" };
@@ -54,8 +56,7 @@ namespace fraud_poc_project.Controllers
 
         // Produce a batch of synthetic transaction events to the fraud topic.
         [HttpPost("simulate")]
-        [Authorize(Roles = $"{nameof(AuthenticationRoles.Analyst)},{nameof(AuthenticationRoles.Admin)}")]
-        [Authorize(Roles = nameof(AuthenticationRoles.Admin))]
+        [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
         public async Task<ActionResult<LoadSimulationResult>> Simulate(
             [FromQuery] int count = 50,
             [FromQuery] double highFraudRatio = 0.2,

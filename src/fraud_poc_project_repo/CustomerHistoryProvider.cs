@@ -10,13 +10,13 @@ namespace fraud_poc_project_repo
     public class CustomerHistoryProvider : ICustomerHistoryProvider
     {
         private readonly string _connectionString;
-        private readonly string _schema;
+        private readonly string _quotedSchema;
         private readonly ILogger<CustomerHistoryProvider> _logger;
 
         public CustomerHistoryProvider(string connectionString, string schema, ILogger<CustomerHistoryProvider> logger)
         {
             _connectionString = connectionString;
-            _schema = schema;
+            _quotedSchema = SchemaName.Quote(SchemaName.Validate(schema));
             _logger = logger;
         }
 
@@ -38,7 +38,7 @@ namespace fraud_poc_project_repo
                     $"COUNT(*) FILTER (WHERE transaction_time >= @velocity_from) AS recent_count, " +
                     $"COUNT(*) AS baseline_count, " +
                     $"COALESCE(AVG(ABS(amount)), 0) AS average_amount " +
-                    $"FROM \"{_schema}\".fraud_event " +
+                    $"FROM {_quotedSchema}.fraud_event " +
                     $"WHERE customer_id = @customer_id " +
                     $"AND transaction_id <> @transaction_id " +
                     $"AND transaction_time < @transaction_time " +

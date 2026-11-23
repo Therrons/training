@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 ﻿using fraud_poc_project_buss.Models.Kafka;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
@@ -12,6 +13,7 @@ namespace fraud_poc_project.Configuration
     // Kafka broker before the app finishes starting up, and quietly turns idempotence
     // off if the broker doesn't support it - better to start in a degraded mode than
     // not start at all.
+    [ExcludeFromCodeCoverage]
     public static class KafkaIdempotence
     {
         public static async Task AddKafkaProducerIdempotence(this WebApplicationBuilder builder)

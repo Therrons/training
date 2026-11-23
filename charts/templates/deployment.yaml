@@ -18,10 +18,23 @@ spec:
         {{- include "fraud-poc-api.labels" . | nindent 8 }}
     spec:
       serviceAccountName: {{ .Values.serviceAccount.name }}
+      # Must match the non-root UID/GID in the Dockerfile (appuser = 10001)
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: api
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           ports:
             - containerPort: {{ .Values.containerPort }}
               name: http
@@ -51,11 +64,12 @@ spec:
             - name: DB_NAME
               value: {{ .Values.env.DB_NAME | quote }}
             {{- end }}
-            {{- if .Values.env.DB_USERNAME }}
+            # Plaintext DB credentials are only used when external secrets are off
+            {{- if and .Values.env.DB_USERNAME (not (and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName)) }}
             - name: DB_USERNAME
               value: {{ .Values.env.DB_USERNAME | quote }}
             {{- end }}
-            {{- if .Values.env.DB_PASSWORD }}
+            {{- if and .Values.env.DB_PASSWORD (not (and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName)) }}
             - name: DB_PASSWORD
               value: {{ .Values.env.DB_PASSWORD | quote }}
             {{- end }}
@@ -77,16 +91,16 @@ spec:
               value: {{ .Values.env.API_PASSWORD | quote }}
             {{- end }}
             {{- if and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName }}
-            - name: DB_Id
+            - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.externalSecrets.k8sSecretName }}
-                  key: DB_Id
-            - name: DB_Secret
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.externalSecrets.k8sSecretName }}
-                  key: DB_Secret
+                  key: DB_PASSWORD
             {{- end }}
           readinessProbe:
             httpGet:

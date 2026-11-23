@@ -251,37 +251,37 @@ namespace fraud_poc_project.Tests.Controllers
         }
 
         [Fact]
-        public void Login_WhenServiceReportsMissingCredentials_ReturnsBadRequest()
+        public async Task Login_WhenServiceReportsMissingCredentials_ReturnsBadRequest()
         {
             _mockLoginService
-                .Setup(s => s.Login(null, null))
-                .Returns(new LoginResult { Outcome = LoginOutcome.MissingCredentials });
+                .Setup(s => s.LoginAsync(null, null, It.IsAny<string?>()))
+                .ReturnsAsync(new LoginResult { Outcome = LoginOutcome.MissingCredentials });
 
-            var result = _controller.Login(new LoginRequest());
+            var result = await _controller.Login(new LoginRequest());
 
             result.Should().BeOfType<BadRequestObjectResult>();
         }
 
         [Fact]
-        public void Login_WhenInvalidCredentials_ReturnsUnauthorized()
+        public async Task Login_WhenInvalidCredentials_ReturnsUnauthorized()
         {
             _mockLoginService
-                .Setup(s => s.Login("user", "wrong"))
-                .Returns(new LoginResult { Outcome = LoginOutcome.InvalidCredentials });
+                .Setup(s => s.LoginAsync("user", "wrong", It.IsAny<string?>()))
+                .ReturnsAsync(new LoginResult { Outcome = LoginOutcome.InvalidCredentials });
 
-            var result = _controller.Login(new LoginRequest { Username = "user", Password = "wrong" });
+            var result = await _controller.Login(new LoginRequest { Username = "user", Password = "wrong" });
 
             result.Should().BeOfType<UnauthorizedObjectResult>();
         }
 
         [Fact]
-        public void Login_WhenLockedOut_ReturnsTooManyRequestsWithRetryAfter()
+        public async Task Login_WhenLockedOut_ReturnsTooManyRequestsWithRetryAfter()
         {
             _mockLoginService
-                .Setup(s => s.Login("user", "pw"))
-                .Returns(new LoginResult { Outcome = LoginOutcome.LockedOut, RetryAfterSeconds = 120 });
+                .Setup(s => s.LoginAsync("user", "pw", It.IsAny<string?>()))
+                .ReturnsAsync(new LoginResult { Outcome = LoginOutcome.LockedOut, RetryAfterSeconds = 120 });
 
-            var result = _controller.Login(new LoginRequest { Username = "user", Password = "pw" });
+            var result = await _controller.Login(new LoginRequest { Username = "user", Password = "pw" });
 
             var objectResult = result.Should().BeOfType<ObjectResult>().Subject;
             objectResult.StatusCode.Should().Be(429);
@@ -289,12 +289,12 @@ namespace fraud_poc_project.Tests.Controllers
         }
 
         [Fact]
-        public void Login_WhenSucceeded_ReturnsOkWithToken()
+        public async Task Login_WhenSucceeded_ReturnsOkWithToken()
         {
             var validFrom = new DateTime(2026, 11, 18, 10, 0, 0, DateTimeKind.Local);
             _mockLoginService
-                .Setup(s => s.Login("user", "pw"))
-                .Returns(new LoginResult
+                .Setup(s => s.LoginAsync("user", "pw", It.IsAny<string?>()))
+                .ReturnsAsync(new LoginResult
                 {
                     Outcome = LoginOutcome.Succeeded,
                     Token = "token-value",
@@ -303,7 +303,7 @@ namespace fraud_poc_project.Tests.Controllers
                     ExpirationMinutes = 60
                 });
 
-            var result = _controller.Login(new LoginRequest { Username = "user", Password = "pw" });
+            var result = await _controller.Login(new LoginRequest { Username = "user", Password = "pw" });
 
             var okResult = result.Should().BeOfType<OkObjectResult>().Subject;
             okResult.Value.Should().NotBeNull();

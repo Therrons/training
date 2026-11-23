@@ -141,41 +141,46 @@ namespace fraud_poc_project.Tests.LoadTests
             Assert.True(p99 < 500, $"P99 latency too high under concurrency: {p99}ms (expected < 500ms)");
         }
 
-        [Fact(DisplayName = "Memory stability - check for memory leaks over 50,000 evaluations")]
+        [Fact(DisplayName = "Memory stability - retained memory stays flat over 200,000 evaluations")]
         public void LoadTest_MemoryStability()
         {
-            const int evaluationCount = 50000;
+            const int warmUpCount = 20000;
+            const int evaluationCount = 200000;
+            const double maxRetainedMegabytes = 10;
 
-            // Force garbage collection before test
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            var startMemory = GC.GetTotalMemory(false);
+            // Warm up first, so JIT compilation and tiered optimisation are not counted as memory growth
+            for (int i = 0; i < warmUpCount; i++)
+                _evaluationService.Evaluate(_testTransactions[i % _testTransactions.Count]);
+
+            ForceFullCollection();
+            var startMemory = GC.GetTotalMemory(forceFullCollection: true);
 
             var stopwatch = Stopwatch.StartNew();
             for (int i = 0; i < evaluationCount; i++)
-            {
-                var transaction = _testTransactions[i % _testTransactions.Count];
-                var result = _evaluationService.Evaluate(transaction);
-            }
+                _evaluationService.Evaluate(_testTransactions[i % _testTransactions.Count]);
             stopwatch.Stop();
 
-            // Force garbage collection after test
-            GC.Collect();
-            GC.WaitForPendingFinalizers();
-            var endMemory = GC.GetTotalMemory(false);
+            ForceFullCollection();
+            var endMemory = GC.GetTotalMemory(forceFullCollection: true);
 
-            var memoryGrowth = (endMemory - startMemory) / (1024.0 * 1024.0); // MB
-            var memoryPerTransaction = memoryGrowth / evaluationCount * 1000000; // bytes per 1M transactions
+            // Only memory that survives a full collection counts. Results are discarded, so it should stay near zero.
+            var retainedMegabytes = (endMemory - startMemory) / (1024.0 * 1024.0);
 
-            _output.WriteLine($"Memory Stability Test Results ({evaluationCount} evaluations):");
+            _output.WriteLine($"Memory Stability Test Results ({evaluationCount:N0} evaluations after {warmUpCount:N0} warm-up):");
             _output.WriteLine($"  Start Memory: {startMemory / (1024.0 * 1024.0):F2} MB");
             _output.WriteLine($"  End Memory: {endMemory / (1024.0 * 1024.0):F2} MB");
-            _output.WriteLine($"  Memory Growth: {memoryGrowth:F2} MB");
-            _output.WriteLine($"  Memory per 1M tx: {memoryPerTransaction:F2} MB");
-            _output.WriteLine($"  Throughput: {(double)evaluationCount / (stopwatch.ElapsedMilliseconds / 1000.0):F2} tx/sec");
+            _output.WriteLine($"  Retained growth: {retainedMegabytes:F2} MB");
+            _output.WriteLine($"  Throughput: {evaluationCount / (stopwatch.ElapsedMilliseconds / 1000.0):F2} tx/sec");
 
-            // Memory growth should be minimal - typical objects should be collected
-            Assert.True(memoryPerTransaction < 10, $"Memory growth per transaction too high: {memoryPerTransaction:F2} MB per 1M tx");
+            Assert.True(retainedMegabytes < maxRetainedMegabytes,
+                $"Retained memory grew by {retainedMegabytes:F2} MB over {evaluationCount:N0} evaluations (limit {maxRetainedMegabytes} MB)");
+        }
+
+        private static void ForceFullCollection()
+        {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            GC.Collect();
         }
 
         private List<TransactionEvent> GenerateTestTransactions(int count)

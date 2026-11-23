@@ -34,6 +34,9 @@ namespace fraud_poc_project_buss.Dto
         public string RuleDescription { get; set; } = string.Empty;
         public bool IsTriggered { get; set; }
         public decimal ScoreContribution { get; set; }
+
+        // Values behind the decision, such as the amount compared with the customer's average. Null when the rule has none.
+        public string? Evidence { get; set; }
     }
 
     public record FraudEventRecord
@@ -43,5 +46,8 @@ namespace fraud_poc_project_buss.Dto
         public bool IsFlagged { get; set; }
         public decimal FraudScore { get; set; }
         public string? FlaggedReason { get; set; }
+
+        // Hash of the rule settings that produced this outcome
+        public string? RulesConfigHash { get; set; }
     }
 }

@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Confluent.Kafka;
 using Confluent.Kafka.Admin;
 using fraud_poc_project.Settings;
@@ -14,12 +15,14 @@ using System.Linq;
 namespace fraud_poc_project.Configuration
 {
     // Setup Consumer events
+    [ExcludeFromCodeCoverage]
     public static class KafkaConfiguration
     {
         public static IServiceCollection AddKafkaConfigurations(
             this IServiceCollection services,
             IConfiguration configuration,
-            Environment_Variables environment_Variables)
+            Environment_Variables environment_Variables,
+            bool isRelease)
         {
             // Load the Kafka broker settings from config, and override the username/password with the values from environment variables.
             var kafkaBrokerSettingsSection = configuration.GetSection("KafkaSettings:BrokerSettings").Get<FraudKafkaBrokerSettings>();
@@ -29,6 +32,8 @@ namespace fraud_poc_project.Configuration
             {
                 kafkaBrokerSettingsSection.SaslUserName = environment_Variables.KAFKAUSER;
                 kafkaBrokerSettingsSection.SaslPassword = environment_Variables.KAFKAPASSWORD;
+
+                TransportSecurity.ValidateKafka(isRelease, kafkaBrokerSettingsSection.SecurityProtocol, kafkaBrokerSettingsSection.SaslUserName);
 
                 ExtensionsHelper.ValidateOptions(kafkaBrokerSettingsSection);
                 services.AddSingleton<IOptions<FraudKafkaBrokerSettings>>(Options.Create(kafkaBrokerSettingsSection));

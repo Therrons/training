@@ -29,8 +29,12 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
             Environment.SetEnvironmentVariable("DB_NAME", "fraud_db");   // Use the correct database name
             Environment.SetEnvironmentVariable("DB_USERNAME", "postgres");
             Environment.SetEnvironmentVariable("DB_PASSWORD", "postgres");
-            Environment.SetEnvironmentVariable("API_USERNAME", "fraud-analyst");  // API authentication credential
-            Environment.SetEnvironmentVariable("API_PASSWORD", "SecurePass123!");  // API authentication credential
+            // Read when the host is built, so it must be an environment variable and not in-memory configuration
+            Environment.SetEnvironmentVariable("JwtSettings__Secret", "your-super-duper-secret-key-of-min-32-characters-long");
+            // The whole suite calls the API from one test client address, so the rate limits are raised
+            // here. The rate limiting itself is covered by RequestProtectionTests.
+            Environment.SetEnvironmentVariable("RequestProtection__ApiRequestsPerMinute", "100000");
+            Environment.SetEnvironmentVariable("RequestProtection__LoginAttemptsPerMinute", "100000");
 
             // Create test web application factory with test configuration
             _factory = new WebApplicationFactory<Program>()
@@ -53,13 +57,11 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
                         config.AddInMemoryCollection(new Dictionary<string, string?>
                         {
                             // JWT configuration for test - MUST match appsettings.LOC.json values
-                            ["JwtSettings:Secret"] = "your-super-duper-secret-key-of-min-32-characters-long",
                             ["JwtSettings:Issuer"] = "fraud-poc-api",
                             ["JwtSettings:Audience"] = "fraud-poc-api-client",
                             ["JwtSettings:ExpirationMinutes"] = "60",
-                            // API authentication credentials for test
-                            ["API_USERNAME"] = "fraud-analyst",
-                            ["API_PASSWORD"] = "SecurePass123!",
+                            // Logins come from the database only. This overrides appsettings.LOC.json, which allows the fallback.
+                            ["LoginSecuritySettings:AllowConfiguredCredentialFallback"] = "false",
                             // Kafka configuration for test
                             ["KafkaSettings:BrokerSettings:BootstrapServers"] = "localhost:9094",
                             ["KafkaSettings:BrokerSettings:SaslMechanism"] = "Plain",

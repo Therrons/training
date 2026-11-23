@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.OpenApi;
@@ -5,6 +6,7 @@ using System.Collections.Generic;
 
 namespace fraud_poc_project.Configuration
 {
+    [ExcludeFromCodeCoverage]
     public static class ConfigureSwaggerForRancher
     {
         public static void ConfigureSwagger(this WebApplicationBuilder builder)

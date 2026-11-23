@@ -40,16 +40,16 @@ spec:
               value: {{ .Values.env.BUILD_VERSION | quote }}
             {{- end }}
             {{- if and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName }}
-            - name: DB_Id
+            - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.externalSecrets.k8sSecretName }}
-                  key: DB_Id
-            - name: DB_Secret
+                  key: DB_USERNAME
+            - name: DB_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.externalSecrets.k8sSecretName }}
-                  key: DB_Secret
+                  key: DB_PASSWORD
             {{- end }}
           readinessProbe:
             httpGet:

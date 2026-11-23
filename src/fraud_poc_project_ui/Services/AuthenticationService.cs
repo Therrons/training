@@ -2,6 +2,7 @@ using fraud_poc_project.Interfaces;
 using fraud_poc_project_buss.Helper;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 using System;
 using System.Linq;
 
@@ -11,19 +12,33 @@ namespace fraud_poc_project.Services
     {
         private readonly string _validUsername;
         private readonly string _validPassword;
+        private readonly bool _allowConfiguredFallback;
         private readonly ReferenceDataCache _referenceData;
         private readonly ILogger<AuthenticationService> _logger;
 
-        public AuthenticationService(IConfiguration configuration, ReferenceDataCache referenceData, ILogger<AuthenticationService> logger)
+        public AuthenticationService(
+            IConfiguration configuration,
+            IOptions<LoginSecuritySettings> securitySettings,
+            ReferenceDataCache referenceData,
+            ILogger<AuthenticationService> logger)
         {
             _logger = logger;
             _referenceData = referenceData;
+            _allowConfiguredFallback = securitySettings.Value.AllowConfiguredCredentialFallback;
 
-            // Configured values are only used when the logins could not be loaded from the database
-            _validUsername = configuration["API_USERNAME"]
-                ?? throw new InvalidOperationException("API_USERNAME not configured");
-            _validPassword = configuration["API_PASSWORD"]
-                ?? throw new InvalidOperationException("API_PASSWORD not configured");
+            // The configured pair is only read when it is allowed to be used
+            if (_allowConfiguredFallback)
+            {
+                _validUsername = configuration["API_USERNAME"]
+                    ?? throw new InvalidOperationException("API_USERNAME not configured");
+                _validPassword = configuration["API_PASSWORD"]
+                    ?? throw new InvalidOperationException("API_PASSWORD not configured");
+            }
+            else
+            {
+                _validUsername = string.Empty;
+                _validPassword = string.Empty;
+            }
 
             _logger.LogInformationOnly("AuthenticationService initialized");
         }
@@ -36,16 +51,20 @@ namespace fraud_poc_project.Services
                 return false;
             }
 
-            bool isValid = _referenceData.LoginsLoadedFromDatabase
-                ? ValidateAgainstDatabase(username, password)
-                : ValidateAgainstConfiguration(username, password);
-
-            if (!isValid)
+            if (_referenceData.LoginsLoadedFromDatabase)
             {
-                _logger.LogWarning($"Failed authentication attempt for username: {username}");
+                return ValidateAgainstDatabase(username, password);
             }
 
-            return isValid;
+            if (!_allowConfiguredFallback)
+            {
+                _logger.LogError("Credential validation failed: database logins are unavailable and the configured fallback is disabled");
+                return false;
+            }
+
+            // Only reached when the database logins are unavailable and the fallback is enabled
+            _logger.LogWarning("Validating against configured credentials because database logins are unavailable");
+            return ValidateAgainstConfiguration(username, password);
         }
 
         // The database is the source of truth once its logins have been loaded
@@ -65,7 +84,7 @@ namespace fraud_poc_project.Services
 
         private bool ValidateAgainstConfiguration(string username, string password)
         {
-            // Use constant-time comparison to prevent timing attacks
+            // Fixed-time comparison, so a response cannot reveal how much of the password matched
             bool usernameMatch = username.SensitiveDataCompare(_validUsername);
             bool passwordMatch = password.SensitiveDataCompare(_validPassword);
 

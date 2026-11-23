@@ -255,7 +255,7 @@ namespace fraud_poc_project.Kafka.Consumer
             var startTime = DateTime.UtcNow;
             var deserializedBatch = new List<(TransactionEvent Event, ConsumeResult<string, byte[]> ConsumeResult)>();
 
-            // Step 1: turn each raw Kafka message into a TransactionEvent object, then validate it.
+            // Parse and validate first, so malformed or incomplete messages never reach the scoring rules.
             foreach (var consumeResult in batch)
             {
                 // Malformed payloads go to the DLT as raw text. Retrying them would fail the batch forever and block the partition.
@@ -295,7 +295,7 @@ namespace fraud_poc_project.Kafka.Consumer
 
             if (deserializedBatch.Count == 0) return;
 
-            // Step 2: hand the whole batch over to be evaluated and saved.
+            // Score and save the valid messages together.
             try
             {
                 if (_batchSequentialProcessing)
@@ -359,22 +359,20 @@ namespace fraud_poc_project.Kafka.Consumer
                     }).ConfigureAwait(false);
                     dbStopwatch.Stop();
 
-                    // Record database operation metric (INSERT)
                     _metricsService.RecordDatabaseOperation("INSERT", dbStopwatch.ElapsedMilliseconds);
 
                     stopwatch.Stop();
 
-                    // Record transaction metrics
+                    // Counted only after the save succeeds, so the metrics match what is stored
                     _metricsService.RecordTransactionProcessed(
                         result.IsFlagged,
                         result.FraudScore,
                         stopwatch.ElapsedMilliseconds
                     );
 
-                    // Record individual rule metrics
+                    // Rules are not timed one by one, so the evaluation time is shared out evenly
                     if (result.RuleResults != null && result.RuleResults.Count > 0)
                     {
-                        // Distribute the evaluation time among all rules
                         long timePerRule = Math.Max(1, evaluationStopwatch.ElapsedMilliseconds / result.RuleResults.Count);
 
                         foreach (var ruleResult in result.RuleResults)
@@ -419,8 +417,7 @@ namespace fraud_poc_project.Kafka.Consumer
             }
         }
 
-        // Process batch of Transactions - the total items in the batch
-        // is defined in the ConsumerSettings
+        // Scores a batch in parallel, up to the configured concurrency.
         public async Task HandleBatchTransactionSequentialAsync(List<(TransactionEvent transactionEvent, ConsumeResult<string, byte[]> transactionEventAsBits)> messages, CancellationToken cancellationToken)
         {
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -454,8 +451,7 @@ namespace fraud_poc_project.Kafka.Consumer
             }
         }
 
-        // Process batch of Transactions - the total items in the batch
-        // is defined in the ConsumerSettings
+        // Scores a batch in parallel, up to the configured concurrency.
         public async Task HandleBatchTransactionNonSequentialAsync(
             List<(TransactionEvent transactionEvent, ConsumeResult<string, byte[]> transactionEventAsBits)> messages,
             CancellationToken cancellationToken)
@@ -495,15 +491,19 @@ namespace fraud_poc_project.Kafka.Consumer
         }
 
 
+        // Both dead-letter writes share the "exception" retry pipeline. Each caller decides what happens if it still fails.
+        private Task RunDltWriteAsync(Func<CancellationToken, Task> write, CancellationToken cancellationToken = default)
+        {
+            var pipeline = _resilienceProvider.GetPipeline("exception");
+            return pipeline.ExecuteAsync(async ct => await write(ct).ConfigureAwait(false), cancellationToken).AsTask();
+        }
+
         private async Task SendToDltTableAsync(string messageData, string error)
         {
-            var pipeLineRetry = _resilienceProvider.GetPipeline("exception");
             try
             {
-                await pipeLineRetry.ExecuteAsync(async _ =>
-                {
-                    await WithRepositoryAsync(repository => repository.SaveDBDltErrorAsync(_topic, messageData, error)).ConfigureAwait(false);
-                }).ConfigureAwait(false);
+                await RunDltWriteAsync(_ => WithRepositoryAsync(repository => repository.SaveDBDltErrorAsync(_topic, messageData, error)))
+                    .ConfigureAwait(false);
             }
             catch (Exception ex)
             {
@@ -514,13 +514,9 @@ namespace fraud_poc_project.Kafka.Consumer
 
         private async Task SendToDltAsync(TransactionEvent @event, CancellationToken cts)
         {
-            var pipeLineRetry = _resilienceProvider.GetPipeline("exception");
             try
             {
-                await pipeLineRetry.ExecuteAsync(async _ =>
-                {
-                    await _producer.ProduceDltAsync(@event, cts).ConfigureAwait(false);
-                }, cts).ConfigureAwait(false);
+                await RunDltWriteAsync(ct => _producer.ProduceDltAsync(@event, ct), cts).ConfigureAwait(false);
             }
             catch (Exception ex)
             {

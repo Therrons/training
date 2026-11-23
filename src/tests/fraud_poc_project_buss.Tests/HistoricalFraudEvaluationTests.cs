@@ -123,6 +123,46 @@ namespace fraud_poc_project_buss.Tests
         }
 
         [Fact]
+        public async Task EvaluateAsync_RecordsAHashOfTheRulesInForce()
+        {
+            var provider = new FakeCustomerHistoryProvider(new CustomerHistory(0, 0, 0m));
+
+            var result = await CreateService(provider).EvaluateAsync(Transaction());
+
+            result.RulesConfigHash.Should().NotBeNullOrEmpty();
+            result.RulesConfigHash!.Should().HaveLength(64, "SHA-256 is 32 bytes, written as 64 hex characters");
+        }
+
+        [Fact]
+        public async Task EvaluateAsync_HashIsStableForTheSameSettings()
+        {
+            var provider = new FakeCustomerHistoryProvider(new CustomerHistory(0, 0, 0m));
+
+            var first = await CreateService(provider).EvaluateAsync(Transaction());
+            var second = await CreateService(provider).EvaluateAsync(Transaction());
+
+            second.RulesConfigHash.Should().Be(first.RulesConfigHash);
+        }
+
+        [Fact]
+        public async Task EvaluateAsync_HashChangesWhenSettingsChange()
+        {
+            var provider = new FakeCustomerHistoryProvider(new CustomerHistory(0, 0, 0m));
+            var changed = new FraudRulesSettings
+            {
+                VelocityRule = new VelocityRuleSettings { MaxTransactions = 99, WindowMinutes = 10, ScoreContribution = 30m, Enabled = true },
+                AmountDeviationRule = _settings.AmountDeviationRule,
+                FlagThreshold = 40m,
+                MaxScore = 100m
+            };
+
+            var original = await CreateService(provider).EvaluateAsync(Transaction());
+            var modified = await CreateService(provider, changed).EvaluateAsync(Transaction());
+
+            modified.RulesConfigHash.Should().NotBe(original.RulesConfigHash);
+        }
+
+        [Fact]
         public void Evaluate_Synchronous_DoesNotRunHistoryRules()
         {
             var provider = new FakeCustomerHistoryProvider(new CustomerHistory(50, 50, 1m));

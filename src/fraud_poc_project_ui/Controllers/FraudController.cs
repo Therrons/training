@@ -5,6 +5,7 @@ using fraud_poc_project_buss.Interfaces;
 using fraud_poc_project_buss.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
@@ -34,11 +35,14 @@ namespace fraud_poc_project.Controllers
 
         [HttpPost("login")]
         [AllowAnonymous]
-        public IActionResult Login([FromBody] LoginRequest request)
+        [EnableRateLimiting(fraud_poc_project.Configuration.RequestProtectionConfiguration.LoginPolicy)]
+        public async Task<IActionResult> Login([FromBody] LoginRequest request)
         {
             try
             {
-                var result = _loginService.Login(request?.Username, request?.Password);
+                // Forwarded headers have already been applied, so this is the real caller's address behind a proxy
+                var clientAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
+                var result = await _loginService.LoginAsync(request?.Username, request?.Password, clientAddress);
 
                 switch (result.Outcome)
                 {
@@ -66,7 +70,8 @@ namespace fraud_poc_project.Controllers
             catch (AuthenticationException ex)
             {
                 _logger.LogError(ex, "Authentication error for username: {Username}", request?.Username);
-                return Unauthorized(new { error = "Authentication failed", detail = ex.Message });
+                // The exception text stays in the logs; the caller gets no internal detail
+                return Unauthorized(new { error = "Authentication failed" });
             }
             catch (Exception ex)
             {
@@ -76,7 +81,7 @@ namespace fraud_poc_project.Controllers
         }
 
         [HttpGet("events")]
-        [Authorize(Roles = $"{nameof(AuthenticationRoles.Analyst)},{nameof(AuthenticationRoles.Admin)}")]
+        [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
         public async Task<ActionResult<IEnumerable<FraudEventRecord>>> QueryEvents([FromQuery] FraudQueryDto query)
         {
             var records = await _queryService.QueryEventsAsync(query).ConfigureAwait(false);
@@ -84,7 +89,7 @@ namespace fraud_poc_project.Controllers
         }
 
         [HttpGet("events/{fraudEventId:long}/rules")]
-        [Authorize(Roles = $"{nameof(AuthenticationRoles.Analyst)},{nameof(AuthenticationRoles.Admin)}")]
+        [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
         public async Task<ActionResult<IEnumerable<FraudRuleSetRecord>>> GetRuleResults(long fraudEventId)
         {
             var records = await _queryService.GetRuleResultsAsync(fraudEventId).ConfigureAwait(false);

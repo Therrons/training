@@ -61,6 +61,22 @@ namespace fraud_poc_project_buss.Tests.FraudRules
         }
 
         [Fact]
+        public void Evaluate_WhenTriggered_ExplainsTheCountInEvidence()
+        {
+            var result = CreateRule().Evaluate(AnyTransaction(), new CustomerHistory(5, 5, 100m));
+
+            result.Evidence.Should().Be("6 transactions within 10 minute(s), limit 5");
+        }
+
+        [Fact]
+        public void Evaluate_WhenNotTriggered_HasNoEvidence()
+        {
+            var result = CreateRule().Evaluate(AnyTransaction(), new CustomerHistory(1, 1, 100m));
+
+            result.Evidence.Should().BeNull();
+        }
+
+        [Fact]
         public void Evaluate_WhenDisabled_NeverTriggers()
         {
             var rule = CreateRule(enabled: false);

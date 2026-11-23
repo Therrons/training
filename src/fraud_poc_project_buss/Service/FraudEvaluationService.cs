@@ -2,6 +2,9 @@ using fraud_poc_project_buss.Dto;
 using fraud_poc_project_buss.Interfaces;
 using fraud_poc_project_buss.Models.Settings;
 using Microsoft.Extensions.Options;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
 
 namespace fraud_poc_project_buss.Service
 {
@@ -14,6 +17,7 @@ namespace fraud_poc_project_buss.Service
         private readonly decimal _maxScore;
         private readonly TimeSpan _velocityWindow;
         private readonly TimeSpan _lookbackWindow;
+        private readonly string _rulesConfigHash;
 
         public FraudEvaluationService(
             IEnumerable<IFraudRule> rules,
@@ -28,6 +32,7 @@ namespace fraud_poc_project_buss.Service
             var settings = options.Value;
             _flagThreshold = settings.FlagThreshold;
             _maxScore = settings.MaxScore;
+            _rulesConfigHash = ComputeRulesConfigHash(settings);
 
             // The history query must cover both the velocity window and the amount baseline
             _velocityWindow = TimeSpan.FromMinutes(settings.VelocityRule.WindowMinutes);
@@ -95,8 +100,16 @@ namespace fraud_poc_project_buss.Service
                 RuleResults = ruleResults,
                 IsFlagged = isFlagged,
                 FraudScore = score,
-                FlaggedReason = flaggedReason
+                FlaggedReason = flaggedReason,
+                RulesConfigHash = _rulesConfigHash
             };
+        }
+
+        // Identifies the rule settings in force, so every stored outcome can be traced to its configuration
+        private static string ComputeRulesConfigHash(FraudRulesSettings settings)
+        {
+            var json = JsonSerializer.Serialize(settings);
+            return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(json))).ToLowerInvariant();
         }
     }
 }

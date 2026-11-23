@@ -30,6 +30,11 @@ ALTER PROCEDURE "${Schema}".sp_insert_dlt_error(text, varchar, varchar, varchar,
 -- sp_insert_fraud_event - persist a processed fraud event and its rule results
 -- Modified with UPSERT logic to handle duplicate transaction_ids gracefully
 /**================================**===================================================**/
+-- The parameter list changes, so the previous overload is dropped first (PostgreSQL keys on input types).
+DROP PROCEDURE IF EXISTS "${Schema}".sp_insert_fraud_event(
+    varchar, uuid, varchar, varchar, numeric, varchar,
+    varchar, varchar, varchar, varchar, varchar, timestamp with time zone, boolean, numeric, text);
+
 CREATE OR REPLACE PROCEDURE "${Schema}".sp_insert_fraud_event(
     IN p_kafka_topic        varchar(250),
     IN p_transaction_id     uuid,
@@ -46,6 +51,7 @@ CREATE OR REPLACE PROCEDURE "${Schema}".sp_insert_fraud_event(
     IN p_is_flagged         boolean,
     IN p_fraud_score        numeric(5,2),
     IN p_flagged_reason     text,
+    IN p_rules_config_hash  varchar(64),
     OUT p_fraud_event_id    bigint
 )
 LANGUAGE 'plpgsql'
@@ -56,50 +62,28 @@ BEGIN
         kafka_topic, transaction_id, customer_id, account_id,
         amount, currency, merchant_name, merchant_category,
         transaction_type, channel, country_code, transaction_time,
-        is_flagged, fraud_score, flagged_reason
+        is_flagged, fraud_score, flagged_reason, rules_config_hash
     )
     VALUES (
         p_kafka_topic, p_transaction_id, p_customer_id, p_account_id,
         p_amount, p_currency, p_merchant_name, p_merchant_category,
         p_transaction_type, p_channel, p_country_code, p_transaction_time,
-        p_is_flagged, p_fraud_score, p_flagged_reason
+        p_is_flagged, p_fraud_score, p_flagged_reason, p_rules_config_hash
     )
     -- If transaction_id already exists (conflict on unique constraint), update only the fraud evaluation fields
     ON CONFLICT (transaction_id) DO UPDATE SET
         is_flagged = EXCLUDED.is_flagged,
         fraud_score = EXCLUDED.fraud_score,
-        flagged_reason = EXCLUDED.flagged_reason
+        flagged_reason = EXCLUDED.flagged_reason,
+        rules_config_hash = EXCLUDED.rules_config_hash
     RETURNING id INTO p_fraud_event_id;
 END;
 $BODY$;
 
 ALTER PROCEDURE "${Schema}".sp_insert_fraud_event(
     varchar, uuid, varchar, varchar, numeric, varchar,
-    varchar, varchar, varchar, varchar, varchar, timestamp with time zone, boolean, numeric, text)
+    varchar, varchar, varchar, varchar, varchar, timestamp with time zone, boolean, numeric, text, varchar)
     OWNER TO "${db_user}";
 
 
-/**================================**===================================================**/
--- sp_insert_fraud_rule_result - persist a single rule evaluation for a fraud event
-/**================================**===================================================**/
-CREATE OR REPLACE PROCEDURE "${Schema}".sp_insert_fraud_rule_result(
-    IN p_fraud_event_id     bigint,
-    IN p_rule_code          varchar(100),
-    IN p_rule_description   varchar(500),
-    IN p_is_triggered       boolean,
-    IN p_score_contribution numeric(5,2)
-)
-LANGUAGE 'plpgsql'
-AS $BODY$
-BEGIN
-    INSERT INTO "${Schema}".fraud_rule_result (
-        fraud_event_id, rule_code, rule_description, is_triggered, score_contribution
-    )
-    VALUES (
-        p_fraud_event_id, p_rule_code, p_rule_description, p_is_triggered, p_score_contribution
-    );
-END;
-$BODY$;
-
-ALTER PROCEDURE "${Schema}".sp_insert_fraud_rule_result(bigint, varchar, varchar, boolean, numeric)
-    OWNER TO "${db_user}";
+-- sp_insert_fraud_rule_result is defined in V1_0_7__rule_result_idempotency.sql.

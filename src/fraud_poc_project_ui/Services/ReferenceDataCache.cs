@@ -38,6 +38,8 @@ namespace fraud_poc_project.Services
             return role == null ? Array.Empty<string>() : new[] { role.RoleName };
         }
 
+        // Roles and logins are loaded separately. If only the roles fail, the logins still load,
+        // and a user whose role is missing gets a token without a role claim. That case is logged.
         public async Task LoadAsync(IFraudRepository repository)
         {
             try

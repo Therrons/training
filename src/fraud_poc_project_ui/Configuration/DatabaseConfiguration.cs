@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 ﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -10,6 +11,7 @@ namespace fraud_poc_project.Configuration
 {
     // Runs the database setup SQL scripts on startup, when Database:CreateDatabaseOnStartup
     // is turned on. Useful for a fresh environment that doesn't have its tables yet.
+    [ExcludeFromCodeCoverage]
     public static class DatabaseConfiguration
     {
         public static void ConfigureDatabaseServices(this IServiceCollection services, WebApplicationBuilder builder, IConfiguration configuration)
@@ -53,7 +55,7 @@ namespace fraud_poc_project.Configuration
                     var sql = File.ReadAllText(sqlFile);
 
                     // insert values into placeholders in the SQL script
-                    sql = sql.Replace("${Schema}", configuration["Database:DBSchema"] ?? "fr");
+                    sql = sql.Replace("${Schema}", fraud_poc_project_repo.SchemaName.Validate(configuration["Database:DBSchema"] ?? "fr"));
                     sql = sql.Replace("{db_user}", Environment.GetEnvironmentVariable("DB_USERNAME") ?? "public");
 
                     using var command = new Npgsql.NpgsqlCommand(sql, connection);

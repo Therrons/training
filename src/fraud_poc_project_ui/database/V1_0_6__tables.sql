@@ -45,6 +45,10 @@ CREATE TABLE IF NOT EXISTS "${Schema}".fraud_event (
 ALTER TABLE IF EXISTS "${Schema}".fraud_event
     OWNER TO "${db_user}";
 
+-- Audit column: hash of the rule settings in force when the event was scored. Added for databases created before it existed.
+ALTER TABLE IF EXISTS "${Schema}".fraud_event
+    ADD COLUMN IF NOT EXISTS rules_config_hash VARCHAR(64);
+
 CREATE INDEX IF NOT EXISTS idx_fraud_event_customer_id
     ON "${Schema}".fraud_event (customer_id);
 
@@ -73,6 +77,10 @@ CREATE TABLE IF NOT EXISTS "${Schema}".fraud_rule_result (
 
 ALTER TABLE IF EXISTS "${Schema}".fraud_rule_result
     OWNER TO "${db_user}";
+
+-- Explanation of a triggered rule, such as the values it compared. Added for databases created before it existed.
+ALTER TABLE IF EXISTS "${Schema}".fraud_rule_result
+    ADD COLUMN IF NOT EXISTS evidence TEXT;
 
 CREATE INDEX IF NOT EXISTS idx_fraud_rule_result_event_id
     ON "${Schema}".fraud_rule_result (fraud_event_id);

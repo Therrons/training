@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 ﻿using fraud_poc_project.Controllers;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Kafka.Consumer;
@@ -23,8 +24,12 @@ using System.Text;
 
 namespace fraud_poc_project.Configuration
 {
+    [ExcludeFromCodeCoverage]
     public static class ServiceConfiguration
     {
+        // Must match the Secret value in appsettings.RELEASE.json.
+        private const string DummyJwtSecret = "your-super-duper-secret-key-of-min-32-characters-long";
+
         private static Environment_Variables envVariables;
 
         public static void AddServices_AddDI(this WebApplicationBuilder builder)
@@ -72,19 +77,20 @@ namespace fraud_poc_project.Configuration
         #region Database Operations
         private static string BuildDatabaseConnectionString(WebApplicationBuilder builder)
         {
-            var isLocal = true; // builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
-            var isRancher = true; // builder.Environment.EnvironmentName.Equals("RELEASE", StringComparison.InvariantCultureIgnoreCase);
+            // SSL mode is configurable. It defaults to Disable outside RELEASE; RELEASE must use Require or stricter (checked below).
+            var sslMode = builder.Configuration["Database:SslMode"] ?? "Disable";
+            var trustServerCertificate = builder.Configuration.GetValue<bool>("Database:TrustServerCertificate");
+            TransportSecurity.ValidateDatabase(TransportSecurity.IsRelease(builder.Environment.EnvironmentName), sslMode, trustServerCertificate);
 
             var connectionString = new StringBuilder();
             connectionString.Append($"Server={envVariables.DBHost};");
             connectionString.Append($"Database={envVariables.DBName};");
             connectionString.Append($"User Id={envVariables.DBUsername};");
             connectionString.Append($"Password={envVariables.DBPassword};");
-            connectionString.Append($"Pooling=true;");
-            connectionString.Append($"Connection Lifetime=0;");
-
-            connectionString.Append((isLocal || isRancher) ? "SSLMode=Disable;" : "SSLMode=Require;");
-            connectionString.Append("Trust Server Certificate = true;");
+            connectionString.Append("Pooling=true;");
+            connectionString.Append("Connection Lifetime=0;");
+            connectionString.Append($"SSLMode={sslMode};");
+            connectionString.Append($"Trust Server Certificate = {(trustServerCertificate ? "true" : "false")};");
 
             var result = connectionString.ToString();
             builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
@@ -105,13 +111,15 @@ namespace fraud_poc_project.Configuration
                 new CustomerHistoryProvider(connectionString, historySchema,
                     sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<CustomerHistoryProvider>>()));
             builder.Services.AddSingleton<ReferenceDataCache>();
-            builder.Services.AddScoped<IConfiguration>(p => builder.Configuration);
         }
 
         private static void SetupDatabase(WebApplicationBuilder builder)
         {
             var createDbFlag = builder.Configuration["Database:CreateDatabaseOnStartup"]?.ToLowerInvariant();
-            if (createDbFlag == "yes" || createDbFlag == "true")
+            var createDb = createDbFlag == "yes" || createDbFlag == "true";
+            TransportSecurity.ValidateStartupDdl(TransportSecurity.IsRelease(builder.Environment.EnvironmentName), createDb);
+
+            if (createDb)
             {
                 builder.Services.ConfigureDatabaseServices(builder, builder.Configuration);
             }
@@ -141,7 +149,7 @@ namespace fraud_poc_project.Configuration
 
         private static void RegisterKafka(WebApplicationBuilder builder)
         {
-            builder.Services.AddKafkaConfigurations(builder.Configuration, envVariables)
+            builder.Services.AddKafkaConfigurations(builder.Configuration, envVariables, TransportSecurity.IsRelease(builder.Environment.EnvironmentName))
                .KafkaSetupTopics();
 
             builder.Services.AddSingleton<IFraudProducer, FraudProducer>();
@@ -154,6 +162,7 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
             builder.Services.Configure<LoginSecuritySettings>(builder.Configuration.GetSection("LoginSecuritySettings"));
+            builder.Services.AddSingleton<ILoginAttemptStore, LoginAttemptStore>();
             builder.Services.AddSingleton<ILoginAttemptTracker, LoginAttemptTracker>();
 
             // Login and query logic live in the buss project; the controller only translates results to HTTP
@@ -172,6 +181,10 @@ namespace fraud_poc_project.Configuration
             var secret = jwtSettings["Secret"];
             if (string.IsNullOrWhiteSpace(secret))
                 throw new InvalidOperationException("JWT secret is not configured. Set JwtSettings__Secret (environment variable) or JwtSettings:Secret in secrets.json.");
+
+            // The placeholder value in appsettings.RELEASE.json is a dummy and must never sign real tokens.
+            if (TransportSecurity.IsRelease(builder.Environment.EnvironmentName) && secret == DummyJwtSecret)
+                throw new InvalidOperationException("The placeholder JWT secret cannot be used in RELEASE. Set JwtSettings__Secret (environment variable) to a real secret.");
 
             var key = System.Text.Encoding.UTF8.GetBytes(secret);
             if (key.Length < 32)

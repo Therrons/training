@@ -11,6 +11,7 @@
 
 # Local secrets — never commit
 .env
+**/secrets.json
 
 # Terraform — never commit state, lock, or real var files
 **/.terraform/

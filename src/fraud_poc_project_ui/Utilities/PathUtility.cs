@@ -39,21 +39,6 @@ namespace fraud_poc_project.Utilities
             return GetDirectory(StandardDirectory.Data, configuredPath);
         }
 
-        public static string GetLogsDirectory()
-        {
-            return GetDirectory(StandardDirectory.Logs);
-        }
-
-        public static string GetConfigDirectory()
-        {
-            return GetDirectory(StandardDirectory.Config);
-        }
-
-        public static string GetTempDirectory()
-        {
-            return GetDirectory(StandardDirectory.Temp);
-        }
-
         public static string EnsureDirectoryExists(string directory)
         {
             if (!Directory.Exists(directory))
@@ -62,14 +47,6 @@ namespace fraud_poc_project.Utilities
             }
 
             return directory;
-        }
-
-        public static string GetXmlDocumentationPath(string assemblyName)
-        {
-            var xmlFileName = $"{assemblyName}.xml";
-            var xmlPath = GetApplicationRelativePath(xmlFileName);
-
-            return File.Exists(xmlPath) ? xmlPath : null;
         }
     }
 }

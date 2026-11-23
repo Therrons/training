@@ -1,8 +1,6 @@
 using fraud_poc_project.CustomAttributes;
 using Microsoft.AspNetCore.Http;
-using Microsoft.Extensions.Primitives;
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -10,11 +8,13 @@ using System.Threading.Tasks;
 
 namespace fraud_poc_project.Middleware
 {
-    // XSS validation for endpoints marked with [ValidateXss]
+    // Rejects requests to [ValidateXss] endpoints whose path, query string or body look like markup.
     public class CheckForXssMiddleware
     {
+        private const string FlagHeader = "XXSValidation";
+        private const string FlagMessage = "Failed - Potential XSS attack";
+
         private readonly RequestDelegate _next;
-        private readonly int _statusCode = (int)HttpStatusCode.BadRequest;
 
         public CheckForXssMiddleware(RequestDelegate next)
         {
@@ -23,77 +23,46 @@ namespace fraud_poc_project.Middleware
 
         public async Task InvokeAsync(HttpContext context)
         {
-            // Get the endpoint from the current request
-            var endpoint = context.GetEndpoint();
+            var validate = context.GetEndpoint()?.Metadata.GetMetadata<ValidateXssAttribute>() != null;
 
-            // Check if the endpoint has the ValidateXss attribute
-            var hasValidateXssAttribute = endpoint?.Metadata
-                .GetMetadata<ValidateXssAttribute>() != null;
-
-            if (hasValidateXssAttribute)
+            if (validate && await ContainsMarkupAsync(context).ConfigureAwait(false))
             {
-                var endPointPath = (bool)(context?.Request?.Path.HasValue) ? context.Request.Path.Value : "";
-
-                if (!string.IsNullOrWhiteSpace(endPointPath))
-                {
-                    // Check XSS in URL
-                    if (!string.IsNullOrWhiteSpace(context.Request.Path.Value))
-                    {
-                        var url = context.Request.Path.Value;
-
-                        if (XSSValidation.IsPotentialXSS(url))
-                        {
-                            await FlagAsError(context).ConfigureAwait(false);
-                            return;
-                        }
-                    }
-
-                    // Check XSS in query string
-                    if (!string.IsNullOrWhiteSpace(context.Request.QueryString.Value))
-                    {
-                        var queryString = WebUtility.UrlDecode(context.Request.QueryString.Value);
-
-                        if (XSSValidation.IsPotentialXSS(queryString))
-                        {
-                            await FlagAsError(context).ConfigureAwait(false);
-                            return;
-                        }
-                    }
-
-                    var content = await ReadRequestBody(context).ConfigureAwait(false);
-
-                    if (XSSValidation.IsPotentialXSS(content))
-                    {
-                        await FlagAsError(context).ConfigureAwait(false);
-                        return;
-                    }
-                }
+                context.Response.Headers[FlagHeader] = FlagMessage;
+                context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
+                return;
             }
+
             await _next(context).ConfigureAwait(false);
         }
 
-        private static async Task<string> ReadRequestBody(HttpContext context)
+        private static async Task<bool> ContainsMarkupAsync(HttpContext context)
         {
-            var buffer = new MemoryStream();
-            await context.Request.Body.CopyToAsync(buffer).ConfigureAwait(false);
-            context.Request.Body = buffer;
-            buffer.Position = 0;
+            var request = context.Request;
 
-            var encoding = Encoding.UTF8;
+            if (XSSValidation.IsPotentialXSS(request.Path.Value ?? string.Empty))
+                return true;
 
-            var requestContent = await new StreamReader(buffer, encoding).ReadToEndAsync().ConfigureAwait(false);
-            context.Request.Body.Position = 0;
+            // The query string is URL-decoded first, so encoded markup such as %3Cscript is caught
+            var query = WebUtility.UrlDecode(request.QueryString.Value ?? string.Empty);
+            if (XSSValidation.IsPotentialXSS(query))
+                return true;
 
-            return requestContent;
+            return XSSValidation.IsPotentialXSS(await ReadBodyAsync(request).ConfigureAwait(false));
         }
 
-        private async Task FlagAsError(HttpContext context)
+        // Buffers the body so the endpoint can still read it after this check
+        private static async Task<string> ReadBodyAsync(HttpRequest request)
         {
-            KeyValuePair<string, StringValues> _xss = new KeyValuePair<string, StringValues>("XXSValidation", "Failed - Potential XSS attack");
-            if (!context.Response.Headers.Contains(_xss))
-                context.Response.Headers.Append(_xss.Key, _xss.Value);
+            var buffer = new MemoryStream();
+            await request.Body.CopyToAsync(buffer).ConfigureAwait(false);
+            buffer.Position = 0;
+            request.Body = buffer;
 
-            context.Response.StatusCode = _statusCode;
+            using var reader = new StreamReader(buffer, Encoding.UTF8, detectEncodingFromByteOrderMarks: false, leaveOpen: true);
+            var content = await reader.ReadToEndAsync().ConfigureAwait(false);
+
+            buffer.Position = 0;
+            return content;
         }
     }
 
@@ -137,8 +106,8 @@ namespace fraud_poc_project.Middleware
                         // If the % is followed by '3C', then this may be a HTML Encoded string - which is a '<'
                         if ((n + 4) < strLen)
                         {
-                            var startTag = s.Substring(n, 3); // make it lower case to ensure we check irrespective of casing
-                            return (startTag.ToLower() == "%3c") && (IsAtoZ(s[n + 3]) || s[n + 3] == '!' || s[n + 3] == '/' || s[n + 3] == '?');
+                            var startTag = s.AsSpan(n, 3); // compared ignoring case, so %3c and %3C both match
+                            return startTag.Equals("%3c", StringComparison.OrdinalIgnoreCase) && (IsAtoZ(s[n + 3]) || s[n + 3] == '!' || s[n + 3] == '/' || s[n + 3] == '?');
                         }
                         return false;
                 }

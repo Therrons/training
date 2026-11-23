@@ -17,6 +17,7 @@ namespace fraud_poc_project_repo
 
         private readonly string _connectionString;
         private readonly string _schema;
+        private readonly string _quotedSchema;
         private readonly ILogger<FraudRepository> _logger;
 
         public FraudRepository(IConfiguration configuration,
@@ -25,7 +26,8 @@ namespace fraud_poc_project_repo
             _connectionString = configuration.GetConnectionString("PostgreSQL")
                 ?? throw new InvalidOperationException("ConnectionStrings:PostgreSQL is not configured.");
             // Must match DatabaseConfiguration's default so reads and writes always target the same schema.
-            _schema = configuration["Database:DBSchema"] ?? "fr";
+            _schema = SchemaName.Validate(configuration["Database:DBSchema"] ?? "fr");
+            _quotedSchema = SchemaName.Quote(_schema);
             _logger = logger;
         }
 
@@ -39,11 +41,11 @@ namespace fraud_poc_project_repo
             {
                 long fraudEventId;
 
-                await using (var cmd = new NpgsqlCommand($"CALL \"{_schema}\".sp_insert_fraud_event(" +
+                await using (var cmd = new NpgsqlCommand($"CALL {_quotedSchema}.sp_insert_fraud_event(" +
                     "@p_kafka_topic, @p_transaction_id, @p_customer_id, @p_account_id, " +
                     "@p_amount, @p_currency, @p_merchant_name, @p_merchant_category, " +
                     "@p_transaction_type, @p_channel, @p_country_code, @p_transaction_time, " +
-                    "@p_is_flagged, @p_fraud_score, @p_flagged_reason, @p_fraud_event_id)", conn, tx))
+                    "@p_is_flagged, @p_fraud_score, @p_flagged_reason, @p_rules_config_hash, @p_fraud_event_id)", conn, tx))
                 {
                     var e = result.Event;
 
@@ -62,6 +64,7 @@ namespace fraud_poc_project_repo
                     cmd.Parameters.Add("p_is_flagged", NpgsqlTypes.NpgsqlDbType.Boolean).Value = result.IsFlagged;
                     cmd.Parameters.Add("p_fraud_score", NpgsqlTypes.NpgsqlDbType.Numeric).Value = result.FraudScore;
                     cmd.Parameters.Add("p_flagged_reason", NpgsqlTypes.NpgsqlDbType.Text).Value = (object?)result.FlaggedReason ?? DBNull.Value;
+                    cmd.Parameters.Add("p_rules_config_hash", NpgsqlTypes.NpgsqlDbType.Varchar).Value = (object?)result.RulesConfigHash ?? DBNull.Value;
 
                     var outParam = new NpgsqlParameter("p_fraud_event_id", NpgsqlTypes.NpgsqlDbType.Bigint)
                     {
@@ -77,14 +80,15 @@ namespace fraud_poc_project_repo
                 foreach (var ruleResult in result.RuleResults)
                 {
                     await using var ruleCmd = new NpgsqlCommand(
-                        $"CALL \"{_schema}\".sp_insert_fraud_rule_result(" +
-                        "@fraud_event_id, @rule_code, @rule_description, @is_triggered, @score_contribution)",
+                        $"CALL {_quotedSchema}.sp_insert_fraud_rule_result(" +
+                        "@fraud_event_id, @rule_code, @rule_description, @is_triggered, @score_contribution, @evidence)",
                         conn, tx);
                     ruleCmd.Parameters.AddWithValue("fraud_event_id", fraudEventId);
                     ruleCmd.Parameters.AddWithValue("rule_code", ruleResult.RuleCode);
                     ruleCmd.Parameters.AddWithValue("rule_description", (object?)ruleResult.RuleDescription ?? DBNull.Value);
                     ruleCmd.Parameters.AddWithValue("is_triggered", ruleResult.IsTriggered);
                     ruleCmd.Parameters.AddWithValue("score_contribution", ruleResult.ScoreContribution);
+                    ruleCmd.Parameters.AddWithValue("evidence", (object?)ruleResult.Evidence ?? DBNull.Value);
                     await ruleCmd.ExecuteNonQueryAsync().ConfigureAwait(false);
                 }
 
@@ -109,7 +113,7 @@ namespace fraud_poc_project_repo
                 await using var conn = new NpgsqlConnection(_connectionString);
                 await conn.OpenAsync().ConfigureAwait(false);
                 await using var cmd = new NpgsqlCommand(
-                    $"CALL \"{_schema}\".sp_insert_dlt_error(@topic_data, @topic_schema, @topic_name, @topic_dlt_name, @message_data, @error)",
+                    $"CALL {_quotedSchema}.sp_insert_dlt_error(@topic_data, @topic_schema, @topic_name, @topic_dlt_name, @message_data, @error)",
                     conn);
                 cmd.Parameters.AddWithValue("topic_data", topic);
                 cmd.Parameters.AddWithValue("topic_schema", _schema);
@@ -129,8 +133,7 @@ namespace fraud_poc_project_repo
 
         // Queries fraud events based on the provided filter criteria. Every filter is optional.
         // Results are paged (default 50 per page, max 500).
-        // When forceFlaggedOnly is true, only flagged transactions are returned (ignores query.IsFlaggedOnly).
-        public async Task<IEnumerable<FraudEventRecord>> QueryFraudEventsAsync(FraudQueryDto query, bool forceFlaggedOnly)
+        public async Task<IEnumerable<FraudEventRecord>> QueryFraudEventsAsync(FraudQueryDto query)
         {
             try
             {
@@ -146,7 +149,7 @@ namespace fraud_poc_project_repo
                 await using var cmd = new NpgsqlCommand(
                     $"SELECT id, kafka_topic, transaction_id, customer_id, account_id, amount, currency, " +
                     $"merchant_name, merchant_category, transaction_type, channel, country_code, transaction_time, " +
-                    $"is_flagged, fraud_score, flagged_reason FROM \"{_schema}\".fn_select_fraud_events(" +
+                    $"is_flagged, fraud_score, flagged_reason, rules_config_hash FROM {_quotedSchema}.fn_select_fraud_events(" +
                     $"@date_from, @date_to, @customer_id, @is_flagged_only, @transaction_type, @min_fraud_score, @page_size, @page_offset)",
                     conn);
                 cmd.Parameters.AddWithValue("date_from",
@@ -155,7 +158,7 @@ namespace fraud_poc_project_repo
                     (object?)(query.DateTo?.ToDateTimeFromYyyyMmDdHhMmSs()) ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("customer_id", (object?)query.CustomerId ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("is_flagged_only",
-                    forceFlaggedOnly ? true : (object?)query.IsFlaggedOnly ?? DBNull.Value);
+                    (object?)query.IsFlaggedOnly ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("transaction_type", (object?)query.TransactionType ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("min_fraud_score", (object?)query.MinFraudScore ?? DBNull.Value);
                 cmd.Parameters.AddWithValue("page_size", pageSize);
@@ -171,18 +174,10 @@ namespace fraud_poc_project_repo
             catch (Exception ex)
             {
                 // Filter values (customer ID, query JSON) are not logged; they can identify a customer.
-                var logMessage = forceFlaggedOnly
-                    ? "Failed to retrieve flagged fraud events"
-                    : "Failed to retrieve fraud events";
-                _logger.LogError(ex, "{LogMessage}", logMessage);
+                _logger.LogError(ex, "Failed to retrieve fraud events");
                 throw;
             }
         }
-
-        // Convenience method that returns only flagged fraud events (is_flagged_only = true).
-        // Equivalent to calling QueryFraudEventsAsync(query, forceFlaggedOnly: true).
-        public async Task<IEnumerable<FraudEventRecord>> QueryFlaggedOnlyFraudEventsAsync(FraudQueryDto query)
-            => await QueryFraudEventsAsync(query, forceFlaggedOnly: true).ConfigureAwait(false);
 
         // Looks up every rule result that was recorded for one specific fraud event.
         public async Task<IEnumerable<FraudRuleSetRecord>> GetRuleResultsForEventAsync(long fraudEventId)
@@ -195,8 +190,8 @@ namespace fraud_poc_project_repo
                 await conn.OpenAsync().ConfigureAwait(false);
 
                 await using var cmd = new NpgsqlCommand(
-                    $"SELECT id, fraud_event_id, rule_code, rule_description, is_triggered, score_contribution " +
-                    $"FROM \"{_schema}\".fn_select_fraud_rule_results(@fraud_event_id)", conn);
+                    $"SELECT id, fraud_event_id, rule_code, rule_description, is_triggered, score_contribution, evidence " +
+                    $"FROM {_quotedSchema}.fn_select_fraud_rule_results(@fraud_event_id)", conn);
                 cmd.Parameters.AddWithValue("fraud_event_id", fraudEventId);
 
                 await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
@@ -224,7 +219,7 @@ namespace fraud_poc_project_repo
 
                 await using var cmd = new NpgsqlCommand(
                     $"SELECT id, roleid, rolename " +
-                    $"FROM \"{_schema}\".role", conn);
+                    $"FROM {_quotedSchema}.role", conn);
 
                 await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
                 while (await reader.ReadAsync().ConfigureAwait(false))
@@ -257,7 +252,7 @@ namespace fraud_poc_project_repo
 
                 await using var cmd = new NpgsqlCommand(
                     $"SELECT id, username, password, roleid " +
-                    $"FROM \"{_schema}\".login", conn);
+                    $"FROM {_quotedSchema}.login", conn);
 
                 await using var reader = await cmd.ExecuteReaderAsync().ConfigureAwait(false);
                 while (await reader.ReadAsync().ConfigureAwait(false))
@@ -287,7 +282,8 @@ namespace fraud_poc_project_repo
             RuleCode = r.DBNullString("rule_code") ?? string.Empty,
             RuleDescription = r.DBNullString("rule_description") ?? string.Empty,
             IsTriggered = r.GetBoolean(r.GetOrdinal("is_triggered")),
-            ScoreContribution = r.GetDecimal(r.GetOrdinal("score_contribution"))
+            ScoreContribution = r.GetDecimal(r.GetOrdinal("score_contribution")),
+            Evidence = r.DBNullString("evidence")
         };
 
         // Turns one database row into a FraudEventRecord object (transaction + outcome).
@@ -311,7 +307,8 @@ namespace fraud_poc_project_repo
             },
             IsFlagged = r.GetBoolean(r.GetOrdinal("is_flagged")),
             FraudScore = r.GetDecimal(r.GetOrdinal("fraud_score")),
-            FlaggedReason = r.DBNullString("flagged_reason")
+            FlaggedReason = r.DBNullString("flagged_reason"),
+            RulesConfigHash = r.DBNullString("rules_config_hash")
         };
 
     }

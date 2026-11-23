@@ -5,6 +5,6 @@ namespace fraud_poc_project_buss.Interfaces
     public interface ILoginService
     {
         // Checks lockout, validates the credentials, issues a token and records metrics.
-        LoginResult Login(string? username, string? password);
+        Task<LoginResult> LoginAsync(string? username, string? password, string? clientAddress);
     }
 }
