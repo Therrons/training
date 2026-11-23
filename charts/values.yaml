@@ -23,8 +23,7 @@ env:
   DB_HOST: "fraud-poc-project-postgres"
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
-  DB_USERNAME: "therrons"
-  DB_PASSWORD: "therrons"
+  # DB_USERNAME / DB_PASSWORD come from AWS Secrets Manager at deploy time (deploy-https.ps1 --set); never stored here
 
 containerPort: 8083
 service:

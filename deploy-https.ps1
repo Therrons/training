@@ -81,6 +81,12 @@ try {
         exit
     }
 
+    # Release builds refuse to start without Kafka SASL credentials (TransportSecurity.ValidateKafka)
+    if (-not $KAFKA_USER -or -not $KAFKA_PASSWORD) {
+        Write-Host "ERROR: Missing Kafka credentials in secrets (kafka_user / kafka_password)" -ForegroundColor Red
+        exit
+    }
+
     if (-not $API_USERNAME -or -not $API_PASSWORD) {
         Write-Host "ERROR: Missing API credentials in secrets" -ForegroundColor Red
         exit

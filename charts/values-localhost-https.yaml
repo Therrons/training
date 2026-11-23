@@ -22,10 +22,8 @@ env:
   DB_HOST: "fraud-poc-project-postgres"
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
-  DB_USERNAME: "therrons"
-  DB_PASSWORD: "therrons"
-  KAFKA_USER: "kafka-admin"
-  KAFKA_PASSWORD: "kafka-admin-pass"
+  # DB_USERNAME / DB_PASSWORD come from AWS Secrets Manager at deploy time (deploy-https.ps1 --set); never stored here
+  # KAFKA_USER / KAFKA_PASSWORD come from AWS Secrets Manager at deploy time (deploy-https.ps1 --set)
   API_USERNAME: "fraud-analyst"
   API_PASSWORD: "SecurePass123!"
 

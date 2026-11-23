@@ -2,7 +2,7 @@ name: Deploy – Build & Push Docker Image
 
 # Builds Docker image and pushes to DockerHub
 # Runs on pushes to develop, Docker, and K8s branches
-# Note: K8s deployment is handled locally via deploy-https.sh script
+# Note: K8s deployment is handled locally via deploy-https.ps1 (PowerShell), which reads DB and Kafka credentials from AWS Secrets Manager
 on:
   push:
     branches: [ "develop", "Docker", "K8s" ]
@@ -56,8 +56,8 @@ jobs:
           echo "::add-mask::$DB_USERNAME"
           echo "::add-mask::$DB_PASSWORD"
 
-          echo "DB_USERNAME=$DB_USERNAME" >> "$GITHUB_ENV"
-          echo "DB_PASSWORD=$DB_PASSWORD" >> "$GITHUB_ENV"
+          # Values are not exported to GITHUB_ENV: no later step in this workflow uses them,
+          # and exporting would expose them to every subsequent step.
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
@@ -99,7 +99,7 @@ jobs:
           echo "Latest: ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:latest"
           echo ""
           echo "Next step: Run locally on your machine:"
-          echo "  bash deploy-https.sh"
+          echo "  .\\deploy-https.ps1"
           echo ""
           echo "This will:"
           echo "  1. Fetch secrets from AWS Secrets Manager"
