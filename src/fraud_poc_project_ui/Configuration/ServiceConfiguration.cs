@@ -52,7 +52,9 @@ namespace fraud_poc_project.Configuration
 
         private static void RegisterRetryPipeline(WebApplicationBuilder builder)
         {
-            var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>();
+            // Fail at startup with a clear message if the retry settings are missing from configuration
+            var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>()
+                ?? throw new InvalidOperationException("ResiliencePipeLineSettings section is missing from configuration.");
 
             builder.Services.AddResiliencePipeline("exception", x =>
             {

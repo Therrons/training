@@ -15,7 +15,8 @@ replicaCount: 1   # default; overridden per environment below
 env:
   ASPNETCORE_URLS: "http://0.0.0.0:8083"
   ASPNETCORE_ENVIRONMENT: "RELEASE"
-  ASPNETCORE_ALLOWEDHOSTS: "*"
+  # Release refuses "*": list every host the ingress serves, separated by semicolons
+  AllowedHosts: "api.localtest.me"
   BUILD_DATE: ""
   BUILD_VERSION: ""
   # Kubernetes service names for internal communication

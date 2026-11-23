@@ -15,7 +15,8 @@ replicaCount: 1   # default; overridden per environment below
 env:
   ASPNETCORE_URLS: "http://0.0.0.0:8080"
   ASPNETCORE_ENVIRONMENT: "LOC"
-  ASPNETCORE_ALLOWEDHOSTS: "*"
+  # Empty = any host, allowed only outside RELEASE
+  AllowedHosts: ""
   BUILD_DATE: ""
   BUILD_VERSION: ""
 

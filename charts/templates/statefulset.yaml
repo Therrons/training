@@ -39,6 +39,11 @@ spec:
             - name: BUILD_VERSION
               value: {{ .Values.env.BUILD_VERSION | quote }}
             {{- end }}
+            # Release builds refuse to start without an explicit AllowedHosts list
+            {{- if .Values.env.AllowedHosts }}
+            - name: AllowedHosts
+              value: {{ .Values.env.AllowedHosts | quote }}
+            {{- end }}
             {{- if and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName }}
             - name: DB_USERNAME
               valueFrom:

@@ -47,9 +47,7 @@ persistence:
 ingress:
   enabled: true
   className: traefik
-  host: 
-    - api.localtest.me
-    - localhost
+  host: api.localtest.me
   tls:
     enabled: false
     secretName: ""

@@ -15,7 +15,7 @@ replicaCount: 1
 env:
   ASPNETCORE_URLS: "http://0.0.0.0:8083"
   ASPNETCORE_ENVIRONMENT: "RELEASE"
-  ASPNETCORE_ALLOWEDHOSTS: "*"
+  AllowedHosts: "localhost;api.localtest.me"
   BUILD_DATE: ""
   BUILD_VERSION: ""
   # Kubernetes service names for internal communication
