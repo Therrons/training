@@ -1,8 +1,6 @@
 using FluentAssertions;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Services;
-using fraud_poc_project_buss.Dto;
-using fraud_poc_project_buss.Interfaces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.IdentityModel.Tokens;
@@ -38,26 +36,8 @@ namespace fraud_poc_project.Tests.Services
             return mock;
         }
 
-        // Builds a cache with one role and one login, as if loaded from the database
-        private static async Task<ReferenceDataCache> DatabaseCache(string username, int loginRoleId, string roleName = "Admin")
-        {
-            var repository = new Mock<IFraudRepository>();
-            repository.Setup(r => r.GetRoleResultsAsync()).ReturnsAsync(new List<Roles>
-            {
-                new() { RoleId = 1, RoleName = roleName }
-            });
-            repository.Setup(r => r.GetUsersResultsAsync()).ReturnsAsync(new List<Logins>
-            {
-                new() { UserserName = username, PassWord = "hash", RoleId = loginRoleId }
-            });
-
-            var cache = new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance);
-            await cache.LoadAsync(repository.Object);
-            return cache;
-        }
-
-        private static JwtService Create(IConfiguration configuration, IAuthenticationService authentication, ReferenceDataCache cache) =>
-            new(configuration, authentication, cache, NullLogger<JwtService>.Instance);
+        private static JwtService Create(IConfiguration configuration, IAuthenticationService authentication) =>
+            new(configuration, authentication, NullLogger<JwtService>.Instance);
 
         // The role claim is written under its JWT name "role", not the ClaimTypes.Role URI
         private const string RoleClaim = "role";
@@ -67,7 +47,7 @@ namespace fraud_poc_project.Tests.Services
         [Fact]
         public void Constructor_WithoutSecret_Throws()
         {
-            var act = () => Create(Configuration(secret: null), Authentication(true).Object, new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var act = () => Create(Configuration(secret: null), Authentication(true).Object);
 
             act.Should().Throw<InvalidOperationException>().WithMessage("*JWT Secret not configured*");
         }
@@ -75,8 +55,7 @@ namespace fraud_poc_project.Tests.Services
         [Fact]
         public void Constructor_ReadsExpirationFromConfiguration()
         {
-            var service = Create(Configuration(expirationMinutes: "15"), Authentication(true).Object,
-                new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var service = Create(Configuration(expirationMinutes: "15"), Authentication(true).Object);
 
             service.ExpirationMinutes.Should().Be(15);
         }
@@ -84,8 +63,7 @@ namespace fraud_poc_project.Tests.Services
         [Fact]
         public void Constructor_WithoutExpiration_DefaultsToSixtyMinutes()
         {
-            var service = Create(Configuration(), Authentication(true).Object,
-                new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var service = Create(Configuration(), Authentication(true).Object);
 
             service.ExpirationMinutes.Should().Be(60);
         }
@@ -93,17 +71,15 @@ namespace fraud_poc_project.Tests.Services
         [Fact]
         public void GenerateToken_InvalidCredentials_ReturnsNull()
         {
-            var service = Create(Configuration(), Authentication(false).Object,
-                new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var service = Create(Configuration(), Authentication(false).Object);
 
             service.GenerateToken("fraud-analyst", "wrong").Should().BeNull();
         }
 
         [Fact]
-        public void GenerateToken_WhenLoginsNotLoadedFromDatabase_GivesTheAnalystRole()
+        public void GenerateToken_ValidCredentials_GivesTheAnalystRole()
         {
-            var service = Create(Configuration(), Authentication(true).Object,
-                new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var service = Create(Configuration(), Authentication(true).Object);
 
             var result = service.GenerateToken("fraud-analyst", "pw");
 
@@ -114,36 +90,9 @@ namespace fraud_poc_project.Tests.Services
         }
 
         [Fact]
-        public async Task GenerateToken_WhenLoadedFromDatabase_GivesTheDatabaseRole()
-        {
-            var cache = await DatabaseCache("fraud-admin", loginRoleId: 1, roleName: "Admin");
-            var service = Create(Configuration(), Authentication(true).Object, cache);
-
-            var result = service.GenerateToken("fraud-admin", "pw");
-
-            ReadToken(result!.Value.token).Claims
-                .Where(c => c.Type == RoleClaim).Select(c => c.Value)
-                .Should().Equal("Admin");
-        }
-
-        [Fact]
-        public async Task GenerateToken_LoginWithNoMatchingRole_IssuesTokenWithoutRoles()
-        {
-            // The login points at role 99, which does not exist, so no role claim is added
-            var cache = await DatabaseCache("fraud-orphan", loginRoleId: 99);
-            var service = Create(Configuration(), Authentication(true).Object, cache);
-
-            var result = service.GenerateToken("fraud-orphan", "pw");
-
-            result.Should().NotBeNull();
-            ReadToken(result!.Value.token).Claims.Should().NotContain(c => c.Type == RoleClaim);
-        }
-
-        [Fact]
         public void GenerateToken_ReturnsAVerifiableTokenWithTheUserAndIssuer()
         {
-            var service = Create(Configuration(), Authentication(true).Object,
-                new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var service = Create(Configuration(), Authentication(true).Object);
 
             var result = service.GenerateToken("fraud-analyst", "pw");
 
@@ -166,8 +115,7 @@ namespace fraud_poc_project.Tests.Services
         [Fact]
         public void GenerateToken_TokenExpiresAfterTheConfiguredMinutes()
         {
-            var service = Create(Configuration(expirationMinutes: "30"), Authentication(true).Object,
-                new ReferenceDataCache(NullLogger<ReferenceDataCache>.Instance));
+            var service = Create(Configuration(expirationMinutes: "30"), Authentication(true).Object);
 
             var result = service.GenerateToken("fraud-analyst", "pw");
 

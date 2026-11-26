@@ -16,6 +16,13 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
     public class ApiTestFixture : IAsyncLifetime
     {
         private WebApplicationFactory<Program> _factory;
+
+        // Generated for each run, and used both to configure the API and to log in
+        private readonly string _loginUsername = "integration-analyst";
+        private readonly string _loginPassword = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(24));
+
+        public string LoginUsername => _loginUsername;
+        public string LoginPassword => _loginPassword;
         public HttpClient Client { get; private set; }
         public string JwtToken { get; private set; }
 
@@ -60,8 +67,10 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
                             ["JwtSettings:Issuer"] = "fraud-poc-api",
                             ["JwtSettings:Audience"] = "fraud-poc-api-client",
                             ["JwtSettings:ExpirationMinutes"] = "60",
-                            // Logins come from the database only. This overrides appsettings.LOC.json, which allows the fallback.
-                            ["LoginSecuritySettings:AllowConfiguredCredentialFallback"] = "false",
+                            // The API login is the configured pair. A new random pair is used for every test run,
+                            // so no test credential is stored in the code or the repository.
+                            ["API_USERNAME"] = _loginUsername,
+                            ["API_PASSWORD"] = _loginPassword,
                             // Kafka configuration for test
                             ["KafkaSettings:BrokerSettings:BootstrapServers"] = "localhost:9094",
                             ["KafkaSettings:BrokerSettings:SaslMechanism"] = "Plain",
@@ -93,8 +102,8 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
         {
             var loginRequest = new
             {
-                username = "fraud-analyst",
-                password = "SecurePass123!"
+                username = _loginUsername,
+                password = _loginPassword
             };
 
             var response = await Client.PostAsJsonAsync("/api/fraud/login", loginRequest);

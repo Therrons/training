@@ -12,14 +12,14 @@ Rotate every credential in the AWS Secrets Manager secret (the one named by `AWS
 | `KAFKA_USER`, `KAFKA_PASSWORD` | Kafka SASL login |
 | `API_USERNAME`, `API_PASSWORD` | Login to the fraud API |
 
-The API password is checked against the `login` table, which stores PBKDF2 hashes. After changing it, update the row for that user (see `V1_0_8__login_attempts.sql` and `src/fraud_poc_project_ui/database`).
+The API login is checked against `API_USERNAME` and `API_PASSWORD` in the AWS secret. Changing them needs no database change.
 
 ## Steps
 
 1. **Create the new value** in each system first, so the old credential keeps working until the switch.
    - PostgreSQL: `ALTER ROLE <user> WITH PASSWORD '<new>';`
    - Kafka: create or update the SASL user and its ACLs on the broker.
-   - API: update the password hash in the `login` table.
+   - API: no change is needed in a system. The new values go into the AWS secret in step 2.
 2. **Update the AWS secret** with a new JSON value. Keep the existing key names. Use the AWS console or:
    ```powershell
    aws secretsmanager put-secret-value --secret-id <AWS_SECRET_NAME> --region <AWS_REGION> --secret-string file://new-secret.json

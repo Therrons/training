@@ -112,7 +112,6 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddSingleton<ICustomerHistoryProvider>(sp =>
                 new CustomerHistoryProvider(connectionString, historySchema,
                     sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<CustomerHistoryProvider>>()));
-            builder.Services.AddSingleton<ReferenceDataCache>();
         }
 
         private static void SetupDatabase(WebApplicationBuilder builder)

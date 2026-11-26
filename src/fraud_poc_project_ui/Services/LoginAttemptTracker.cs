@@ -15,9 +15,6 @@ namespace fraud_poc_project.Services
 
         public int LockoutMinutes { get; set; } = 15;
 
-        // When true, the API_USERNAME/API_PASSWORD pair is accepted if the database logins cannot be loaded.
-        // Off by default, so an outage cannot silently switch authentication to the configured pair.
-        public bool AllowConfiguredCredentialFallback { get; set; } = false;
     }
 
     // Lockout state lives in the shared store, so a lock applied by one instance holds on every instance.

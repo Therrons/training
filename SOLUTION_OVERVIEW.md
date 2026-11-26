@@ -13,7 +13,7 @@ It is written from the code as it stands. Where something was not verified by ru
 | Brief requirement | How the solution meets it |
 |---|---|
 | Process categorized transaction events | Consumes JSON `TransactionEvent` messages from a Kafka topic, in batches, using a background worker per partition. Events are validated before scoring. |
-| Apply fraud rules per transaction | Five configurable `IFraudRule` implementations are evaluated against every transaction. Each rule contributes a weighted score. |
+| Apply fraud rules per transaction | Seven configurable rules are evaluated against every transaction: five `IFraudRule` rules that look at the transaction alone, and two `IHistoricalFraudRule` rules (`VELOCITY`, `AMOUNT_DEVIATION`) that also use the customer's recent history. Each rule contributes a weighted score. |
 | Flag potential fraud | A transaction is flagged when the capped, summed score reaches `FlagThreshold` (default 40). The triggered rule codes are stored as the reason. |
 | Store the results | PostgreSQL. Each transaction is written to `fraud_event`, with one row per rule in `fraud_rule_result`, inside one DB transaction. |
 | Retrieve via an API | ASP.NET Core REST API under `api/fraud`, JWT-protected, with filtering and paging. |
@@ -24,14 +24,13 @@ Technology: .NET 10 (`net10.0`), ASP.NET Core, Confluent.Kafka 2.16.0, Npgsql 10
 
 ## 2. Solution structure
 
-The solution is four projects plus three test projects.
+The solution is three source projects plus three test projects.
 
 | Project | Role | Key contents |
 |---|---|---|
 | `fraud_poc_project_buss` | Business logic and shared models. | Fraud rules (`FraudRules.cs`), scoring (`Service/FraudEvaluationService.cs`), event validation (`Helper/TransactionEventValidator.cs`), DTOs (`Dto/`), settings classes (`Models/Settings/`). |
-| `fraud_poc_project_repo` | Data access and Kafka producer. | `FraudRepository.cs` (Npgsql calls to stored procedures and functions), `Kafka/FraudProducer.cs` (produces to topics, including the dead-letter topic), `Connection/DBConnection.cs`. |
+| `fraud_poc_project_repo` | Data access and Kafka producer. | `FraudRepository.cs` (Npgsql calls to stored procedures and functions), `Kafka/FraudProducer.cs` (produces to topics, including the dead-letter topic). |
 | `fraud_poc_project_ui` | Host: the ASP.NET Core API, the Kafka consumer, auth, metrics, health checks, DB migration scripts. | `Program.cs`, `Controllers/`, `Kafka/Consumer/`, `Services/`, `Middleware/`, `database/` (versioned SQL scripts). |
-| `fraud_poc_project_buss` dependencies | — | Referenced by both `repo` and `ui`. |
 | `tests/fraud_poc_project_buss.Tests` | Unit tests for rules, scoring, validation. | One test class per rule. |
 | `tests/fraud_poc_project_repo.Tests` | Repository tests. | `FraudRepositoryTests.cs`. |
 | `tests/fraud_poc_project.Tests` | API, controller, metrics, integration, load and stress tests. | `Integration/`, `LoadTests/`, `StressTests/`. |
@@ -48,7 +47,7 @@ flowchart LR
     K --> W[FraudConsumerWorker<br/>one per partition]
     W --> V{Deserialise +<br/>validate}
     V -- invalid / malformed --> DT[(dlt_kafka table)]
-    V -- valid, batch of up to 5 --> E[FraudEvaluationService<br/>run 5 rules, score, flag]
+    V -- valid, batch of up to 5 --> E[FraudEvaluationService<br/>run 7 rules, score, flag]
     E --> S[(PostgreSQL<br/>fraud_event + fraud_rule_result)]
     E -- evaluation failure --> KD[(Kafka DLT topic)]
     S --> API[FraudController<br/>GET api/fraud/events...]
@@ -60,7 +59,7 @@ Step by step:
 1. **Ingest.** `FraudConsumer` (a `BackgroundService`) starts one `FraudConsumerWorker` per partition of the transaction topic. The partition count is read from `KafkaAdminOptions:TopicOptions`. Each worker uses a Kafka consumer group with `EnableAutoCommit = false`.
 2. **Batch.** Messages accumulate until one of three triggers fires: batch size reached (`BatchSize`, 5 in the RELEASE/Test config), batch timeout (`BatchProcessTimeout`, 5 s), or partition EOF.
 3. **Deserialise and validate.** Each message is parsed with Newtonsoft. `TransactionEventValidator` then checks it (section 5.1). Bad messages are written to the `dlt_kafka` table and skipped. They are never scored or persisted.
-4. **Evaluate.** `FraudEvaluationService.Evaluate` runs every registered `IFraudRule` and computes the score and flag (section 4).
+4. **Evaluate.** `FraudEvaluationService.EvaluateAsync` runs every registered `IFraudRule`, then loads the customer's history and runs every `IHistoricalFraudRule`. It then computes the score and flag (section 4).
 5. **Persist.** `FraudRepository.SaveFraudEvaluationAsync` calls `sp_insert_fraud_event`, then `sp_insert_fraud_rule_result` once per rule, in a single database transaction. The write is wrapped in a Polly retry pipeline (`"exception"`).
 6. **Commit.** After the batch is handled, offsets are committed manually for each partition in the batch (last processed offset + 1). Dead-lettered messages count as processed.
 7. **Failure handling.**
@@ -73,9 +72,9 @@ Step by step:
 
 ## 4. Fraud rules and scoring
 
-### 4.1 The five rules
+### 4.1 The seven rules
 
-All rules implement `IFraudRule` (`RuleCode`, `RuleDescription`, `Evaluate(TransactionEvent)`) and read their own settings block from the `FraudRules` configuration section. Each rule has an `Enabled` switch. A disabled rule still produces a result row, with `IsTriggered = false`, `ScoreContribution = 0` and the description "Rule disabled", so every stored event has one result per rule.
+The first five rules implement `IFraudRule` (`RuleCode`, `RuleDescription`, `Evaluate(TransactionEvent)`). The last two implement `IHistoricalFraudRule` and also receive the customer's history, which `EvaluateAsync` loads before scoring. All seven read their own settings block from the `FraudRules` configuration section. Each rule has an `Enabled` switch. A disabled rule still produces a result row, with `IsTriggered = false`, `ScoreContribution = 0` and the description "Rule disabled", so every stored event has one result per rule.
 
 | Rule code | What it detects | Trigger condition | Default settings | Default score |
 |---|---|---|---|---|
@@ -84,11 +83,14 @@ All rules implement `IFraudRule` (`RuleCode`, `RuleDescription`, `Evaluate(Trans
 | `ATM_WITHDRAWAL_LIMIT` | ATM cash withdrawal above the single-transaction limit | (`TransactionType` = `ATM` or `Channel` = `ATM`) AND `abs(Amount) > Limit` | Limit 5 000 | 30 |
 | `ROUND_AMOUNT` | Large round-number amount, a common fraud pattern | `abs(Amount) >= MinimumAmount` AND `abs(Amount) % RoundnessMultiple == 0` | Minimum 1 000, multiple 1 000 | 10 |
 | `HIGH_RISK_MERCHANT` | Purchase in a high-risk merchant category | `MerchantCategory` is in the configured list (case-insensitive) | `gambling, casino, crypto, cryptocurrency, money_transfer, wire_transfer` | 25 |
+| `VELOCITY` | Many transactions in a short time | The customer's recent transactions, including this one, exceed `MaxTransactions` within `WindowMinutes` | 5 transactions in 10 minutes | 30 |
+| `AMOUNT_DEVIATION` | Amount far above the customer's normal spending | `abs(Amount)` is above `Multiplier` times the customer's average over `LookbackDays`, once at least `MinimumBaselineCount` earlier transactions exist | 5 times the average over 30 days, at least 10 earlier transactions | 30 |
 
 Notes on the rules:
 - Amount comparisons use `Math.Abs`, so reversals and negative amounts are treated the same as debits.
 - Category and country matching is case-insensitive. A missing `CountryCode` or `MerchantCategory` never triggers a rule.
 - `HighRiskCategories` is a comma-separated string, parsed into a case-insensitive set.
+- `AMOUNT_DEVIATION` stays quiet for new customers until `MinimumBaselineCount` earlier transactions exist, and never fires when the average is zero.
 
 ### 4.2 Scoring and flagging (`FraudEvaluationService`)
 
@@ -106,9 +108,9 @@ What this means in practice with default settings:
 | `FOREIGN_CNP` + `ROUND_AMOUNT` | 45 | Yes |
 | `FOREIGN_CNP` + `ATM_WITHDRAWAL_LIMIT` | 65 | Yes |
 | `HIGH_RISK_MERCHANT` + `ROUND_AMOUNT` | 35 | No |
-| All five rules | 140, capped to 100 | Yes |
+| All seven rules | 200, capped to 100 | Yes |
 
-The sum of the default contributions is 140, so the 100 cap takes effect when most rules fire together.
+The default contributions add up to 200 (40 + 35 + 30 + 10 + 25 + 30 + 30), so the 100 cap takes effect as soon as the triggered rules total more than 100.
 
 All weights, the threshold, the cap and the rule settings live in `appsettings*.json` under `FraudRules`. Changing a rule does not need a code change, but adding a new rule does (a new class implementing `IFraudRule`, registered in DI).
 
@@ -131,7 +133,7 @@ Runs before scoring. Every failure is collected and the event is dead-lettered w
 
 ### 5.2 Database schema
 
-Managed by versioned SQL scripts in `fraud_poc_project_ui/database/`. They run on every startup and are written to be re-runnable. The schema name comes from `Database:DBSchema` (default `fr`).
+Managed by versioned SQL scripts in `fraud_poc_project_ui/database/`. They run on startup only when `Database:CreateDatabaseOnStartup` is `true`. The RELEASE configuration sets it to `false`, so in release the scripts are applied by hand, in version order, including `V1_0_8__login_attempts.sql`. The scripts are written to be re-runnable. The schema name comes from `Database:DBSchema` (default `fr`).
 
 | Object | Purpose |
 |---|---|
@@ -143,6 +145,8 @@ Managed by versioned SQL scripts in `fraud_poc_project_ui/database/`. They run o
 | `sp_insert_dlt_error` | Writes to `dlt_kafka`. |
 | `fn_select_fraud_events` | Filtered, paged query used by the events endpoint. |
 | `fn_select_fraud_rule_results` | Rule results for one event. |
+| `login`, `role` | Legacy tables from the earlier database-login design. Authentication no longer reads them. Candidates for removal. |
+| `login_attempt` | Shared lockout state, keyed by a SHA-256 hash of username and client address (`V1_0_8`). |
 
 Idempotency: Kafka delivery is at-least-once, so the same transaction can arrive twice. The `transaction_id` upsert and the (event, rule) upsert make a redelivery overwrite the same rows instead of duplicating them. V1_0_7 also removes duplicates left by earlier versions before adding the unique constraint.
 
@@ -150,13 +154,13 @@ Idempotency: Kafka delivery is at-least-once, so the same transaction can arrive
 
 ## 6. The API
 
-Base path `api/fraud`. Swagger is served at `/swagger`. Outside the `loc` environment, Swagger UI only offers GET, POST and PUT as submit methods. The app listens on port 8083 outside `loc`.
+Base path `api/fraud`. Swagger is served at `/swagger` in every environment except RELEASE, where it is not mapped. Outside the `loc` environment, Swagger UI only offers GET, POST and PUT as submit methods. The app listens on port 8083 outside `loc`.
 
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
-| POST | `/api/fraud/login` | Anonymous | Exchanges a username and password for a JWT (Bearer, default 60 minutes). Five failures lock the account for 15 minutes. Locked attempts return 429. |
-| GET | `/api/fraud/events` | `Analyst` role | Lists stored fraud evaluations, with optional filters and paging. |
-| GET | `/api/fraud/events/{fraudEventId}/rules` | `Analyst` role | Returns the per-rule results for one event. Returns 404 if the event does not exist. |
+| POST | `/api/fraud/login` | Anonymous | Exchanges a username and password for a JWT (Bearer, default 60 minutes). The pair is checked against `API_USERNAME` and `API_PASSWORD` from AWS Secrets Manager, and every authenticated user gets the `Analyst` role. Five failures for the same username from the same client address lock that pair for 15 minutes. Locked attempts return 429 with `Retry-After`. |
+| GET | `/api/fraud/events` | `Analyst` or `Admin` role | Lists stored fraud evaluations, with optional filters and paging. |
+| GET | `/api/fraud/events/{fraudEventId}/rules` | `Analyst` or `Admin` role | Returns the per-rule results for one event. Returns 404 if the event does not exist. |
 
 Filters on `GET /api/fraud/events` (all optional):
 
@@ -173,16 +177,16 @@ Filters on `GET /api/fraud/events` (all optional):
 Response shape: a list of `FraudEventRecord`, each with the transaction fields (`Event`), `IsFlagged`, `FraudScore`, `FlaggedReason` and `RuleResults`. Each rule result has `RuleCode`, `RuleDescription`, `IsTriggered` and `ScoreContribution`.
 
 Other endpoints in the same host:
-- `api/metrics/*` (Analyst): snapshot, summary, transactions, performance, per-rule stats, authentication, database, Kafka. `POST api/metrics/reset` clears them.
-- `api/load/simulate` (Admin): runs a load simulation.
-- Health checks (`ConfigureHealthChecks`), including a Kafka broker check and Kubernetes probes.
+- `api/metrics/*` (`Analyst` or `Tester`): snapshot, summary, transactions, performance, per-rule stats, authentication, database, Kafka. `POST api/metrics/reset` clears them.
+- `api/load/simulate` (`Analyst` or `Admin`): runs a load simulation.
+- Health probes (`ConfigureHealthChecks`): `/health/liveness` runs no checks, so it never calls the database. `/health/readiness` checks that the database is reachable and that `fraud_event` and `login_attempt` exist. The Kafka broker check is not part of the probes.
 
 Cross-cutting concerns:
 - **Correlation IDs** (`CorrelationIdMiddleware`, registered in `Program.cs`): reads or generates an `X-Correlation-ID` per HTTP request, echoes it in the response and adds it to the log scope. It applies to API requests only. Kafka processing uses the `CorrelationId` carried in the event payload instead.
 - **XSS validation** (`CheckForXssMiddleware` and `[ValidateXss]` on controllers).
 - **CORS** configured from `CorsSettings`.
 - **Forwarded headers** are only trusted from configured `KnownProxies` (Traefik).
-- **Secrets:** locally, `secrets.json` is loaded when the environment is `loc`. Otherwise configuration comes from the environment and AWS.
+- **Secrets:** locally, `secrets.json` is loaded when the environment is `loc`. Otherwise configuration comes from environment variables. In the cluster these are set from AWS Secrets Manager, either by `deploy-https.ps1` or by the ExternalSecret in the chart.
 
 ---
 
@@ -194,7 +198,8 @@ Cross-cutting concerns:
 | `KafkaSettings` | Broker settings, topic and partition definitions (`TopicOptions`), `ConsumerSettings` (`TransactionTopic`, `BatchSize` 5, `BatchProcessTimeout` 5 s, `ConsumeMessageIntervalMs` 10, `StartWorkerRetry` 2), producer and idempotence settings. |
 | `ConnectionStrings:PostgreSQL` | Database connection. |
 | `Database:DBSchema` | Schema name, default `fr`. |
-| `LoginSecuritySettings` | Max failed attempts 5, failure window 15 min, lockout 15 min, rate limit 10 per minute. |
+| `LoginSecuritySettings` | Max failed attempts 5, failure window 15 min, lockout 15 min. |
+| `RequestProtection` | Login attempts 10 per minute and API requests 120 per minute, per client IP, with a 64 KB request body limit. The counters are held in memory, so each instance has its own. |
 | `ForwardedHeaders:KnownProxies` | Trusted proxy IPs. |
 
 Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePipeLineSettings` section configures the Polly retry pipeline (`"exception"`) used around database writes and dead-letter production.
@@ -203,9 +208,9 @@ Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePi
 
 ## 8. Observability
 
-- **Logging:** Serilog to console and file. Sensitive payloads are logged through a dedicated `LogSensitiveData` helper. Repository errors log identifiers only (`CorrelationId`, `TransactionId`), not customer or amount data.
+- **Logging:** Serilog to the console; no file sink is configured. Sensitive payloads go through the `LogSensitiveData` helper (`Helper/Extensions_Helper.cs`). Repository errors log the identifiers of the record concerned, such as `TransactionId`.
 - **Metrics:** `MetricsService` (singleton) tracks per-rule trigger counts and timings, transaction counts and flagged counts, database and Kafka operation timings, and authentication attempts. These counters are held in memory, so each instance has its own. They are exposed through the `api/metrics` endpoints.
-- **Health:** ASP.NET Core health checks, plus a Kafka broker check.
+- **Health:** the liveness and readiness probes described in section 6.
 
 ---
 
@@ -215,17 +220,18 @@ Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePi
 |---|---|---|
 | `fraud_poc_project_buss.Tests` | Each rule's trigger and non-trigger cases, disabled-rule behaviour, scoring and cap, flag threshold, validator rules. | Pure unit tests, no infrastructure. |
 | `fraud_poc_project_repo.Tests` | Repository behaviour. | |
-| `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, plus load and stress test classes.
+| `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, plus load and stress test classes. | Integration tests are tagged `Category=Integration` and need a Postgres database and a Kafka broker. |
 
-Around 143 `[Fact]`/`[Theory]` attributes exist across the three projects.
+About 305 `[Fact]` and `[Theory]` attributes exist across the test projects.
 
 ---
 
 ## 10. Deployment
 
-- **Local:** `docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
-- **Container:** `Dockerfile` builds the image. The `docker-publish.yml` workflow publishes it. `deploy-https.ps1` installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS.
-- **Cloud/infra:** `Terraform Template/` and `charts/` (Helm). `deploy.yml` is the deployment workflow.
+- **Local:** `System Prerequisites/docker-compose.kafka.traefik.postgresql.yml` brings up Kafka, Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
+- **Container:** `Dockerfile` builds the image. `deploy.yml` builds and pushes it to Docker Hub on pushes to `develop`, `Docker` and `K8s`. `docker-publish.yml` builds the image and lints and templates the Helm chart. Nothing deploys to a cluster from CI.
+- **Local cluster:** `deploy-https.ps1` reads the database and Kafka credentials from AWS Secrets Manager and installs the chart into a local Kubernetes cluster (Rancher Desktop) over HTTPS. It is run by hand.
+- **Cloud/infra:** `Terraform Template/` and `charts/` (Helm). `CREDENTIAL_ROTATION.md` describes how the AWS secret is rotated.
 
 ---
 
@@ -233,10 +239,10 @@ Around 143 `[Fact]`/`[Theory]` attributes exist across the three projects.
 
 These come from reading the code. They are not defects I confirmed by running it.
 
-1. **Hard-coded demo credentials in `README.txt`.** The file lists a username and password for the login endpoint. If that password is live anywhere, it should be rotated and removed from the repo.
-2. **Score cap vs. default weights.** The default contributions add to 140 against a cap of 100, so when several rules fire, their weights are compressed. This is probably intentional, but the team should confirm it.
+1. **Plaintext login password in `README.txt`.** The README lists the login username `fraud-analyst` and its password. It is in git history as well as the current file. Remove it from the repository and rotate that password.
+2. **Score cap vs. default weights.** The default contributions add to 200 against a cap of 100, so when several rules fire, their weights are compressed. This is probably intentional, but the team should confirm it.
 3. **Per-instance state.** Metrics are in memory per instance.
-4. **Sensitive logging.** `LogSensitiveData` writes full transaction results. Confirm it is disabled outside local and test environments.
+4. **Sensitive logging.** I have not checked what `LogSensitiveData` writes. Confirm that it is disabled outside local and test environments.
 5. **Rule description on disabled rules.** Disabled rules are stored with the description "Rule disabled", so the stored description does not say which rule it was. Only the code identifies it.
 
 ---
