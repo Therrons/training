@@ -6,9 +6,15 @@ using System.Collections.Generic;
 
 namespace fraud_poc_project.Configuration
 {
+    /// <summary>
+    /// Configures Swagger generation, including the JWT bearer security scheme for the API documentation.
+    /// </summary>
     [ExcludeFromCodeCoverage]
     public static class ConfigureSwaggerForRancher
     {
+        /// <summary>
+        /// Registers Swagger generation with the API description and the JWT bearer security scheme.
+        /// </summary>
         public static void ConfigureSwagger(this WebApplicationBuilder builder)
         {
             builder.Services.AddSwaggerGen(c =>

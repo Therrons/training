@@ -118,7 +118,7 @@ namespace fraud_poc_project.Tests.Kafka
         {
             var harness = Build();
             harness.Evaluation.Setup(e => e.EvaluateAsync(It.IsAny<TransactionEvent>()))
-                .ReturnsAsync((FraudEventRecord?)null);
+                .ReturnsAsync((FraudEventRecord)null!);
             var item = Item();
 
             await harness.Worker.HandleTransactionAsync(item, CancellationToken.None);

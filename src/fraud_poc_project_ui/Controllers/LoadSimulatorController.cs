@@ -41,6 +41,9 @@ namespace fraud_poc_project.Controllers
 
         private readonly IServiceScopeFactory _serviceScopeFactory;
 
+        /// <summary>
+        /// Initialises the controller with the producer, consumer settings, logger and scope factory.
+        /// </summary>
         public LoadSimulatorController(
             IFraudProducer producer,
             IOptions<FraudKafkaConsumerSettings> consumerSettings,
@@ -54,7 +57,9 @@ namespace fraud_poc_project.Controllers
             _serviceScopeFactory = serviceScopeFactor;
         }
 
-        // Produce a batch of synthetic transaction events to the fraud topic.
+        /// <summary>
+        /// Produce a batch of synthetic transaction events to the fraud topic.
+        /// </summary>
         [HttpPost("simulate")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
         public async Task<ActionResult<LoadSimulationResult>> Simulate(

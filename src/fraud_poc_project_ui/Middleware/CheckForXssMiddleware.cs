@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 namespace fraud_poc_project.Middleware
 {
     // Rejects requests to [ValidateXss] endpoints whose path, query string or body look like markup.
+    /// <summary>Rejects requests to endpoints marked with ValidateXss when the path, query string or body looks like markup, returning 400.</summary>
     public class CheckForXssMiddleware
     {
         private const string FlagHeader = "XXSValidation";
@@ -16,11 +17,13 @@ namespace fraud_poc_project.Middleware
 
         private readonly RequestDelegate _next;
 
+        /// <summary>Creates the middleware with the next request delegate in the pipeline.</summary>
         public CheckForXssMiddleware(RequestDelegate next)
         {
             _next = next ?? throw new ArgumentNullException(nameof(next));
         }
 
+        /// <summary>Checks the request when its endpoint requires XSS validation, then either returns 400 or calls the next middleware.</summary>
         public async Task InvokeAsync(HttpContext context)
         {
             var validate = context.GetEndpoint()?.Metadata.GetMetadata<ValidateXssAttribute>() != null;
@@ -66,6 +69,7 @@ namespace fraud_poc_project.Middleware
         }
     }
 
+    /// <summary>Detects markup in request values that could be used for cross-site scripting.</summary>
     public static class XSSValidation
     {
         private static readonly char[] RedFlagChars = { '<', '&', '%' };
@@ -75,6 +79,7 @@ namespace fraud_poc_project.Middleware
             return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
         }
 
+        /// <summary>Returns true if the string contains a tag, HTML comment, or encoded tag start that could be used for XSS.</summary>
         public static bool IsPotentialXSS(string s)
         {
             var strLen = s.Length - 1;

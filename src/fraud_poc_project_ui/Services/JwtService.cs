@@ -15,6 +15,9 @@ using System.Text;
 
 namespace fraud_poc_project.Services
 {
+    /// <summary>
+    /// Creates and signs JWT bearer tokens for authenticated API users.
+    /// </summary>
     public class JwtService : IJwtService
     {
         private readonly IAuthenticationService _authService;
@@ -25,8 +28,14 @@ namespace fraud_poc_project.Services
         private readonly string _audience;
         private readonly int _expirationMinutes = 60;
 
+        /// <summary>
+        /// Gets the token lifetime in minutes.
+        /// </summary>
         public int ExpirationMinutes => _expirationMinutes;
 
+        /// <summary>
+        /// Initialises the service and reads the JWT settings from configuration.
+        /// </summary>
         public JwtService(
             IConfiguration configuration,
             IAuthenticationService authService,
@@ -45,6 +54,9 @@ namespace fraud_poc_project.Services
             _logger.LogInformationOnly("JwtService initialized with issuer: {Issuer}, audience: {Audience}", _issuer, _audience);
         }
 
+        /// <summary>
+        /// Generates a signed token if the credentials are valid, or returns null otherwise.
+        /// </summary>
         public (string token, DateTime validFrom, DateTime validTo)? GenerateToken(string username, string password)
         {
             if (!_authService.ValidateCredentials(username, password))

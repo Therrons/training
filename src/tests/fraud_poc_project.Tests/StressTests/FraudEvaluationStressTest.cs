@@ -138,7 +138,7 @@ namespace fraud_poc_project.Tests.StressTests
                                     transactionCount++;
                                 }
                             }
-                            catch (Exception ex)
+                            catch (Exception)
                             {
                                 lock (latenciesLock)
                                 {

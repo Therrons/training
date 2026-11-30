@@ -165,14 +165,18 @@ namespace fraud_poc_project.Tests.Integration.Helpers
     public class TestScenarioBuilder
     {
         private List<TransactionEvent> _transactions = new List<TransactionEvent>();
-        private string _scenarioName = "Test Scenario";
+
+        /// <summary>
+        /// Name of the scenario, set by <see cref="Create"/>
+        /// </summary>
+        public string ScenarioName { get; private set; } = "Test Scenario";
 
         /// <summary>
         /// Creates a new scenario builder
         /// </summary>
         public static TestScenarioBuilder Create(string name = "Test Scenario")
         {
-            return new TestScenarioBuilder { _scenarioName = name };
+            return new TestScenarioBuilder { ScenarioName = name };
         }
 
         /// <summary>

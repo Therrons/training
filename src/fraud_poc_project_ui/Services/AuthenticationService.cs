@@ -6,15 +6,20 @@ using System;
 
 namespace fraud_poc_project.Services
 {
-    // Checks the API login against API_USERNAME and API_PASSWORD. In AWS these come from Secrets Manager
-    // (through deploy-https.ps1 or the ExternalSecret); locally they come from secrets.json.
-    // The database is not used for this check.
+    /// <summary>
+    /// Checks the API login against API_USERNAME and API_PASSWORD. In AWS these come from Secrets Manager
+    /// (through deploy-https.ps1 or the ExternalSecret); locally they come from secrets.json.
+    /// The database is not used for this check.
+    /// </summary>
     public class AuthenticationService : IAuthenticationService
     {
         private readonly string _validUsername;
         private readonly string _validPassword;
         private readonly ILogger<AuthenticationService> _logger;
 
+        /// <summary>
+        /// Initialises the service and reads the configured API username and password.
+        /// </summary>
         public AuthenticationService(IConfiguration configuration, ILogger<AuthenticationService> logger)
         {
             _logger = logger;
@@ -26,6 +31,9 @@ namespace fraud_poc_project.Services
             _logger.LogInformationOnly("AuthenticationService initialized");
         }
 
+        /// <summary>
+        /// Checks the supplied username and password against the configured API credentials.
+        /// </summary>
         public bool ValidateCredentials(string username, string password)
         {
             if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))

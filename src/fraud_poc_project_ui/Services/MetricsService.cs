@@ -7,6 +7,9 @@ using System.Linq;
 
 namespace fraud_poc_project.Services
 {
+    /// <summary>
+    /// Thread-safe in-memory collector for fraud detection, authentication, database and Kafka metrics.
+    /// </summary>
     public class MetricsService : IMetricsService
     {
         private readonly ILogger<MetricsService> _logger;
@@ -34,11 +37,17 @@ namespace fraud_poc_project.Services
         // Kafka metrics
         private Dictionary<string, OperationMetrics> _kafkaOperations = new();
 
+        /// <summary>
+        /// Initialises the metrics service with a logger.
+        /// </summary>
         public MetricsService(ILogger<MetricsService> logger)
         {
             _logger = logger;
         }
 
+        /// <summary>
+        /// Records a processed transaction, its fraud score and processing time.
+        /// </summary>
         public void RecordTransactionProcessed(bool isFlagged, decimal fraudScore, long elapsedMilliseconds)
         {
             lock (_lockObject)
@@ -60,6 +69,9 @@ namespace fraud_poc_project.Services
             }
         }
 
+        /// <summary>
+        /// Records the execution of a fraud rule and whether it was triggered.
+        /// </summary>
         public void RecordRuleExecution(string ruleCode, bool triggered, long elapsedMilliseconds)
         {
             lock (_lockObject)
@@ -82,6 +94,9 @@ namespace fraud_poc_project.Services
             }
         }
 
+        /// <summary>
+        /// Records a login attempt and whether it succeeded.
+        /// </summary>
         public void RecordAuthenticationAttempt(bool successful)
         {
             lock (_lockObject)
@@ -96,6 +111,9 @@ namespace fraud_poc_project.Services
             }
         }
 
+        /// <summary>
+        /// Records the duration of a database operation.
+        /// </summary>
         public void RecordDatabaseOperation(string operationType, long elapsedMilliseconds)
         {
             lock (_lockObject)
@@ -115,6 +133,9 @@ namespace fraud_poc_project.Services
             }
         }
 
+        /// <summary>
+        /// Records the duration of a Kafka operation.
+        /// </summary>
         public void RecordKafkaEvent(string eventType, long elapsedMilliseconds)
         {
             lock (_lockObject)
@@ -134,6 +155,9 @@ namespace fraud_poc_project.Services
             }
         }
 
+        /// <summary>
+        /// Returns a snapshot of all current metrics.
+        /// </summary>
         public MetricsSnapshot GetSnapshot()
         {
             lock (_lockObject)
@@ -163,6 +187,9 @@ namespace fraud_poc_project.Services
             }
         }
 
+        /// <summary>
+        /// Clears all recorded metrics.
+        /// </summary>
         public void Reset()
         {
             lock (_lockObject)
@@ -198,25 +225,79 @@ namespace fraud_poc_project.Services
         }
     }
 
+    /// <summary>
+    /// A point-in-time view of all collected metrics.
+    /// </summary>
     public class MetricsSnapshot
     {
+        /// <summary>
+        /// When the snapshot was taken (UTC).
+        /// </summary>
         public DateTime Timestamp { get; set; }
+        /// <summary>
+        /// Total number of transactions processed.
+        /// </summary>
         public long TotalTransactions { get; set; }
+        /// <summary>
+        /// Number of transactions flagged as potentially fraudulent.
+        /// </summary>
         public long FlaggedTransactions { get; set; }
+        /// <summary>
+        /// Proportion of transactions that were flagged.
+        /// </summary>
         public decimal FraudRate { get; set; }
+        /// <summary>
+        /// Average fraud score across all transactions.
+        /// </summary>
         public decimal AvgFraudScore { get; set; }
+        /// <summary>
+        /// Average transaction processing time in milliseconds.
+        /// </summary>
         public long AvgProcessingTime { get; set; }
+        /// <summary>
+        /// Maximum transaction processing time in milliseconds.
+        /// </summary>
         public long MaxProcessingTime { get; set; }
+        /// <summary>
+        /// Minimum transaction processing time in milliseconds.
+        /// </summary>
         public long MinProcessingTime { get; set; }
+        /// <summary>
+        /// 95th percentile transaction processing time in milliseconds.
+        /// </summary>
         public long P95ProcessingTime { get; set; }
+        /// <summary>
+        /// 99th percentile transaction processing time in milliseconds.
+        /// </summary>
         public long P99ProcessingTime { get; set; }
+        /// <summary>
+        /// Total number of login attempts.
+        /// </summary>
         public long TotalAuthenticationAttempts { get; set; }
+        /// <summary>
+        /// Number of successful login attempts.
+        /// </summary>
         public long SuccessfulAuthentications { get; set; }
+        /// <summary>
+        /// Proportion of login attempts that succeeded.
+        /// </summary>
         public decimal AuthenticationSuccessRate { get; set; }
+        /// <summary>
+        /// Per-rule execution metrics.
+        /// </summary>
         public List<RuleMetrics> RuleMetrics { get; set; } = new();
+        /// <summary>
+        /// Metrics for each database operation type.
+        /// </summary>
         public List<OperationMetrics> DatabaseOperationMetrics { get; set; } = new();
+        /// <summary>
+        /// Metrics for each Kafka operation type.
+        /// </summary>
         public List<OperationMetrics> KafkaOperationMetrics { get; set; } = new();
 
+        /// <summary>
+        /// Formats the snapshot as a readable text summary.
+        /// </summary>
         public override string ToString()
         {
             return $@"
@@ -292,27 +373,69 @@ KAFKA OPERATIONS:
         }
     }
 
+    /// <summary>
+    /// Execution metrics for a single fraud rule.
+    /// </summary>
     public class RuleMetrics
     {
-        public string RuleCode { get; set; }
+        /// <summary>
+        /// The rule code.
+        /// </summary>
+        public string RuleCode { get; set; } = string.Empty;
+        /// <summary>
+        /// Number of times the rule was executed.
+        /// </summary>
         public long ExecutionCount { get; set; }
+        /// <summary>
+        /// Number of times the rule was triggered.
+        /// </summary>
         public long TriggeredCount { get; set; }
+        /// <summary>
+        /// Total time spent executing the rule, in milliseconds.
+        /// </summary>
         public long TotalExecutionTime { get; set; }
+        /// <summary>
+        /// Recent execution times in milliseconds.
+        /// </summary>
         public List<long> ExecutionTimes { get; set; } = new();
 
+        /// <summary>
+        /// Proportion of executions that triggered the rule.
+        /// </summary>
         public decimal TriggeredRate => ExecutionCount > 0 ?
             (decimal)TriggeredCount / ExecutionCount : 0;
+        /// <summary>
+        /// Average execution time in milliseconds.
+        /// </summary>
         public long AvgExecutionTime => ExecutionCount > 0 ?
             TotalExecutionTime / ExecutionCount : 0;
     }
 
+    /// <summary>
+    /// Timing metrics for one operation type.
+    /// </summary>
     public class OperationMetrics
     {
-        public string OperationType { get; set; }
+        /// <summary>
+        /// The operation type name.
+        /// </summary>
+        public string OperationType { get; set; } = string.Empty;
+        /// <summary>
+        /// Number of operations recorded.
+        /// </summary>
         public long Count { get; set; }
+        /// <summary>
+        /// Total time spent in operations, in milliseconds.
+        /// </summary>
         public long TotalTime { get; set; }
+        /// <summary>
+        /// Recent operation times in milliseconds.
+        /// </summary>
         public List<long> Times { get; set; } = new();
 
+        /// <summary>
+        /// Average operation time in milliseconds.
+        /// </summary>
         public long AvgTime => Count > 0 ? TotalTime / Count : 0;
     }
 }

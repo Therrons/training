@@ -21,6 +21,7 @@ namespace fraud_poc_project.Kafka.Consumer
     // Runs in the background for as long as the app is running. It continuously reads
     // transaction messages from Kafka, groups them into small batches, and passes each
     // batch off to be evaluated for fraud and saved to the database.
+    /// <summary>Background service that runs one worker per partition of the transaction topic, retries failed workers, and stops all of them if one gives up.</summary>
     public class FraudConsumer : BackgroundService
     {
 
@@ -41,6 +42,7 @@ namespace fraud_poc_project.Kafka.Consumer
 
         private readonly IFraudProducer _producer;
 
+        /// <summary>Creates the consumer service with its settings, logging, scope, resilience, metrics, producer and fraud evaluation dependencies.</summary>
         public FraudConsumer(
                     IOptions<FraudKafkaBrokerSettings> brokerOptions,
                     IOptions<FraudKafkaConsumerSettings> consumerOptions,
@@ -72,6 +74,7 @@ namespace fraud_poc_project.Kafka.Consumer
         }
 
 
+        /// <summary>Starts one worker per partition, runs them until shutdown, and logs when the consumer closes.</summary>
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             try
@@ -143,6 +146,7 @@ namespace fraud_poc_project.Kafka.Consumer
             }
         }
 
+        /// <summary>Logs that the consumer is disposed, then releases the base service resources.</summary>
         public override void Dispose()
         {
             try

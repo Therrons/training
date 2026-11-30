@@ -13,6 +13,9 @@ using System.Threading.Tasks;
 
 namespace fraud_poc_project.Controllers
 {
+    /// <summary>
+    /// Handles login and fraud event query requests for the fraud API.
+    /// </summary>
     [ValidateXss]
     [ApiController]
 
@@ -23,6 +26,9 @@ namespace fraud_poc_project.Controllers
         private readonly IFraudQueryService _queryService;
         private readonly ILogger<FraudController> _logger;
 
+        /// <summary>
+        /// Initialises the controller with the login, query and logger services.
+        /// </summary>
         public FraudController(
             ILoginService loginService,
             IFraudQueryService queryService,
@@ -33,6 +39,9 @@ namespace fraud_poc_project.Controllers
             _logger = logger;
         }
 
+        /// <summary>
+        /// Authenticates the supplied credentials and returns a bearer token, or an error result.
+        /// </summary>
         [HttpPost("login")]
         [AllowAnonymous]
         [EnableRateLimiting(fraud_poc_project.Configuration.RequestProtectionConfiguration.LoginPolicy)]
@@ -80,6 +89,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Queries fraud events matching the supplied filters. Available to analysts and admins.
+        /// </summary>
         [HttpGet("events")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
         public async Task<ActionResult<IEnumerable<FraudEventRecord>>> QueryEvents([FromQuery] FraudQueryDto query)
@@ -88,6 +100,9 @@ namespace fraud_poc_project.Controllers
             return Ok(records);
         }
 
+        /// <summary>
+        /// Returns the rule results recorded for a fraud event, or 404 if the event does not exist.
+        /// </summary>
         [HttpGet("events/{fraudEventId:long}/rules")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
         public async Task<ActionResult<IEnumerable<FraudRuleSetRecord>>> GetRuleResults(long fraudEventId)
@@ -100,9 +115,18 @@ namespace fraud_poc_project.Controllers
         }
     }
 
+    /// <summary>
+    /// Credentials submitted to the login endpoint.
+    /// </summary>
     public class LoginRequest
     {
-        public string Username { get; set; }
-        public string Password { get; set; }
+        /// <summary>
+        /// The login user name.
+        /// </summary>
+        public string? Username { get; set; }
+        /// <summary>
+        /// The login password.
+        /// </summary>
+        public string? Password { get; set; }
     }
 }

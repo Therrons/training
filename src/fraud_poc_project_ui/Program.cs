@@ -15,6 +15,9 @@ using System.IO;
 using System.Net;
 using System.Threading.Tasks;
 
+/// <summary>
+/// Application entry point that configures and runs the web host.
+/// </summary>
 public class Program
 {
     private const string FileName = "input.txt";
@@ -62,7 +65,7 @@ public class Program
         PathUtility.EnsureDirectoryExists(writeDir);
 
 #if DEBUG
-        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string> { { "file_Path_Name", Path.Combine(writeDir, FileName) } });
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { { "file_Path_Name", Path.Combine(writeDir, FileName) } });
 #endif
 
         var isLocal = builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);

@@ -55,3 +55,6 @@ terraform.tfvars
 /test_coverage7.xml
 /test_coverage8.xml
 /test_coverage9.xml
+
+# Generated XML documentation output from the build
+/src/fraud_poc_project_ui/fraud_poc_project.xml

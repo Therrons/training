@@ -13,6 +13,9 @@ using fraud_poc_project_buss.Models;
 
 namespace fraud_poc_project.Controllers
 {
+    /// <summary>
+    /// Exposes fraud detection metrics to analysts and testers.
+    /// </summary>
     [ApiController]
     [ValidateXss]
     [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
@@ -23,6 +26,9 @@ namespace fraud_poc_project.Controllers
         private readonly IMetricsService _metricsService;
         private readonly ILogger<MetricsController> _logger;
 
+        /// <summary>
+        /// Initialises the controller with the metrics service and logger.
+        /// </summary>
         public MetricsController(
             IMetricsService metricsService,
             ILogger<MetricsController> logger)
@@ -32,6 +38,9 @@ namespace fraud_poc_project.Controllers
         }
 
 
+        /// <summary>
+        /// Returns the current metrics snapshot as JSON.
+        /// </summary>
         [HttpGet("snapshot")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(typeof(MetricsSnapshot), StatusCodes.Status200OK)]
@@ -53,6 +62,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns the metrics snapshot as a plain text summary.
+        /// </summary>
         [HttpGet("summary")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
@@ -74,6 +86,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns transaction totals, fraud rate and average fraud score.
+        /// </summary>
         [HttpGet("transactions")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -102,6 +117,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns transaction processing time statistics.
+        /// </summary>
         [HttpGet("performance")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -134,6 +152,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns execution and trigger statistics for each fraud rule.
+        /// </summary>
         [HttpGet("rules")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -166,6 +187,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns login attempt totals and the success rate.
+        /// </summary>
         [HttpGet("authentication")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -193,6 +217,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns timing statistics for database operations.
+        /// </summary>
         [HttpGet("database")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(StatusCodes.Status200OK)]
@@ -224,6 +251,9 @@ namespace fraud_poc_project.Controllers
             }
         }
 
+        /// <summary>
+        /// Returns timing statistics for Kafka operations.
+        /// </summary>
         [HttpGet("kafka")]
         [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
         [ProducesResponseType(StatusCodes.Status200OK)]

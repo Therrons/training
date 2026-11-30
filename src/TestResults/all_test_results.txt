@@ -1,0 +1,113 @@
+========== Starting test run ==========
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.11]   Starting:    fraud_poc_project_repo.Tests
+     Warning:
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.
+     A paid commercial license supports the development and continued increasing support of
+     Fluent Assertions users under both commercial and community licenses. Help us
+     keep Fluent Assertions at the forefront of unit testing.
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/
+[xUnit.net 00:00:03.82]   Finished:    fraud_poc_project_repo.Tests
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.11]   Starting:    fraud_poc_project_buss.Tests
+     Warning:
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.
+     A paid commercial license supports the development and continued increasing support of
+     Fluent Assertions users under both commercial and community licenses. Help us
+     keep Fluent Assertions at the forefront of unit testing.
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/
+[xUnit.net 00:00:00.37]   Finished:    fraud_poc_project_buss.Tests
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.22]   Starting:    fraud_poc_project.Tests
+     Warning:
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.
+     A paid commercial license supports the development and continued increasing support of
+     Fluent Assertions users under both commercial and community licenses. Help us
+     keep Fluent Assertions at the forefront of unit testing.
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/
+[09:44:29 INF] CreateDatabaseOnStartup is enabled - initializing database...
+[09:44:29 INF] Connected to PostgreSQL successfully.
+[09:44:29 INF] Executing script: V1_0_1__pre_user.sql
+[09:44:29 INF] Script executed successfully: V1_0_1__pre_user.sql
+[09:44:29 INF] Executing script: V1_0_2__pre_schema.sql
+[09:44:29 INF] Script executed successfully: V1_0_2__pre_schema.sql
+[09:44:29 INF] Executing script: V1_0_3__sequence.sql
+[09:44:29 INF] Script executed successfully: V1_0_3__sequence.sql
+[09:44:29 INF] Executing script: V1_0_4__functions.sql
+[09:44:29 INF] Script executed successfully: V1_0_4__functions.sql
+[09:44:29 INF] Executing script: V1_0_5__stored_procs.sql
+[09:44:29 INF] Script executed successfully: V1_0_5__stored_procs.sql
+[09:44:29 INF] Executing script: V1_0_6__tables.sql
+[09:44:29 INF] Script executed successfully: V1_0_6__tables.sql
+[09:44:29 INF] Executing script: V1_0_7__rule_result_idempotency.sql
+[09:44:29 INF] Script executed successfully: V1_0_7__rule_result_idempotency.sql
+[09:44:29 INF] Executing script: V1_0_8__login_attempts.sql
+[09:44:29 INF] Script executed successfully: V1_0_8__login_attempts.sql
+[09:44:29 INF] Database initialization completed.
+[09:44:29 INF] FraudKafkaProducer initialized for application: fraud_poc
+[09:44:29 INF] Starting Kafka consumer for topic: poc-fraud-dev with batch processing
+[09:44:29 INF] Application started. Press Ctrl+C to shut down.
+[09:44:29 INF] Hosting environment: LOC
+[09:44:29 INF] Content root path: C:\Development\Therron\training\src\fraud_poc_project_ui
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] JWT token generated successfully for username: integration-analyst
+[09:44:29 INF] Successful login for username: integration-analyst
+[09:44:29 INF] Authentication attempt - Successful: True, Total: 1, Success Rate: 100.00 %
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 WRN] Login attempt with missing credentials
+[09:44:29 INF] Authentication attempt - Successful: False, Total: 2, Success Rate: 50.00 %
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 WRN] Token generation failed: invalid credentials for username invalid-user
+[09:44:29 WRN] Failed login attempt for username: invalid-user
+[09:44:29 INF] Authentication attempt - Successful: False, Total: 3, Success Rate: 33.33 %
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 WRN] Token generation failed: invalid credentials for username integration-analyst
+[09:44:29 WRN] Failed login attempt for username: integration-analyst
+[09:44:29 INF] Authentication attempt - Successful: False, Total: 4, Success Rate: 25.00 %
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] JWT token generated successfully for username: integration-analyst
+[09:44:29 INF] Successful login for username: integration-analyst
+[09:44:29 INF] Authentication attempt - Successful: True, Total: 5, Success Rate: 40.00 %
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] AuthenticationService initialized
+[09:44:29 INF] JwtService initialized with issuer: fraud-poc-api, audience: fraud-poc-api-client
+[09:44:29 INF] Application is shutting down...
+[09:44:32 INF] FraudKafkaConsumer stopped for topic: poc-fraud-dev
+[09:44:32 INF] Kafka consumer closed
+[09:44:32 INF] FraudKafkaConsumer disposed
+[09:44:32 INF] FraudKafkaConsumer disposed
+[09:44:32 DBG] Producer flushed successfully
+[09:44:32 INF] FraudKafkaProducer disposed
+[xUnit.net 00:00:56.35]   Finished:    fraud_poc_project.Tests
+========== Test run finished: 357 Tests (357 Passed, 0 Failed, 0 Skipped) run in 56.4 sec ==========

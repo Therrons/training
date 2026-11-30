@@ -13,7 +13,7 @@ namespace fraud_poc_project_buss.Dto
     public record TransactionEvent : EventMetadata
     {
         public long Id { get; set; }
-        public string KafkaTopic { get; set; }
+        public string KafkaTopic { get; set; } = string.Empty;
         public Guid TransactionId { get; set; }
         public string CustomerId { get; set; } = string.Empty;
         public string AccountId { get; set; } = string.Empty;

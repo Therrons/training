@@ -11,9 +11,5 @@ namespace fraud_poc_project_buss.Interfaces
         Task<IEnumerable<FraudEventRecord>> QueryFraudEventsAsync(FraudQueryDto query);
 
         Task<IEnumerable<FraudRuleSetRecord>> GetRuleResultsForEventAsync(long fraudEventId);
-
-        Task<IEnumerable<Roles>> GetRoleResultsAsync();
-
-        Task<IEnumerable<Logins>> GetUsersResultsAsync();
     }
 }

@@ -15,9 +15,11 @@ using System.Linq;
 namespace fraud_poc_project.Configuration
 {
     // Setup Consumer events
+    /// <summary>Registers the Kafka settings and the broker health check, and creates any missing topics.</summary>
     [ExcludeFromCodeCoverage]
     public static class KafkaConfiguration
     {
+        /// <summary>Loads the Kafka broker, producer, consumer and admin settings, applies the SASL credentials from environment variables, validates them and registers them.</summary>
         public static IServiceCollection AddKafkaConfigurations(
             this IServiceCollection services,
             IConfiguration configuration,
@@ -51,6 +53,7 @@ namespace fraud_poc_project.Configuration
 
         // If auto-create-topics is turned on, this checks which Kafka topics we need
         // and creates any that don't already exist on the broker.
+        /// <summary>Creates any configured Kafka topics that do not exist yet, when auto-create topics is turned off.</summary>
         public static void KafkaSetupTopics(this IServiceCollection services)
         {
             // Build a temporary service provider just so we can read the settings we

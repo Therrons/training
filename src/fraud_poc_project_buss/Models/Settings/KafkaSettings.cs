@@ -6,12 +6,12 @@ namespace fraud_poc_project_buss.Models.Settings
     public record KafkaSettings
     {
         [Required(ErrorMessage = "BrokerSettings cannot be empty - check settings in your config")]
-        public FraudKafkaBrokerSettings BrokerSettings { get; set; }
+        public FraudKafkaBrokerSettings BrokerSettings { get; set; } = null!;
 
         [Required(ErrorMessage = "ProducerSettings cannot be empty - check settings in your config")]
-        public FraudKafkaProducerSettings ProducerSettings { get; set; }
+        public FraudKafkaProducerSettings ProducerSettings { get; set; } = null!;
 
         [Required(ErrorMessage = "ConsumerSettings cannot be empty - check settings in your config")]
-        public FraudKafkaConsumerSettings ConsumerSettings { get; set; }
+        public FraudKafkaConsumerSettings ConsumerSettings { get; set; } = null!;
     }
 }

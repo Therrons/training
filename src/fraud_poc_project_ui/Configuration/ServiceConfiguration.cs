@@ -24,14 +24,20 @@ using System.Text;
 
 namespace fraud_poc_project.Configuration
 {
+    /// <summary>
+    /// Registers the application services, options, authentication, Kafka and database components.
+    /// </summary>
     [ExcludeFromCodeCoverage]
     public static class ServiceConfiguration
     {
         // Must match the Secret value in appsettings.RELEASE.json.
         private const string DummyJwtSecret = "your-super-duper-secret-key-of-min-32-characters-long";
 
-        private static Environment_Variables envVariables;
+        private static Environment_Variables envVariables = new Environment_Variables();
 
+        /// <summary>
+        /// Registers all application services and configuration with the dependency injection container.
+        /// </summary>
         public static void AddServices_AddDI(this WebApplicationBuilder builder)
         {
             envVariables = new Environment_Variables().Get_Environment_Values(builder);

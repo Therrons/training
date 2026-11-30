@@ -4,17 +4,27 @@ using System;
 
 namespace fraud_poc_project.Configuration
 {
-    // Refuses to start a RELEASE build with weak transport security.
-    // Outside RELEASE the checks are not applied, so local development keeps working without TLS.
+    /// <summary>
+    /// Refuses to start a RELEASE build with weak transport security.
+    /// Outside RELEASE the checks are not applied, so local development keeps working without TLS.
+    /// </summary>
     public static class TransportSecurity
     {
+        /// <summary>
+        /// Environment name that identifies a release build.
+        /// </summary>
         public const string ReleaseEnvironmentName = "RELEASE";
 
+        /// <summary>
+        /// Returns true when the environment name is RELEASE or Production.
+        /// </summary>
         public static bool IsRelease(string? environmentName) =>
             string.Equals(environmentName, ReleaseEnvironmentName, StringComparison.OrdinalIgnoreCase)
             || string.Equals(environmentName, "Production", StringComparison.OrdinalIgnoreCase);
 
-        // Database: TLS must be required, and the server certificate must be checked.
+        /// <summary>
+        /// Database: TLS must be required, and the server certificate must be checked.
+        /// </summary>
         public static void ValidateDatabase(bool isRelease, string sslMode, bool trustServerCertificate)
         {
             if (!isRelease) return;
@@ -28,7 +38,9 @@ namespace fraud_poc_project.Configuration
                     "Database:TrustServerCertificate must be false in RELEASE so the database certificate is verified.");
         }
 
-        // Schema scripts drop and recreate objects, so they must never run on every start of a release build.
+        /// <summary>
+        /// Schema scripts drop and recreate objects, so they must never run on every start of a release build.
+        /// </summary>
         public static void ValidateStartupDdl(bool isRelease, bool createDatabaseOnStartup)
         {
             if (isRelease && createDatabaseOnStartup)
@@ -36,7 +48,9 @@ namespace fraud_poc_project.Configuration
                     "Database:CreateDatabaseOnStartup must be false in RELEASE. Apply schema changes through a controlled migration instead.");
         }
 
-        // Host filtering: a release build must list the host names it serves, not accept any host.
+        /// <summary>
+        /// Host filtering: a release build must list the host names it serves, not accept any host.
+        /// </summary>
         public static string[] ValidateAllowedHosts(bool isRelease, string? allowedHosts)
         {
             var hosts = (allowedHosts ?? string.Empty)
@@ -52,10 +66,14 @@ namespace fraud_poc_project.Configuration
             return hosts;
         }
 
-        // Swagger exposes the full API description, so it is not served in a release build.
+        /// <summary>
+        /// Swagger exposes the full API description, so it is not served in a release build.
+        /// </summary>
         public static bool IsSwaggerEnabled(bool isRelease) => !isRelease;
 
-        // Kafka: the broker connection must use TLS, and SASL credentials must be supplied.
+        /// <summary>
+        /// Kafka: the broker connection must use TLS, and SASL credentials must be supplied.
+        /// </summary>
         public static void ValidateKafka(bool isRelease, SecurityProtocol protocol, string? saslUserName)
         {
             if (!isRelease) return;

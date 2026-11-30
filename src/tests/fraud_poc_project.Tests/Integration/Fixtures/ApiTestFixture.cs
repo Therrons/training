@@ -15,7 +15,7 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
     /// </summary>
     public class ApiTestFixture : IAsyncLifetime
     {
-        private WebApplicationFactory<Program> _factory;
+        private WebApplicationFactory<Program>? _factory;
 
         // Generated for each run, and used both to configure the API and to log in
         private readonly string _loginUsername = "integration-analyst";
@@ -23,8 +23,9 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
 
         public string LoginUsername => _loginUsername;
         public string LoginPassword => _loginPassword;
-        public HttpClient Client { get; private set; }
-        public string JwtToken { get; private set; }
+        // Assigned in InitializeAsync (xUnit IAsyncLifetime); kept non-nullable so tests can use it without null checks
+        public HttpClient Client { get; private set; } = default!;
+        public string JwtToken { get; private set; } = string.Empty;
 
         public async Task InitializeAsync()
         {
@@ -135,13 +136,13 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
         private class LoginResponse
         {
             [JsonPropertyName("token")]
-            public string Token { get; set; }
+            public string Token { get; set; } = string.Empty;
 
             [JsonPropertyName("expiresIn")]
-            public string ExpiresIn { get; set; }  // Accept as string since API returns it as a string
+            public string ExpiresIn { get; set; } = string.Empty;  // Accept as string since API returns it as a string
 
             [JsonPropertyName("tokenType")]
-            public string TokenType { get; set; }
+            public string TokenType { get; set; } = string.Empty;
         }
     }
 

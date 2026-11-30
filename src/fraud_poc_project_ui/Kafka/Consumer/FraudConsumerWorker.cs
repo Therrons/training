@@ -23,9 +23,10 @@ using System.Threading.Tasks;
 
 namespace fraud_poc_project.Kafka.Consumer
 {
+    /// <summary>Reads transaction messages from Kafka in batches, scores and saves them, and dead-letters any message that cannot be processed.</summary>
     public class FraudConsumerWorker : ITransactionEventHandler
     {
-        private IConsumer<string, byte[]> _consumer;
+        private IConsumer<string, byte[]>? _consumer;
         private readonly FraudKafkaBrokerSettings _brokerOptions;
         private readonly FraudKafkaConsumerSettings _consumerOptions;
         private readonly AppSettings _appSettings;
@@ -41,6 +42,7 @@ namespace fraud_poc_project.Kafka.Consumer
 
         private readonly IFraudProducer _producer;
 
+        /// <summary>Creates the worker with its Kafka settings, scope factory, evaluation, metrics, producer and logging dependencies.</summary>
         public FraudConsumerWorker(
             IOptions<FraudKafkaBrokerSettings> brokerOptions,
             IOptions<FraudKafkaConsumerSettings> consumerOptions,
@@ -67,6 +69,7 @@ namespace fraud_poc_project.Kafka.Consumer
             _concurrency = _consumerOptions.Concurrency;
         }
 
+        /// <summary>Creates the Kafka consumer and processes transaction batches until shutdown, or until a failure is thrown.</summary>
         public async Task StartAsync(CancellationToken stoppingToken)
         {
             // Translate our own settings objects into the config class the Kafka client library expects.
@@ -149,7 +152,8 @@ namespace fraud_poc_project.Kafka.Consumer
 
         private async Task Consume(CancellationToken stoppingToken)
         {
-            _consumer!.Subscribe(_topic);
+            var consumer = _consumer ?? throw new InvalidOperationException("Kafka consumer has not been created.");
+            consumer.Subscribe(_topic);
             var startBatchTime = DateTime.UtcNow;
             var stopBatchTime = startBatchTime.AddSeconds(_consumerOptions.BatchProcessTimeout);
 
@@ -157,7 +161,7 @@ namespace fraud_poc_project.Kafka.Consumer
             {
                 try
                 {
-                    var consumeResult = _consumer.Consume(TimeSpan.FromMilliseconds(_consumerOptions.ConsumeMessageIntervalMs));
+                    var consumeResult = consumer.Consume(TimeSpan.FromMilliseconds(_consumerOptions.ConsumeMessageIntervalMs));
 
                     if (consumeResult?.Message is not null)
                     {
@@ -184,7 +188,7 @@ namespace fraud_poc_project.Kafka.Consumer
                             trigger = "size";
                         else if (timeExpired)
                             trigger = "timeout";
-                        else if (consumeResult.IsPartitionEOF)
+                        else if (consumeResult is not null && consumeResult.IsPartitionEOF)
                             trigger = "eof";
 
                         _logger.LogInformationOnly(
@@ -244,7 +248,8 @@ namespace fraud_poc_project.Kafka.Consumer
                 .Select(g => new TopicPartitionOffset(g.Key, new Offset(g.Max(r => r.Offset.Value) + 1)))
                 .ToList();
 
-            _consumer.Commit(offsets);
+            var consumer = _consumer ?? throw new InvalidOperationException("Kafka consumer has not been created.");
+            consumer.Commit(offsets);
             _logger.LogDebug("Committed offsets for {PartitionCount} partition(s)", offsets.Count);
         }
 
@@ -260,7 +265,7 @@ namespace fraud_poc_project.Kafka.Consumer
             {
                 // Malformed payloads go to the DLT as raw text. Retrying them would fail the batch forever and block the partition.
                 var raw = consumeResult.Message.Value is null ? string.Empty : Encoding.UTF8.GetString(consumeResult.Message.Value);
-                TransactionEvent transactionEvent;
+                TransactionEvent? transactionEvent;
                 try
                 {
                     transactionEvent = JsonConvert.DeserializeObject<TransactionEvent>(raw);
@@ -335,6 +340,7 @@ namespace fraud_poc_project.Kafka.Consumer
 
         // Evaluates one transaction for fraud and saves the result. If anything goes
         // wrong, the transaction is sent to the dead-letter topic instead of being lost.
+        /// <summary>Scores one transaction and saves the result. A failed transaction is sent to the dead-letter topic or table instead of being lost.</summary>
         public async Task HandleTransactionAsync((TransactionEvent transactionEvent, ConsumeResult<string, byte[]> transactionEventAsBits) consumeResult, CancellationToken cancellationToken)
         {
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -418,12 +424,15 @@ namespace fraud_poc_project.Kafka.Consumer
         }
 
         // Scores a batch in parallel, up to the configured concurrency.
+        /// <summary>Scores a batch one message at a time, in order, dead-lettering any message that fails.</summary>
         public async Task HandleBatchTransactionSequentialAsync(List<(TransactionEvent transactionEvent, ConsumeResult<string, byte[]> transactionEventAsBits)> messages, CancellationToken cancellationToken)
         {
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             var linkedToken = linkedCts.Token;
 
-            int iTotal = messages?.Count ?? 0;
+            if (messages is null) return;
+
+            int iTotal = messages.Count;
 
             if (iTotal > 0)
             {
@@ -452,6 +461,7 @@ namespace fraud_poc_project.Kafka.Consumer
         }
 
         // Scores a batch in parallel, up to the configured concurrency.
+        /// <summary>Scores a batch in parallel, up to the configured concurrency, dead-lettering any message that fails.</summary>
         public async Task HandleBatchTransactionNonSequentialAsync(
             List<(TransactionEvent transactionEvent, ConsumeResult<string, byte[]> transactionEventAsBits)> messages,
             CancellationToken cancellationToken)
@@ -459,7 +469,9 @@ namespace fraud_poc_project.Kafka.Consumer
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             var linkedToken = linkedCts.Token;
 
-            int iTotal = messages?.Count ?? 0;
+            if (messages is null) return;
+
+            int iTotal = messages.Count;
             if (iTotal == 0) return;
 
             var parallelOptions = new ParallelOptions

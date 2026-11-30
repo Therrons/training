@@ -11,8 +11,10 @@ namespace fraud_poc_project.HealthChecks
     // Readiness check for the database. The app can only serve traffic when it can reach Postgres and the
     // tables it writes to exist, so a missing login_attempt table (a skipped migration) reports unhealthy
     // here instead of failing on the first login.
+    /// <summary>Readiness check that confirms the database is reachable and that the tables the app needs exist.</summary>
     public class DatabaseHealthCheck : IHealthCheck
     {
+        /// <summary>The name this health check is registered under.</summary>
         public const string Name = "database";
 
         private static readonly string[] RequiredTables = { "fraud_event", "login_attempt" };
@@ -20,12 +22,14 @@ namespace fraud_poc_project.HealthChecks
         private readonly string? _connectionString;
         private readonly string _schema;
 
+        /// <summary>Reads the PostgreSQL connection string and database schema from configuration.</summary>
         public DatabaseHealthCheck(IConfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("PostgreSQL");
             _schema = SchemaName.Validate(configuration["Database:DBSchema"] ?? "fr");
         }
 
+        /// <summary>Returns healthy when the database is reachable and the required tables exist; otherwise returns unhealthy without exposing the exception.</summary>
         public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
         {
             if (string.IsNullOrWhiteSpace(_connectionString))

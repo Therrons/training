@@ -5,18 +5,29 @@ namespace fraud_poc_project.Settings
 {
     // Reads database connection details as well as kafka settings from environment
     // variables (used when running in Docker/Kubernetes), falling back to values from appsettings.json
+    /// <summary>Holds the database, Kafka and API credentials and connection details, read from environment variables or configuration.</summary>
     public class Environment_Variables
     {
-        public string DBUsername { get; private set; }
-        public string DBPassword { get; private set; }
-        public string DBHost { get; private set; }
-        public string DBPort { get; private set; }
-        public string DBName { get; private set; }
-        public string KAFKAUSER { get; private set; }
-        public string KAFKAPASSWORD { get; private set; }
-        public string APIUSERNAME { get; private set; }
-        public string APIPASSWORD { get; private set; }
+        /// <summary>The database user name.</summary>
+        public string DBUsername { get; private set; } = string.Empty;
+        /// <summary>The database password.</summary>
+        public string DBPassword { get; private set; } = string.Empty;
+        /// <summary>The database host name.</summary>
+        public string DBHost { get; private set; } = string.Empty;
+        /// <summary>The database port.</summary>
+        public string DBPort { get; private set; } = string.Empty;
+        /// <summary>The database name.</summary>
+        public string DBName { get; private set; } = string.Empty;
+        /// <summary>The Kafka SASL user name.</summary>
+        public string KAFKAUSER { get; private set; } = string.Empty;
+        /// <summary>The Kafka SASL password.</summary>
+        public string KAFKAPASSWORD { get; private set; } = string.Empty;
+        /// <summary>The API user name.</summary>
+        public string APIUSERNAME { get; private set; } = string.Empty;
+        /// <summary>The API password.</summary>
+        public string APIPASSWORD { get; private set; } = string.Empty;
 
+        /// <summary>Loads the credentials from configuration in the loc environment or from environment variables otherwise, then loads the database host, port and name. Returns this instance.</summary>
         public Environment_Variables Get_Environment_Values(WebApplicationBuilder builder)
         {
             var envName = builder.Environment.EnvironmentName.Trim().ToLower();

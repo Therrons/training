@@ -6,13 +6,16 @@ using System.Linq;
 
 namespace HealthChecks.Kubernetes
 {
+    /// <summary>Registers the Kubernetes liveness and readiness health checks and maps their endpoints.</summary>
     public static class HealthCheckConfiguration
     {
         // the below hooks up to the values.yaml in the HELM chart under 'livenessProbe | readinessProbe'
 
         // Readiness tag: checks registered with this tag decide whether the pod receives traffic.
+        /// <summary>Tag that marks health checks which decide whether the pod receives traffic.</summary>
         public const string ReadyTag = "ready";
 
+        /// <summary>Adds the database health check, tagged as a readiness check.</summary>
         public static IServiceCollection AddFraudHealthChecks(this IServiceCollection services)
         {
             services.AddHealthChecks()
@@ -21,6 +24,7 @@ namespace HealthChecks.Kubernetes
             return services;
         }
 
+        /// <summary>Maps the /health/liveness and /health/readiness endpoints.</summary>
         public static WebApplication ConfigureHealthChecks(this WebApplication app)
         {
             // The process is running. This never calls the database, so a slow or down database

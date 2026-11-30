@@ -3,8 +3,10 @@ using System.Security.Cryptography;
 
 namespace fraud_poc_project.Services
 {
-    // Hashes passwords with PBKDF2-SHA256 and a random salt.
-    // Stored format: PBKDF2-SHA256$<iterations>$<base64 salt>$<base64 key>
+    /// <summary>
+    /// Hashes passwords with PBKDF2-SHA256 and a random salt.
+    /// Stored format: PBKDF2-SHA256$&lt;iterations&gt;$&lt;base64 salt&gt;$&lt;base64 key&gt;
+    /// </summary>
     public static class PasswordHasher
     {
         private const string Prefix = "PBKDF2-SHA256";
@@ -12,6 +14,9 @@ namespace fraud_poc_project.Services
         private const int SaltSize = 16;
         private const int KeySize = 32;
 
+        /// <summary>
+        /// Hashes a password with a random salt using PBKDF2-SHA256.
+        /// </summary>
         public static string Hash(string password)
         {
             var salt = RandomNumberGenerator.GetBytes(SaltSize);
@@ -19,6 +24,9 @@ namespace fraud_poc_project.Services
             return $"{Prefix}${Iterations}${Convert.ToBase64String(salt)}${Convert.ToBase64String(key)}";
         }
 
+        /// <summary>
+        /// Checks a password against a stored PBKDF2-SHA256 hash.
+        /// </summary>
         public static bool Verify(string password, string storedHash)
         {
             if (string.IsNullOrEmpty(password) || string.IsNullOrEmpty(storedHash))
