@@ -33,3 +33,20 @@ terraform.tfvars
 /Traefik Kakfa Installation/run traefik kafka ui.txt
 /Deployment_Flow.docx
 /.gitignore
+secrets.json
+/charts/.claude-flow
+/nuget-config/TestResults
+/src/.claude-flow/session-state.json
+/src/fraud_poc_project_ui/database/.claude-flow
+/src/tests/code_coverage_results.xml
+/src/tests/coverage_run_command_results.txt
+/src/tests/coverlet.runsettings
+/src/tests/TestResults/.claude-flow/session-state.json
+/src/tests/TestResults/diag.datacollector.26-12-04_11-37-09_57011_5.log
+/src/tests/TestResults/diag.host.26-12-04_11-37-13_63861_5.log
+/src/tests/TestResults/diag.log
+/src/fraud_poc_project_ui/.claude-flow
+/src/tests/fraud_poc_project.Tests/.claude-flow
+/src/tests/.claude-flow
+/src/tests/fraud_poc_project.Tests/Integration/Fixtures/.claude-flow
+/src/tests/Unit_Test_Results.txt

@@ -29,35 +29,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # Authenticate to AWS using OIDC to fetch secrets for smoke test
+      # Authenticate to AWS using OIDC (no stored keys). Kept for later AWS steps in this job.
       - name: Configure AWS credentials via OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume:    ${{ vars.AWS_ACTIONS_ROLE_ARN }}
           aws-region:        ${{ env.AWS_REGION }}
           role-session-name: github-actions-build
-
-      # Fetch credentials from AWS Secrets Manager for smoke test
-      - name: Fetch secrets from AWS Secrets Manager
-        id: aws_secrets
-        env:
-          SECRET_NAME: ${{ vars.AWS_SECRET_NAME }}
-        run: |
-          SECRET_JSON=$(aws secretsmanager get-secret-value \
-            --secret-id "$SECRET_NAME" \
-            --region "${{ env.AWS_REGION }}" \
-            --query SecretString \
-            --output text)
-
-          DB_USERNAME=$(echo "$SECRET_JSON" | jq -r '.DB_USERNAME // empty')
-          DB_PASSWORD=$(echo "$SECRET_JSON" | jq -r '.DB_PASSWORD // empty')
-
-          # Redact values from logs
-          echo "::add-mask::$DB_USERNAME"
-          echo "::add-mask::$DB_PASSWORD"
-
-          echo "DB_USERNAME=$DB_USERNAME" >> "$GITHUB_ENV"
-          echo "DB_PASSWORD=$DB_PASSWORD" >> "$GITHUB_ENV"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3

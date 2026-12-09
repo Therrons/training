@@ -1,5 +1,6 @@
 
 using fraud_poc_project.Interfaces;
+using fraud_poc_project.Security;
 using fraud_poc_project_buss.Helper;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
@@ -44,18 +45,31 @@ namespace fraud_poc_project.Services
 
         public (string token, DateTime validFrom, DateTime validTo)? GenerateToken(string username, string password)
         {
-            if (!_authService.ValidateCredentials(username, password))
+            var policy = _authService.Authenticate(username, password);
+            if (policy is null)
             {
                 _logger.LogWarning("Token generation failed: invalid credentials for username {Username}", username);
                 return null;
             }
 
-            var token = GenerateToken(username);
-            _logger.LogInformationOnly("JWT token generated successfully for username: {Username}", username);
+            var token = GenerateToken(username, policy.Value);
+            _logger.LogInformationOnly("JWT token generated successfully for username: {Username} with policy {Policy}", username, policy.Value);
             return token;
         }
 
-        private (string token, DateTime validFrom, DateTime validTo) GenerateToken(string username)
+        /// <summary>
+        /// Maps an API policy to the role claims in the token. AnalystOrAdmin is granted the Analyst role,
+        /// which satisfies that policy with the least privilege.
+        /// </summary>
+        public static IReadOnlyList<string> RolesFor(AppPolicies policy) => policy switch
+        {
+            AppPolicies.Analyst => new[] { AppRoles.Analyst },
+            AppPolicies.Admin => new[] { AppRoles.Admin },
+            AppPolicies.AnalystOrAdmin => new[] { AppRoles.Analyst },
+            _ => throw new ArgumentOutOfRangeException(nameof(policy), policy, "Unknown API policy.")
+        };
+
+        private (string token, DateTime validFrom, DateTime validTo) GenerateToken(string username, AppPolicies policy)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes(_secret);
@@ -63,10 +77,12 @@ namespace fraud_poc_project.Services
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, username),
-                new Claim(ClaimTypes.Name, username),
-                new Claim(ClaimTypes.Role, "Analyst"),
-                new Claim(ClaimTypes.Role, "Admin")
+                new Claim(ClaimTypes.Name, username)
             };
+            foreach (var role in RolesFor(policy))
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {

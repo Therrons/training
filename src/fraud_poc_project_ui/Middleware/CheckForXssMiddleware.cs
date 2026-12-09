@@ -32,7 +32,7 @@ namespace fraud_poc_project.Middleware
 
             if (hasValidateXssAttribute)
             {
-                var endPointPath = (bool)(context?.Request?.Path.HasValue) ? context.Request.Path.Value : "";
+                var endPointPath = context.Request.Path.HasValue ? context.Request.Path.Value : "";
 
                 if (!string.IsNullOrWhiteSpace(endPointPath))
                 {

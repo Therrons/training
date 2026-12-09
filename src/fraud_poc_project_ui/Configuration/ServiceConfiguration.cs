@@ -1,6 +1,7 @@
 ﻿using fraud_poc_project.Controllers;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Kafka.Consumer;
+using fraud_poc_project.Security;
 using fraud_poc_project.Services;
 using fraud_poc_project.Settings;
 using fraud_poc_project_buss;
@@ -26,7 +27,7 @@ namespace fraud_poc_project.Configuration
 {
     public static class ServiceConfiguration
     {
-        private static Environment_Variables envVariables;
+        private static Environment_Variables envVariables = null!;
 
         public static void AddServices_AddDI(this WebApplicationBuilder builder)
         {
@@ -48,7 +49,8 @@ namespace fraud_poc_project.Configuration
 
         private static void RegisterRetryPipeline(WebApplicationBuilder builder)
         {
-            var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>();
+            var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>()
+                ?? throw new InvalidOperationException("ResiliencePipeLineSettings section is missing from configuration.");
 
             builder.Services.AddResiliencePipeline("exception", x =>
             {
@@ -174,14 +176,22 @@ namespace fraud_poc_project.Configuration
                 };
             });
 
-            builder.Services.AddAuthorization();
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy(nameof(AppPolicies.Analyst), policy => policy.RequireRole(AppRoles.Analyst));
+                options.AddPolicy(nameof(AppPolicies.Admin), policy => policy.RequireRole(AppRoles.Admin));
+                // RequireRole with several roles is satisfied by any one of them.
+                options.AddPolicy(nameof(AppPolicies.AnalystOrAdmin), policy => policy.RequireRole(AppRoles.Analyst, AppRoles.Admin));
+            });
         }
 
         private static void RegisterTestOnlyControllers(WebApplicationBuilder builder)
         {
             if (ExtensionsHelper.IsDebugMode)
             {
+#if DEBUG
                 builder.Services.AddTransient<LoadSimulatorController>();
+#endif
                 builder.Services.AddTransient<FraudController>();
             }
         }

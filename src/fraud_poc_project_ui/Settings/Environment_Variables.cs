@@ -7,15 +7,15 @@ namespace fraud_poc_project.Settings
     // variables (used when running in Docker/Kubernetes), falling back to values from appsettings.json
     public class Environment_Variables
     {
-        public string DBUsername { get; private set; }
-        public string DBPassword { get; private set; }
-        public string DBHost { get; private set; }
-        public string DBPort { get; private set; }
-        public string DBName { get; private set; }
-        public string KAFKAUSER { get; private set; }
-        public string KAFKAPASSWORD { get; private set; }
-        public string APIUSERNAME { get; private set; }
-        public string APIPASSWORD { get; private set; }
+        public string DBUsername { get; private set; } = string.Empty;
+        public string DBPassword { get; private set; } = string.Empty;
+        public string DBHost { get; private set; } = string.Empty;
+        public string DBPort { get; private set; } = string.Empty;
+        public string DBName { get; private set; } = string.Empty;
+        public string KAFKAUSER { get; private set; } = string.Empty;
+        public string KAFKAPASSWORD { get; private set; } = string.Empty;
+        public string APIUSERNAME { get; private set; } = string.Empty;
+        public string APIPASSWORD { get; private set; } = string.Empty;
 
         public Environment_Variables Get_Environment_Values(WebApplicationBuilder builder)
         {
@@ -42,12 +42,12 @@ namespace fraud_poc_project.Settings
 
             else // secrets are obtained from github secrets and variables
             {
-                DBUsername = Environment.GetEnvironmentVariable("DB_USERNAME");
-                DBPassword = Environment.GetEnvironmentVariable("DB_PASSWORD");
-                KAFKAUSER = Environment.GetEnvironmentVariable("KAFKA_USER");
-                KAFKAPASSWORD = Environment.GetEnvironmentVariable("KAFKA_PASSWORD");
-                APIUSERNAME = Environment.GetEnvironmentVariable("API_USERNAME");
-                APIPASSWORD = Environment.GetEnvironmentVariable("API_PASSWORD");
+                DBUsername = Environment.GetEnvironmentVariable("DB_USERNAME") ?? string.Empty;
+                DBPassword = Environment.GetEnvironmentVariable("DB_PASSWORD") ?? string.Empty;
+                KAFKAUSER = Environment.GetEnvironmentVariable("KAFKA_USER") ?? string.Empty;
+                KAFKAPASSWORD = Environment.GetEnvironmentVariable("KAFKA_PASSWORD") ?? string.Empty;
+                APIUSERNAME = Environment.GetEnvironmentVariable("API_USERNAME") ?? string.Empty;
+                APIPASSWORD = Environment.GetEnvironmentVariable("API_PASSWORD") ?? string.Empty;
             }
 
             DBHost = Environment.GetEnvironmentVariable("DB_HOST")

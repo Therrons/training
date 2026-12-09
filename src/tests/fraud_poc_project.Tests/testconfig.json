@@ -7,7 +7,6 @@
       "Metrics": true,
       "ErrorHandling": true,
       "Authorization": true,
-      "LoadSimulation": false,
       "KafkaIntegration": false
     },
     "TestSettings": {

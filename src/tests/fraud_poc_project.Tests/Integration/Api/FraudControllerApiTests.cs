@@ -354,9 +354,9 @@ namespace fraud_poc_project.Tests.Integration.Api
 
         private class LoginResponse
         {
-            public string Token { get; set; }
-            public string ExpiresIn { get; set; }  // API returns this as a string
-            public string TokenType { get; set; }
+            public string Token { get; set; } = string.Empty;
+            public string ExpiresIn { get; set; } = string.Empty;  // API returns this as a string
+            public string TokenType { get; set; } = string.Empty;
         }
     }
 }

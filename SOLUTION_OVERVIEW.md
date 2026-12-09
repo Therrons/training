@@ -144,6 +144,8 @@ Managed by versioned SQL scripts in `fraud_poc_project_ui/database/`. They run o
 | `fn_select_fraud_events` | Filtered, paged query used by the events endpoint. |
 | `fn_select_fraud_rule_results` | Rule results for one event. |
 
+The `login` and `role` tables were dropped in V1_0_6. Authentication no longer uses the database (section 6).
+
 Idempotency: Kafka delivery is at-least-once, so the same transaction can arrive twice. The `transaction_id` upsert and the (event, rule) upsert make a redelivery overwrite the same rows instead of duplicating them. V1_0_7 also removes duplicates left by earlier versions before adding the unique constraint.
 
 ---
@@ -155,8 +157,10 @@ Base path `api/fraud`. Swagger is served at `/swagger`. Outside the `loc` enviro
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
 | POST | `/api/fraud/login` | Anonymous | Exchanges a username and password for a JWT (Bearer, default 60 minutes). Five failures lock the account for 15 minutes. Locked attempts return 429. |
-| GET | `/api/fraud/events` | `Analyst` role | Lists stored fraud evaluations, with optional filters and paging. |
-| GET | `/api/fraud/events/{fraudEventId}/rules` | `Analyst` role | Returns the per-rule results for one event. Returns 404 if the event does not exist. |
+| GET | `/api/fraud/events` | `AnalystOrAdmin` policy (Analyst or Admin role) | Lists stored fraud evaluations, with optional filters and paging. |
+| GET | `/api/fraud/events/{fraudEventId}/rules` | `AnalystOrAdmin` policy | Returns the per-rule results for one event. Returns 404 if the event does not exist. |
+
+Login credentials are not stored in a database. `API_USERNAME` holds comma-separated `policy:username` entries, for example `1:fraud-analyst,2:fraud-admin,3:fraud-analyst-or-admin`. `API_PASSWORD` holds one password per entry, in the same position. The number before the colon is an `AppPolicies` value: 1 = Analyst, 2 = Admin, 3 = AnalystOrAdmin. The token role comes from that policy: Analyst gives `Analyst`, Admin gives `Admin`, and AnalystOrAdmin gives `Analyst`. So an AnalystOrAdmin login cannot call Admin-only endpoints. Passwords are compared in constant time against every entry. The app fails at startup if the two lists differ in length or an entry is malformed.
 
 Filters on `GET /api/fraud/events` (all optional):
 
@@ -173,8 +177,8 @@ Filters on `GET /api/fraud/events` (all optional):
 Response shape: a list of `FraudEventRecord`, each with the transaction fields (`Event`), `IsFlagged`, `FraudScore`, `FlaggedReason` and `RuleResults`. Each rule result has `RuleCode`, `RuleDescription`, `IsTriggered` and `ScoreContribution`.
 
 Other endpoints in the same host:
-- `api/metrics/*` (Analyst): snapshot, summary, transactions, performance, per-rule stats, authentication, database, Kafka. `POST api/metrics/reset` clears them.
-- `api/load/simulate` (Admin): runs a load simulation.
+- `api/metrics/*` (AnalystOrAdmin policy): snapshot, summary, transactions, performance, per-rule stats, authentication, database, Kafka. `POST api/metrics/reset` clears them.
+- `api/load/simulate` (Admin policy): runs a load simulation. The controller is compiled only in Debug builds, so the endpoint does not exist in Release.
 - Health checks (`ConfigureHealthChecks`), including a Kafka broker check and Kubernetes probes.
 
 Cross-cutting concerns:
@@ -182,7 +186,7 @@ Cross-cutting concerns:
 - **XSS validation** (`CheckForXssMiddleware` and `[ValidateXss]` on controllers).
 - **CORS** configured from `CorsSettings`.
 - **Forwarded headers** are only trusted from configured `KnownProxies` (Traefik).
-- **Secrets:** locally, `secrets.json` is loaded when the environment is `loc`. Otherwise configuration comes from the environment and AWS.
+- **Secrets:** the application reads `API_USERNAME`, `API_PASSWORD`, the database and Kafka credentials from configuration (environment variables). It never calls AWS itself. In Kubernetes, the External Secrets Operator syncs them from AWS Secrets Manager (`fraud_poc_secrets`) into a Kubernetes secret. Locally, when the environment is `loc`, `secrets.json` is loaded instead (git-ignored).
 
 ---
 
@@ -193,11 +197,12 @@ Cross-cutting concerns:
 | `FraudRules` | Per-rule thresholds, scores and `Enabled`; `FlagThreshold` 40; `MaxScore` 100. |
 | `KafkaSettings` | Broker settings, topic and partition definitions (`TopicOptions`), `ConsumerSettings` (`TransactionTopic`, `BatchSize` 5, `BatchProcessTimeout` 5 s, `ConsumeMessageIntervalMs` 10, `StartWorkerRetry` 2), producer and idempotence settings. |
 | `ConnectionStrings:PostgreSQL` | Database connection. |
+| `API_USERNAME`, `API_PASSWORD` (environment or `secrets.json`) | API logins in `policy:username` form. See section 6. |
 | `Database:DBSchema` | Schema name, default `fr`. |
 | `LoginSecuritySettings` | Max failed attempts 5, failure window 15 min, lockout 15 min, rate limit 10 per minute. |
 | `ForwardedHeaders:KnownProxies` | Trusted proxy IPs. |
 
-Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePipeLineSettings` section configures the Polly retry pipeline (`"exception"`) used around database writes and dead-letter production.
+Environment-specific files exist for `RELEASE`, `Test`, `LOC`. All of them use the fraud rule values above. `LOC`, `Test` and `RELEASE` set the login failure window and lockout to 1 minute. The `ResiliencePipeLineSettings` section configures the Polly retry pipeline (`"exception"`) used around database writes and dead-letter production.
 
 ---
 
@@ -215,17 +220,22 @@ Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePi
 |---|---|---|
 | `fraud_poc_project_buss.Tests` | Each rule's trigger and non-trigger cases, disabled-rule behaviour, scoring and cap, flag threshold, validator rules. | Pure unit tests, no infrastructure. |
 | `fraud_poc_project_repo.Tests` | Repository behaviour. | |
-| `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, plus load and stress test classes.
+| `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, authentication tests (credential parsing and policy-to-role mapping), role-access API tests (each login's token, and endpoint access for Analyst, Admin and AnalystOrAdmin), plus load and stress test classes.
 
-Around 143 `[Fact]`/`[Theory]` attributes exist across the three projects.
+There are 167 `[Fact]`/`[Theory]` attributes across the three projects. The most recent run executed 181 test cases, all passing.
+
+Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The following are excluded from coverage: Migrations, `Program`, `Startup`, DTOs, `Helper` classes, `DBConnection` (it needs a live database in its constructor), and `FraudRepositoryException`. Coverage figures change between runs, so take them from the latest report, not from this document.
 
 ---
 
 ## 10. Deployment
 
-- **Local:** `docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
-- **Container:** `Dockerfile` builds the image. The `docker-publish.yml` workflow publishes it. `deploy-https.ps1` installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS.
-- **Cloud/infra:** `Terraform Template/` and `charts/` (Helm). `deploy.yml` is the deployment workflow.
+- **Local:** `scripts/docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
+- **Container:** `Dockerfile` builds the image. The `docker-publish.yml` workflow publishes it. `scripts/deploy-https.ps1` installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS.
+- **Cloud/infra:** `Terraform Template/` and `charts/` (Helm). `deploy.yml` is the deployment workflow. It authenticates to AWS through GitHub OIDC, using the role in the `AWS_ACTIONS_ROLE_ARN` variable. It no longer reads secrets from AWS.
+- **Secrets in Kubernetes:** `charts/templates/externalsecret.yaml` creates an ExternalSecret that maps `fraud_poc_secrets` into a Kubernetes secret. `deploy/local/aws-secretstore.yaml` defines the ClusterSecretStore. `scripts/docker-compose.traefik.postgresql.yml` contains the steps to install the External Secrets Operator on a local cluster.
+- **Container hardening:** the chart sets `readOnlyRootFilesystem`. `/tmp` is an emptyDir volume.
+- **Password rotation:** a Lambda in `Terraform Template/` rotates `API_PASSWORD` every 335 days. Database credentials are not rotated by it; that is handled by the DBA.
 
 ---
 
@@ -233,11 +243,12 @@ Around 143 `[Fact]`/`[Theory]` attributes exist across the three projects.
 
 These come from reading the code. They are not defects I confirmed by running it.
 
-1. **Hard-coded demo credentials in `README.txt`.** The file lists a username and password for the login endpoint. If that password is live anywhere, it should be rotated and removed from the repo.
+1. **Demo credentials in `README.txt`.** The file lists a username and password for the login endpoint. The API credentials have since changed in AWS, so confirm the listed password is no longer valid, then remove it from the file and from the git history.
 2. **Score cap vs. default weights.** The default contributions add to 140 against a cap of 100, so when several rules fire, their weights are compressed. This is probably intentional, but the team should confirm it.
 3. **Per-instance state.** Metrics are in memory per instance.
 4. **Sensitive logging.** `LogSensitiveData` writes full transaction results. Confirm it is disabled outside local and test environments.
 5. **Rule description on disabled rules.** Disabled rules are stored with the description "Rule disabled", so the stored description does not say which rule it was. Only the code identifies it.
+6. **AnalystOrAdmin role mapping.** An AnalystOrAdmin login receives only the Analyst role, so it cannot call Admin-only endpoints such as the load simulator. Confirm this is intended.
 
 ---
 

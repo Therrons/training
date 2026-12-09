@@ -23,7 +23,7 @@ namespace fraud_poc_project.Utilities
             return Path.Combine(GetApplicationBaseDirectory(), relativePath);
         }
 
-        public static string GetDirectory(StandardDirectory directory, string configuredPath = null)
+        public static string GetDirectory(StandardDirectory directory, string? configuredPath = null)
         {
             if (!string.IsNullOrWhiteSpace(configuredPath))
             {
@@ -34,7 +34,7 @@ namespace fraud_poc_project.Utilities
             return GetApplicationRelativePath(directoryName);
         }
 
-        public static string GetDataDirectory(string configuredPath = null)
+        public static string GetDataDirectory(string? configuredPath = null)
         {
             return GetDirectory(StandardDirectory.Data, configuredPath);
         }
@@ -64,7 +64,7 @@ namespace fraud_poc_project.Utilities
             return directory;
         }
 
-        public static string GetXmlDocumentationPath(string assemblyName)
+        public static string? GetXmlDocumentationPath(string assemblyName)
         {
             var xmlFileName = $"{assemblyName}.xml";
             var xmlPath = GetApplicationRelativePath(xmlFileName);

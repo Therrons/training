@@ -7,6 +7,8 @@ using Npgsql;
 
 namespace fraud_poc_project_repo.Connection
 {
+    // Needs a live PostgreSQL connection in its constructor, so it is excluded from unit-test coverage.
+    [System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]
     public class DBConnection : DbContext, IDBConnection
     {
         private readonly NpgsqlConnection _dbConnector;

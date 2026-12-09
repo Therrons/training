@@ -61,14 +61,8 @@ externalSecrets:
     name: aws-secrets
   # The K8s Secret to be created by ExternalSecrets, later used by the Deployment
   k8sSecretName: fraud-poc-api-secrets
-  # Map of keys to pull from AWS; change "remoteKey" to the actual AWS secret name or SSM path.
-  data:
-    - secretKey: DB_Id
-      remoteRef:
-        key: /fraud-poc-api/prod/db/id
-    - secretKey: DB_Secret
-      remoteRef:
-        key: /fraud-poc-api/prod/db/secret
+  # AWS Secrets Manager secret to read. Every key in its JSON value is copied into the K8s Secret.
+  remoteKey: fraud_poc_secrets
 
 resources:
   requests:

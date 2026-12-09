@@ -69,7 +69,7 @@ namespace fraud_poc_project_repo
                     cmd.Parameters.Add(outParam);
 
                     await cmd.ExecuteNonQueryAsync().ConfigureAwait(false);
-                    fraudEventId = (long)cmd.Parameters["p_fraud_event_id"].Value;
+                    fraudEventId = (long)cmd.Parameters["p_fraud_event_id"].Value!;
                 }
 
                 foreach (var ruleResult in result.RuleResults)

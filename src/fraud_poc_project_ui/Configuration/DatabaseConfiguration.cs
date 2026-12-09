@@ -18,7 +18,8 @@ namespace fraud_poc_project.Configuration
 
             var scriptsFolder = configuration["Database:ScriptsFolder"] ?? "database";
             var scriptsPath = Path.Combine(builder.Environment.ContentRootPath, scriptsFolder);
-            var connectionString = builder.Configuration.GetConnectionString("PostgreSQL");
+            var connectionString = builder.Configuration.GetConnectionString("PostgreSQL")
+                ?? throw new InvalidOperationException("ConnectionStrings:PostgreSQL is not configured.");
 
             if (Directory.Exists(scriptsPath))
             {

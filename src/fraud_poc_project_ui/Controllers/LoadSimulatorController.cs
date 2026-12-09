@@ -1,6 +1,8 @@
+#if DEBUG
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Models;
+using fraud_poc_project.Security;
 using fraud_poc_project_buss.Dto;
 using fraud_poc_project_buss.Helper;
 using fraud_poc_project_buss.Models.Kafka;
@@ -34,7 +36,6 @@ namespace fraud_poc_project.Controllers
         private readonly FraudKafkaConsumerSettings _consumerSettings;
         private readonly ILogger<LoadSimulatorController> _logger;
 
-
         private readonly IServiceScopeFactory _serviceScopeFactory;
 
         public LoadSimulatorController(
@@ -52,7 +53,7 @@ namespace fraud_poc_project.Controllers
 
         // Produce a batch of synthetic transaction events to the fraud topic.
         [HttpPost("simulate")]
-        [Authorize(Roles = "Admin")]
+        [Authorize(Policy = nameof(AppPolicies.Admin))]
         public async Task<ActionResult<LoadSimulationResult>> Simulate(
             [FromQuery] int count = 50,
             [FromQuery] double highFraudRatio = 0.2,
@@ -169,3 +170,5 @@ namespace fraud_poc_project.Controllers
         private static T Pick<T>(Random rng, T[] items) => items[rng.Next(items.Length)];
     }
 }
+
+#endif // DEBUG

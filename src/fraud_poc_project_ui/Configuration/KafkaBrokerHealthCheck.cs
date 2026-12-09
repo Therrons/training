@@ -12,7 +12,7 @@ namespace fraud_poc_project.Configuration
     {
         public bool IsHealthy { get; set; }
         public bool IdempotenceEnabled { get; set; }
-        public string Message { get; set; }
+        public string Message { get; set; } = string.Empty;
     }
 
     // Checks whether the Kafka broker is reachable before the app fully starts up.

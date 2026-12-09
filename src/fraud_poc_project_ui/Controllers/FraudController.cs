@@ -1,6 +1,7 @@
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Exceptions;
 using fraud_poc_project.Interfaces;
+using fraud_poc_project.Security;
 using fraud_poc_project_buss.Dto;
 using fraud_poc_project_buss.Helper;
 using fraud_poc_project_repo.Interfaces;
@@ -100,7 +101,7 @@ namespace fraud_poc_project.Controllers
         }
 
         [HttpGet("events")]
-        [Authorize(Roles = "Analyst")]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         public async Task<ActionResult<IEnumerable<FraudEventRecord>>> QueryEvents([FromQuery] FraudQueryDto query)
         {
             var records = await _repository.QueryFraudEventsAsync(query, false).ConfigureAwait(false);
@@ -108,7 +109,7 @@ namespace fraud_poc_project.Controllers
         }
 
         [HttpGet("events/{fraudEventId:long}/rules")]
-        [Authorize(Roles = "Analyst")]
+        [Authorize(Policy = nameof( AppPolicies.AnalystOrAdmin))]
         public async Task<ActionResult<IEnumerable<FraudRuleSetRecord>>> GetRuleResults(long fraudEventId)
         {
             // Every stored fraud event has one result per rule, so an empty list means the event does not exist.
@@ -122,7 +123,7 @@ namespace fraud_poc_project.Controllers
 
     public class LoginRequest
     {
-        public string Username { get; set; }
-        public string Password { get; set; }
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
     }
 }

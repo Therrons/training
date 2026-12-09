@@ -7,6 +7,6 @@
         public bool Enabled { get; set; } = false;
 
         // The list of allowed website addresses, e.g. "https://myapp.com".
-        public string[] Origins { get; set; }
+        public string[] Origins { get; set; } = Array.Empty<string>();
     }
 }
