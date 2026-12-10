@@ -54,7 +54,7 @@ ingress:
 
 # AWS External Secrets (optional): create a K8s Secret from AWS Secrets Manager/SSM
 externalSecrets:
-  enabled: false
+  enabled: true
   # You must create a (Cluster)SecretStore named below, with AWS auth details (IRSA, access key, etc.)
   secretStoreRef:
     kind: ClusterSecretStore
@@ -73,4 +73,4 @@ resources:
     memory: 512Mi
 
 serviceAccount:
-  iamRoleArn: "arn:aws:iam::YOUR_PROD_ACCOUNT_ID:role/fraud-poc-api-prod-service-role"  # Replace with your AWS production account role
+  iamRoleArn: "arn:aws:iam::060440565535:role/fraud-poc-api-prod-service-role"

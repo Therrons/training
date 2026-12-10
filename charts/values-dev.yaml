@@ -98,4 +98,4 @@ resources:
     memory: 512Mi
 
 serviceAccount:
-  iamRoleArn: "arn:aws:iam::YOUR_DEV_ACCOUNT_ID:role/fraud-poc-api-dev-service-role"  # Replace with your AWS dev account role
+  iamRoleArn: "arn:aws:iam::060440565535:role/fraud-poc-api-dev-service-role"
