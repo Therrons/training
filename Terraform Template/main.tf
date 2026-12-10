@@ -54,7 +54,7 @@ variable "api_password" {
 variable "developer_sso_role_arn_pattern" {
   description = "ARN of the SSO-backed IAM role allowed to assume fraud-poc-aws-role (the developer's Identity Center role). If the Identity Center permission set is reassigned, the hash suffix changes and this must be updated."
   type        = string
-  default     = "arn:aws:iam::060440565535:role/aws-reserved/sso.amazonaws.com/af-south-1/AWSReservedSSO_060440565535-sbxgen_6477924f1d0e3928"
+  default     = "arn:aws:iam::060440565535:role/aws-reserved/sso.amazonaws.com/eu-west-1/AWSReservedSSO_060440565535-sbxgen-c-dev-role_669323f14b1511f0"
 }
 
 # ══════════════════════════════════════════════════════════════════════════════

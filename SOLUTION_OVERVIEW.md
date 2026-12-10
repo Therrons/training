@@ -236,6 +236,7 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 - **Secrets in Kubernetes:** `charts/templates/externalsecret.yaml` creates an ExternalSecret that maps `fraud_poc_secrets` into a Kubernetes secret. `deploy/local/aws-secretstore.yaml` defines the ClusterSecretStore. `scripts/docker-compose.traefik.postgresql.yml` contains the steps to install the External Secrets Operator on a local cluster.
 - **Container hardening:** the chart sets `readOnlyRootFilesystem`. `/tmp` is an emptyDir volume.
 - **Password rotation:** a Lambda in `Terraform Template/` rotates `API_PASSWORD` every 335 days. Database credentials are not rotated by it; that is handled by the DBA.
+- **Database SSL:** the application sets `SSLMode=Disable` for the `LOC` and Rancher environments and `SSLMode=Require` for all others. When a database is set up for Production or Staging, its connections must show `ssl = true`. Check with `SELECT a.datname, s.ssl, s.version FROM pg_stat_ssl s JOIN pg_stat_activity a ON a.pid = s.pid WHERE a.datname IS NOT NULL;` while the application is connected. `ssl = false` on Production or Staging means the connection is not encrypted and must be fixed before go-live. The local database (shared with the Rancher instance) is expected to show `ssl = false`.
 
 ---
 
