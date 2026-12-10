@@ -22,7 +22,6 @@ env:
   DB_HOST: "fraud-poc-project-postgres"
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
-  DB_USERNAME: "therrons"
   DB_PASSWORD: ""
   KAFKA_USER: ""
   KAFKA_PASSWORD: ""

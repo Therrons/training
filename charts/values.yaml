@@ -22,7 +22,7 @@ env:
   DB_HOST: "fraud-poc-project-postgres"
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
-  DB_USERNAME: "therrons"
+  DB_USERNAME: ""
   DB_PASSWORD: ""
 
 containerPort: 8083

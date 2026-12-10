@@ -27,6 +27,7 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
 $composeFile      = Join-Path $PSScriptRoot 'docker-compose.traefik.postgresql.yml'
+$composeEnvFile   = Join-Path $PSScriptRoot '.env'
 $requiredContext  = 'rancher-desktop'
 $esoNamespace     = 'external-secrets'
 $esoChartVersion  = '2.15.0'
@@ -45,9 +46,56 @@ if ($SkipCompose) {
     Write-Host "Skipping Docker Compose stack (-SkipCompose)." -ForegroundColor Yellow
 }
 else {
-    Write-Host "Starting Docker Compose stack..." -ForegroundColor Cyan
-    docker compose -f $composeFile --project-directory $repoRoot up -d
-    Assert-Success 'docker compose up'
+    # Postgres credentials: read from scripts\.env when it exists. Otherwise prompt for them and keep them
+    # only in this process's environment (removed again below). They must match the DB_USERNAME and
+    # DB_PASSWORD in the fraud_poc_secrets AWS secret, because the app logs in with those values.
+    $envFileArgs = @()
+    $promptedNames = @()
+    if (Test-Path $composeEnvFile) {
+        $envFileArgs = @('--env-file', $composeEnvFile)
+    }
+    else {
+        Write-Host "No $composeEnvFile found. Enter the local credentials for Postgres and Kafka." -ForegroundColor Yellow
+        if (-not $env:POSTGRES_USER) {
+            $env:POSTGRES_USER = Read-Host 'Postgres username'
+            $promptedNames += 'POSTGRES_USER'
+        }
+        if (-not $env:POSTGRES_PASSWORD) {
+            $securePg = Read-Host 'Postgres password' -AsSecureString
+            $bstrPg = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePg)
+            try { $env:POSTGRES_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstrPg) }
+            finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstrPg) }
+            $promptedNames += 'POSTGRES_PASSWORD'
+        }
+        if (-not $env:KAFKA_USER) {
+            $env:KAFKA_USER = Read-Host 'Kafka username'
+            $promptedNames += 'KAFKA_USER'
+        }
+        if (-not $env:KAFKA_PASSWORD) {
+            $secureKafka = Read-Host 'Kafka password' -AsSecureString
+            $bstrKafka = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureKafka)
+            try { $env:KAFKA_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstrKafka) }
+            finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstrKafka) }
+            $promptedNames += 'KAFKA_PASSWORD'
+        }
+    }
+
+    # Prefer the 'docker compose' plugin; fall back to the standalone docker-compose binary when the plugin is missing.
+    docker compose version *> $null
+    $useComposePlugin = ($LASTEXITCODE -eq 0)
+    $composeArgs = @('-f', $composeFile, '--project-directory', $repoRoot) + $envFileArgs + @('up', '-d')
+
+    try {
+        Write-Host "Starting Docker Compose stack..." -ForegroundColor Cyan
+        if ($useComposePlugin) { docker compose @composeArgs }
+        else { docker-compose @composeArgs }
+        Assert-Success 'docker compose up'
+    }
+    finally {
+        foreach ($name in $promptedNames) {
+            Remove-Item "Env:$name" -ErrorAction SilentlyContinue
+        }
+    }
 }
 
 # 2. Safety check: only operate on the local Rancher Desktop cluster
