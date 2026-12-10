@@ -46,7 +46,7 @@ namespace fraud_poc_project.Controllers
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(request?.Username) || string.IsNullOrWhiteSpace(request?.Password))
+                if (request is null || string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
                 {
                     _logger.LogWarning("Login attempt with missing credentials");
                     _metricsService.RecordAuthenticationAttempt(false);
@@ -89,7 +89,7 @@ namespace fraud_poc_project.Controllers
             }
             catch (AuthenticationException ex)
             {
-                _logger.LogError(ex, "Authentication error for username: {Username}", request?.Username);
+                _logger.LogError(ex, "Authentication error for username: {Username}", request.Username);
                 _metricsService.RecordAuthenticationAttempt(false);
                 return Unauthorized(new { error = "Authentication failed", detail = ex.Message });
             }

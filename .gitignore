@@ -51,3 +51,5 @@ secrets.json
 /src/tests/.claude-flow
 /src/tests/fraud_poc_project.Tests/Integration/Fixtures/.claude-flow
 /src/tests/Unit_Test_Results.txt
+/src/tests/fraud_poc_project_buss.Tests/.claude-flow
+/src/tests/fraud_poc_project_buss.Tests/CoverageGapTests.cs

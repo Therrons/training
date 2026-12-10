@@ -4,6 +4,22 @@
         <name>fraud_poc_project</name>
     </assembly>
     <members>
+        <member name="M:fraud_poc_project.Configuration.ServiceConfiguration.SslModeFor(System.Boolean,System.Boolean)">
+            <summary>
+            SSL is turned off only for local and Rancher Desktop connections. Every other environment requires it.
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Configuration.ServiceConfiguration.ShouldCreateDatabase(System.String)">
+            <summary>
+            Returns true when the configuration asks for the database to be created on startup ("yes" or "true", any case).
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Configuration.ServiceConfiguration.ValidateJwtSecret(System.String)">
+            <summary>
+            Returns the JWT signing key if it is usable. Refuses a missing, short or placeholder key:
+            a key that is public or guessable lets anyone forge tokens.
+            </summary>
+        </member>
         <member name="T:fraud_poc_project.Controllers.LoadSimulatorController">
             <summary>
             Produces synthetic transaction events to Kafka to simulate load.
