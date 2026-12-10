@@ -6,7 +6,10 @@ param(
     [string]$Namespace = "fraud-poc-api",
     [string]$AppName = "fraud-poc-api",
     [string]$AWSRegion = "af-south-1",
-    [string]$AWSSecretName = "fraud_poc_secrets"
+    [string]$AWSSecretName = "fraud_poc_secrets",
+    # The deployment role that is allowed to read the secret. Your personal SSO identity is only used to assume it.
+    [string]$AWSRoleArn = "arn:aws:iam::060440565535:role/fraud-poc-aws-role",
+    [string]$AWSRoleSessionName = "fraud-poc-deploy"
 )
 
 # The script lives in scripts\, but the certs, charts and values paths below are relative to the repo root
@@ -49,8 +52,20 @@ Write-Host "  OK: aws CLI found" -ForegroundColor Green
 
 Write-Host ""
 
-# Verify AWS credentials
-Write-Host "Step 2: Verifying AWS credentials..." -ForegroundColor Blue
+# Assume the deployment role, so secrets are read with the role's rights rather than personal SSO rights
+Write-Host "Step 2: Assuming deployment role and verifying AWS credentials..." -ForegroundColor Blue
+
+try {
+    $assumed = aws sts assume-role --role-arn $AWSRoleArn --role-session-name $AWSRoleSessionName --duration-seconds 3600 | ConvertFrom-Json
+    $env:AWS_ACCESS_KEY_ID     = $assumed.Credentials.AccessKeyId
+    $env:AWS_SECRET_ACCESS_KEY = $assumed.Credentials.SecretAccessKey
+    $env:AWS_SESSION_TOKEN     = $assumed.Credentials.SessionToken
+    Write-Host "  OK: Assumed $AWSRoleArn" -ForegroundColor Green
+}
+catch {
+    Write-Host "ERROR: Could not assume $AWSRoleArn. Check that your SSO role is allowed sts:AssumeRole on it, and that the role's trust policy accepts your SSO role." -ForegroundColor Red
+    exit 1
+}
 
 try {
     $Identity = aws sts get-caller-identity | ConvertFrom-Json

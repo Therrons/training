@@ -58,14 +58,14 @@ namespace fraud_poc_project.Services
         }
 
         /// <summary>
-        /// Maps an API policy to the role claims in the token. AnalystOrAdmin is granted the Analyst role,
-        /// which satisfies that policy with the least privilege.
+        /// Maps an API policy to the role claims in the token. AnalystOrAdmin is granted both roles,
+        /// so a token for it satisfies the Analyst, Admin and AnalystOrAdmin policies.
         /// </summary>
         public static IReadOnlyList<string> RolesFor(AppPolicies policy) => policy switch
         {
             AppPolicies.Analyst => new[] { AppRoles.Analyst },
             AppPolicies.Admin => new[] { AppRoles.Admin },
-            AppPolicies.AnalystOrAdmin => new[] { AppRoles.Analyst },
+            AppPolicies.AnalystOrAdmin => new[] { AppRoles.Analyst, AppRoles.Admin },
             _ => throw new ArgumentOutOfRangeException(nameof(policy), policy, "Unknown API policy.")
         };
 

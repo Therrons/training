@@ -23,11 +23,11 @@ env:
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
   DB_USERNAME: "therrons"
-  DB_PASSWORD: "therrons"
-  KAFKA_USER: "kafka-admin"
-  KAFKA_PASSWORD: "kafka-admin-pass"
-  API_USERNAME: "fraud-analyst"
-  API_PASSWORD: "SecurePass123!"
+  DB_PASSWORD: ""
+  KAFKA_USER: ""
+  KAFKA_PASSWORD: ""
+  API_USERNAME: ""
+  API_PASSWORD: ""
 
 containerPort: 8083
 
@@ -89,7 +89,7 @@ cors:
     - Origin
 
 externalSecrets:
-  enabled: false
+  enabled: true
 
 resources:
   requests:

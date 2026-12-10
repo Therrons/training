@@ -75,8 +75,9 @@ namespace fraud_poc_project.Configuration
         #region Database Operations
         private static string BuildDatabaseConnectionString(WebApplicationBuilder builder)
         {
-            var isLocal = true; // builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
-            var isRancher = true; // builder.Environment.EnvironmentName.Equals("RELEASE", StringComparison.InvariantCultureIgnoreCase);
+            // Local and Rancher Desktop connections run without SSL. Every other environment requires SSL.
+            var isLocal = builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
+            var isRancher = builder.Environment.EnvironmentName.Equals("RELEASE", StringComparison.InvariantCultureIgnoreCase);
 
             var connectionString = new StringBuilder();
             connectionString.Append($"Server={envVariables.DBHost};");
@@ -153,7 +154,12 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddScoped<IJwtService, JwtService>();
 
             var jwtSettings = builder.Configuration.GetSection("JwtSettings");
-            var secret = jwtSettings["Secret"] ?? throw new InvalidOperationException("JWT Secret not configured");
+            var secret = jwtSettings["Secret"];
+
+            // Refuse a missing, short or placeholder signing key. A key that is public or guessable lets anyone forge tokens.
+            if (string.IsNullOrWhiteSpace(secret) || secret.Length < 32 || secret.StartsWith("your-super-duper", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("JwtSettings:Secret must be set to at least 32 characters. Supply it through the JwtSettings__Secret environment variable.");
+
             var key = System.Text.Encoding.ASCII.GetBytes(secret);
 
             builder.Services.AddAuthentication(options =>

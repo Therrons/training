@@ -243,12 +243,13 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 
 These come from reading the code. They are not defects I confirmed by running it.
 
-1. **Demo credentials in `README.txt`.** The file lists a username and password for the login endpoint. The API credentials have since changed in AWS, so confirm the listed password is no longer valid, then remove it from the file and from the git history.
+1. **Demo credentials in git history (accepted risk).** An older commit of `README.txt` listed a demo login. The README no longer contains it. The remaining copies in git history need a purge through GitHub Support, which the repository owner has been asked to do. This is known and accepted until the purge is done, so it is not tracked as an open defect.
 2. **Score cap vs. default weights.** The default contributions add to 140 against a cap of 100, so when several rules fire, their weights are compressed. This is probably intentional, but the team should confirm it.
 3. **Per-instance state.** Metrics are in memory per instance.
 4. **Sensitive logging.** `LogSensitiveData` writes full transaction results. Confirm it is disabled outside local and test environments.
 5. **Rule description on disabled rules.** Disabled rules are stored with the description "Rule disabled", so the stored description does not say which rule it was. Only the code identifies it.
-6. **AnalystOrAdmin role mapping.** An AnalystOrAdmin login receives only the Analyst role, so it cannot call Admin-only endpoints such as the load simulator. Confirm this is intended.
+6. **AnalystOrAdmin role mapping.** An AnalystOrAdmin login receives both the Analyst and Admin roles. This means it can call Admin-only endpoints such as the load simulator, which is intended but worth remembering when the mixed login is issued.
+7. **Repository coverage excluded (accepted).** `FraudRepository` and `FraudProducer` need a live PostgreSQL or Kafka connection, so they are excluded from the coverage measurement in `src/tests/coverlet.runsettings`. Their behaviour is exercised only indirectly, through the API tests, and has no dedicated unit tests.
 
 ---
 

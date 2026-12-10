@@ -56,13 +56,13 @@ namespace fraud_poc_project.Tests.Integration.Api
             Roles(token!).Should().BeEquivalentTo(new[] { "Analyst" });
         }
 
-        [Fact(DisplayName = "AnalystOrAdmin login receives the Analyst role")]
-        public async Task MixedLogin_TokenHasAnalystRole()
+        [Fact(DisplayName = "AnalystOrAdmin login receives the Analyst and Admin roles")]
+        public async Task MixedLogin_TokenHasAnalystAndAdminRoles()
         {
             var (status, token) = await LoginAsync(MixedUser, MixedPassword);
 
             status.Should().Be(HttpStatusCode.OK);
-            Roles(token!).Should().BeEquivalentTo(new[] { "Analyst" });
+            Roles(token!).Should().BeEquivalentTo(new[] { "Analyst", "Admin" });
         }
 
         [Fact(DisplayName = "Analyst token is refused on the Admin-only endpoint")]

@@ -53,7 +53,7 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
                         config.AddInMemoryCollection(new Dictionary<string, string?>
                         {
                             // JWT configuration for test - MUST match appsettings.LOC.json values
-                            ["JwtSettings:Secret"] = "your-super-duper-secret-key-of-min-32-characters-long",
+                            ["JwtSettings:Secret"] = "local-dev-only-jwt-signing-key-0123456789",
                             ["JwtSettings:Issuer"] = "fraud-poc-api",
                             ["JwtSettings:Audience"] = "fraud-poc-api-client",
                             ["JwtSettings:ExpirationMinutes"] = "60",

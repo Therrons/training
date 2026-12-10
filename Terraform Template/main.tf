@@ -51,6 +51,12 @@ variable "api_password" {
   sensitive   = true
 }
 
+variable "developer_sso_role_arn_pattern" {
+  description = "ARN of the SSO-backed IAM role allowed to assume fraud-poc-aws-role (the developer's Identity Center role). If the Identity Center permission set is reassigned, the hash suffix changes and this must be updated."
+  type        = string
+  default     = "arn:aws:iam::060440565535:role/aws-reserved/sso.amazonaws.com/af-south-1/AWSReservedSSO_060440565535-sbxgen_6477924f1d0e3928"
+}
+
 # ══════════════════════════════════════════════════════════════════════════════
 # AWS SECRETS MANAGER - Reference Existing Secret
 # Uses data source to reference existing secret instead of creating new one
@@ -82,6 +88,19 @@ resource "aws_iam_role" "fraud_POC_role" {
           }
           StringLike = {
             "token.actions.githubusercontent.com:sub": "repo:Therrons/training:*"
+          }
+        }
+      },
+      {
+        Sid       = "AllowDeveloperSsoAssume"
+        Effect    = "Allow"
+        Principal = {
+          AWS = "arn:aws:iam::060440565535:root"
+        }
+        Action    = "sts:AssumeRole"
+        Condition = {
+          ArnLike = {
+            "aws:PrincipalArn" = var.developer_sso_role_arn_pattern
           }
         }
       }

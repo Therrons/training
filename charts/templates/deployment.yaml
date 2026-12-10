@@ -84,6 +84,12 @@ spec:
                   name: {{ $.Values.externalSecrets.k8sSecretName }}
                   key: {{ $key }}
             {{- end }}
+            # JWT signing key: the app reads JwtSettings:Secret, so the JWT_SECRET key is exposed under that name.
+            - name: JwtSettings__Secret
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.externalSecrets.k8sSecretName }}
+                  key: JWT_SECRET
             {{- end }}
           readinessProbe:
             httpGet:

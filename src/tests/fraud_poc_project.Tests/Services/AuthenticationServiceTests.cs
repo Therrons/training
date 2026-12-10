@@ -107,10 +107,16 @@ namespace fraud_poc_project.Tests.Services
         [Theory(DisplayName = "Each policy maps to its JWT role")]
         [InlineData(AppPolicies.Analyst, AppRoles.Analyst)]
         [InlineData(AppPolicies.Admin, AppRoles.Admin)]
-        [InlineData(AppPolicies.AnalystOrAdmin, AppRoles.Analyst)]
         public void RolesFor_EachPolicy_ReturnsExpectedRole(AppPolicies policy, string expectedRole)
         {
             fraud_poc_project.Services.JwtService.RolesFor(policy).Should().Equal(expectedRole);
+        }
+
+        [Fact(DisplayName = "AnalystOrAdmin maps to both the Analyst and Admin roles")]
+        public void RolesFor_AnalystOrAdmin_ReturnsBothRoles()
+        {
+            fraud_poc_project.Services.JwtService.RolesFor(AppPolicies.AnalystOrAdmin)
+                .Should().BeEquivalentTo(new[] { AppRoles.Analyst, AppRoles.Admin });
         }
 
         [Fact(DisplayName = "Every policy in the enum has a role mapping")]

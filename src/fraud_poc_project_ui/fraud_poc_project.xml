@@ -54,8 +54,8 @@
         </member>
         <member name="M:fraud_poc_project.Services.JwtService.RolesFor(fraud_poc_project.Security.AppPolicies)">
             <summary>
-            Maps an API policy to the role claims in the token. AnalystOrAdmin is granted the Analyst role,
-            which satisfies that policy with the least privilege.
+            Maps an API policy to the role claims in the token. AnalystOrAdmin is granted both roles,
+            so a token for it satisfies the Analyst, Admin and AnalystOrAdmin policies.
             </summary>
         </member>
     </members>

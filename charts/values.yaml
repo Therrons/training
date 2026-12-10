@@ -23,7 +23,7 @@ env:
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
   DB_USERNAME: "therrons"
-  DB_PASSWORD: "therrons"
+  DB_PASSWORD: ""
 
 containerPort: 8083
 service:

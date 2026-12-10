@@ -97,13 +97,12 @@ public class Program
 
         app.UseAuthentication();
         app.UseAuthorization();
-        app.UseSwagger();
-
-        // Restrict Swagger UI submit methods in production
-        if (!isLocal)
-            app.UseSwaggerUI(settings => settings.SupportedSubmitMethods([SubmitMethod.Get, SubmitMethod.Post, SubmitMethod.Put]));
-        else
+        // Swagger is only served for local development, never in deployed environments.
+        if (isLocal)
+        {
+            app.UseSwagger();
             app.UseSwaggerUI(c => c.DefaultModelRendering(ModelRendering.Example));
+        }
 
         app.ConfigureHealthChecks();
 
