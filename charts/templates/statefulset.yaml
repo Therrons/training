@@ -39,14 +39,20 @@ spec:
             - name: BUILD_VERSION
               value: {{ .Values.env.BUILD_VERSION | quote }}
             {{- end }}
-            {{- if and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName }}
+            {{- if .Values.secrets.k8sSecretName }}
             {{- range $key := list "DB_USERNAME" "DB_PASSWORD" "KAFKA_USER" "KAFKA_PASSWORD" "API_USERNAME" "API_PASSWORD" }}
             - name: {{ $key }}
               valueFrom:
                 secretKeyRef:
-                  name: {{ $.Values.externalSecrets.k8sSecretName }}
+                  name: {{ $.Values.secrets.k8sSecretName }}
                   key: {{ $key }}
             {{- end }}
+            # JWT signing key: the app reads JwtSettings:Secret, so the JWT_SECRET key is exposed under that name.
+            - name: JwtSettings__Secret
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $.Values.secrets.k8sSecretName }}
+                  key: JWT_SECRET
             {{- end }}
           readinessProbe:
             httpGet:

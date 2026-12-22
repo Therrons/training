@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Starts the local Docker stack and prepares External Secrets Operator on the Rancher Desktop cluster.
+    Starts the local Docker stack and prepares Sealed Secrets on the Rancher Desktop cluster.
 
 .DESCRIPTION
     Run this from PowerShell on your Windows machine, from the repository root:
@@ -8,10 +8,8 @@
 
     1. Starts the Docker Compose stack (scripts\docker-compose.traefik.postgresql.yml). Skip with -SkipCompose.
     2. Checks that kubectl points at the rancher-desktop context, so nothing is applied to another cluster.
-    3. Installs the External Secrets Operator if it is missing.
-    4. Creates the aws-credentials secret if it is missing. The AWS key is taken from the
-       AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY environment variables if set, otherwise you are prompted.
-    5. Applies the ClusterSecretStore from deploy/local/aws-secretstore.yaml.
+    3. Installs the Sealed Secrets controller in kube-system if it is missing.
+    4. Creates the fraud-poc-api-secrets Secret (as a SealedSecret) if it is missing. See create-sealed-secrets.ps1.
 
     Every step checks first, so the script is safe to run again.
 #>
@@ -23,16 +21,17 @@ param(
 
 $ErrorActionPreference = 'Continue'   # native tools write status to stderr; exit codes are checked explicitly below
 
-$repoRoot = Split-Path -Parent $PSScriptRoot
+$repoRoot        = Split-Path -Parent $PSScriptRoot
 Set-Location $repoRoot
 
-$composeFile      = Join-Path $PSScriptRoot 'docker-compose.traefik.postgresql.yml'
-$composeEnvFile   = Join-Path $PSScriptRoot '.env'
-$requiredContext  = 'rancher-desktop'
-$esoNamespace     = 'external-secrets'
-$esoChartVersion  = '2.15.0'
-$awsSecretName    = 'aws-credentials'
-$secretStoreFile  = 'deploy/local/aws-secretstore.yaml'
+$composeFile         = Join-Path $PSScriptRoot 'docker-compose.traefik.postgresql.yml'
+$composeEnvFile      = Join-Path $PSScriptRoot '.env'
+$requiredContext     = 'rancher-desktop'
+$appNamespace        = 'fraud-poc-api'
+$appSecretName       = 'fraud-poc-api-secrets'
+$sealedNamespace     = 'kube-system'
+$sealedReleaseName   = 'sealed-secrets'
+$sealedControllerName = 'sealed-secrets-controller'
 
 function Assert-Success {
     param([string]$Step)
@@ -46,9 +45,9 @@ if ($SkipCompose) {
     Write-Host "Skipping Docker Compose stack (-SkipCompose)." -ForegroundColor Yellow
 }
 else {
-    # Postgres credentials: read from scripts\.env when it exists. Otherwise prompt for them and keep them
-    # only in this process's environment (removed again below). They must match the DB_USERNAME and
-    # DB_PASSWORD in the fraud_poc_secrets AWS secret, because the app logs in with those values.
+    # Postgres and Kafka credentials: read from scripts\.env when it exists. Otherwise prompt for them and keep them
+    # only in this process's environment (removed again below). They must match the DB and Kafka values you
+    # later enter in create-sealed-secrets.ps1, because the app logs in with those values.
     $envFileArgs = @()
     $promptedNames = @()
     if (Test-Path $composeEnvFile) {
@@ -106,64 +105,31 @@ if ($currentContext -ne $requiredContext) {
 }
 Write-Host "Using Kubernetes context '$currentContext'." -ForegroundColor Cyan
 
-# 3. External Secrets Operator (install only if missing)
-helm status external-secrets -n $esoNamespace *> $null
+# 3. Sealed Secrets controller (install only if missing)
+helm status $sealedReleaseName -n $sealedNamespace *> $null
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Installing External Secrets Operator $esoChartVersion..." -ForegroundColor Cyan
-    helm repo add external-secrets https://charts.external-secrets.io --force-update
+    Write-Host "Installing Sealed Secrets controller..." -ForegroundColor Cyan
+    helm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets --force-update
     Assert-Success 'helm repo add'
-    helm repo update external-secrets
+    helm repo update sealed-secrets
     Assert-Success 'helm repo update'
-    helm install external-secrets external-secrets/external-secrets --version $esoChartVersion `
-        -n $esoNamespace --create-namespace --set installCRDs=true --wait --timeout 5m
-    Assert-Success 'helm install external-secrets'
+    # fullnameOverride gives the controller a fixed name, which kubeseal needs (see create-sealed-secrets.ps1)
+    helm install $sealedReleaseName sealed-secrets/sealed-secrets -n $sealedNamespace `
+        --set fullnameOverride=$sealedControllerName --wait --timeout 5m
+    Assert-Success 'helm install sealed-secrets'
 }
 else {
-    Write-Host "External Secrets Operator already installed, skipping." -ForegroundColor Green
+    Write-Host "Sealed Secrets controller already installed, skipping." -ForegroundColor Green
 }
 
-# 4. AWS credentials secret (create only if missing)
-kubectl get secret $awsSecretName -n $esoNamespace *> $null
+# 4. Application secret (create only if missing)
+kubectl get secret $appSecretName -n $appNamespace *> $null
 if ($LASTEXITCODE -ne 0) {
-    Write-Host "Creating secret '$awsSecretName' in namespace '$esoNamespace'..." -ForegroundColor Cyan
-
-    $accessKeyId = $env:AWS_ACCESS_KEY_ID
-    if (-not $accessKeyId) {
-        $accessKeyId = Read-Host 'AWS access key ID'
-    }
-
-    $secretAccessKey = $env:AWS_SECRET_ACCESS_KEY
-    if (-not $secretAccessKey) {
-        $secure = Read-Host 'AWS secret access key' -AsSecureString
-        $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
-        try { $secretAccessKey = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
-        finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
-    }
-
-    if ([string]::IsNullOrWhiteSpace($accessKeyId) -or [string]::IsNullOrWhiteSpace($secretAccessKey)) {
-        throw 'AWS access key ID and secret access key are both required.'
-    }
-
-    kubectl get namespace $esoNamespace *> $null
-    if ($LASTEXITCODE -ne 0) {
-        kubectl create namespace $esoNamespace
-        Assert-Success 'kubectl create namespace'
-    }
-
-    kubectl create secret generic $awsSecretName -n $esoNamespace `
-        --from-literal=access-key-id=$accessKeyId `
-        --from-literal=secret-access-key=$secretAccessKey
-    Assert-Success 'kubectl create secret'
-
-    $secretAccessKey = $null
+    & (Join-Path $PSScriptRoot 'create-sealed-secrets.ps1')
+    Assert-Success 'create-sealed-secrets.ps1'
 }
 else {
-    Write-Host "Secret '$awsSecretName' already exists, skipping." -ForegroundColor Green
+    Write-Host "Secret '$appSecretName' already exists in '$appNamespace', skipping." -ForegroundColor Green
 }
 
-# 5. ClusterSecretStore (safe to re-run)
-Write-Host "Applying ClusterSecretStore..." -ForegroundColor Cyan
-kubectl apply -f $secretStoreFile
-Assert-Success 'kubectl apply secretstore'
-
-Write-Host "Local stack and External Secrets setup complete." -ForegroundColor Green
+Write-Host "Local stack and Sealed Secrets setup complete." -ForegroundColor Green

@@ -17,13 +17,13 @@ Setup Instructions
 5. Check the 'Testing_deployed_App.docx' for the urls for the
    postgreSql and Traefik to ensure they have an user interface
 6. Run C# solution locally to ensure it can connect and do local testing
-7. Run .\scripts\deploy-https.ps1 as ADMINISTRATOR in powershell to install the C# solution into Rancher Desktop
-   if asked for aws credentials then run 'aws configure' and supply the credentials for the 
-   aws-sbx-general -> 060440565535-sbxgen-c-dev-role
-   
-   the region        = af-south-1
-   the output format = json
-   
+7. Create the application secret (once per PC, and again if the cluster is rebuilt):
+   .\scripts\create-sealed-secrets.ps1
+   It asks for the database, Kafka and API credentials. kubeseal must be installed (see the script header).
+   up-local.ps1 runs this step for you when the secret is missing.
+
+8. Run .\scripts\deploy-https.ps1 as ADMINISTRATOR in powershell to install the C# solution into Rancher Desktop
+
    NOTE: .\scripts\deploy-https.ps1 only installs the docker image from Docker Hub to Rancher Desktop
          It DOES NOT upload the latest docker image from your PC to Docker Hub.
 
@@ -32,15 +32,15 @@ Setup Instructions
          So if you have made code changes but not uploaded it to Docker Hub then this script
          will just pull the old code (last updated Docker Image) from Docker Hub
    
-8. When the C# app is installed in Rancher Desktop run 'https://localhost/swagger/index.html' in your browser
-9. For the Fraud Login endpoint supply the
+9. When the C# app is installed in Rancher Desktop run 'https://localhost/swagger/index.html' in your browser
+10. For the Fraud Login endpoint supply the
    Username
    and
    Password
-   
+
    Press 'Authorize' and paste generated token
-   
-10.When running Unit Test in C# ensure PostgreSQL and Kafka is running   
+
+11.When running Unit Test in C# ensure PostgreSQL and Kafka is running   
 
 
 

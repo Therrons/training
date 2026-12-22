@@ -186,7 +186,7 @@ Cross-cutting concerns:
 - **XSS validation** (`CheckForXssMiddleware` and `[ValidateXss]` on controllers).
 - **CORS** configured from `CorsSettings`.
 - **Forwarded headers** are only trusted from configured `KnownProxies` (Traefik).
-- **Secrets:** the application reads `API_USERNAME`, `API_PASSWORD`, the database and Kafka credentials from configuration (environment variables). It never calls AWS itself. In Kubernetes, the External Secrets Operator syncs them from AWS Secrets Manager (`fraud_poc_secrets`) into a Kubernetes secret. Locally, when the environment is `loc`, `secrets.json` is loaded instead (git-ignored).
+- **Secrets:** the application reads `API_USERNAME`, `API_PASSWORD`, the database and Kafka credentials from configuration (environment variables). The application never calls a cloud secret service. In Kubernetes, the values come from the Kubernetes secret `fraud-poc-api-secrets`, which is created from a SealedSecret (see the Secrets in Kubernetes bullet in section 10). Locally, when the environment is `loc`, `secrets.json` is loaded instead (git-ignored).
 
 ---
 
@@ -232,10 +232,10 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 
 - **Local:** `scripts/docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
 - **Container:** `Dockerfile` builds the image. The `docker-publish.yml` workflow publishes it. `scripts/deploy-https.ps1` installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS.
-- **Cloud/infra:** `Terraform Template/` and `charts/` (Helm). `deploy.yml` is the deployment workflow. It authenticates to AWS through GitHub OIDC, using the role in the `AWS_ACTIONS_ROLE_ARN` variable. It no longer reads secrets from AWS.
-- **Secrets in Kubernetes:** `charts/templates/externalsecret.yaml` creates an ExternalSecret that maps `fraud_poc_secrets` into a Kubernetes secret. `deploy/local/aws-secretstore.yaml` defines the ClusterSecretStore. `scripts/docker-compose.traefik.postgresql.yml` contains the steps to install the External Secrets Operator on a local cluster.
+- **Cloud/infra:** `charts/` (Helm). `deploy.yml` builds the image and pushes it to Docker Hub. It does not use AWS.
+- **Secrets in Kubernetes:** the Sealed Secrets controller (installed in `kube-system` by `scripts/up-local.ps1`) decrypts a SealedSecret into the Kubernetes secret `fraud-poc-api-secrets`. `scripts/create-sealed-secrets.ps1` prompts for the six credentials, generates `JWT_SECRET`, seals the secret for the local cluster, and saves the result to `deploy/local/sealed-secret.yaml` (git-ignored). The chart reads the secret with `secretKeyRef` and never creates it. A sealed file only works on the cluster it was sealed for, so each machine creates its own.
 - **Container hardening:** the chart sets `readOnlyRootFilesystem`. `/tmp` is an emptyDir volume.
-- **Password rotation:** a Lambda in `Terraform Template/` rotates `API_PASSWORD` every 335 days. Database credentials are not rotated by it; that is handled by the DBA.
+- **Credential rotation:** credentials are rotated by re-running `scripts/create-sealed-secrets.ps1` and then `scripts/deploy-https.ps1`. Database credentials are handled by the DBA.
 - **Database SSL:** the application sets `SSLMode=Disable` for the `LOC` and Rancher environments and `SSLMode=Require` for all others. When a database is set up for Production or Staging, its connections must show `ssl = true`. Check with `SELECT a.datname, s.ssl, s.version FROM pg_stat_ssl s JOIN pg_stat_activity a ON a.pid = s.pid WHERE a.datname IS NOT NULL;` while the application is connected. `ssl = false` on Production or Staging means the connection is not encrypted and must be fixed before go-live. The local database (shared with the Rancher instance) is expected to show `ssl = false`.
 
 ---

@@ -43,8 +43,7 @@ ENV ASPNETCORE_URLS="http://0.0.0.0:${APP_PORT}" \
 # ── PostgreSQL credentials ────────────────────────────────────────────────────
 # These are declared empty here so Docker knows they exist as env var slots.
 # Real values are never baked into the image. In Kubernetes they come from the
-# Kubernetes Secret created by External Secrets Operator (see charts/templates/externalsecret.yaml).
-# The app does not call AWS itself.
+# Kubernetes Secret fraud-poc-api-secrets, created from a SealedSecret (see scripts/create-sealed-secrets.ps1).
 ENV DB_USERNAME="" \
     DB_PASSWORD="" \
     DB_HOST="host.docker.internal" \

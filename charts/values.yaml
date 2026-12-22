@@ -82,17 +82,11 @@ cors:
     - X-Requested-With
     - Accept
     - Origin
-# AWS External Secrets (optional): create a K8s Secret from AWS Secrets Manager/SSM
-externalSecrets:
-  enabled: false
-  # You must create a (Cluster)SecretStore named below, with AWS auth details (IRSA, access key, etc.)
-  secretStoreRef:
-    kind: ClusterSecretStore
-    name: aws-secrets
-  # The K8s Secret to be created by ExternalSecrets, later used by the Deployment
+# Kubernetes Secret with the sensitive settings: DB_USERNAME, DB_PASSWORD, KAFKA_USER,
+# KAFKA_PASSWORD, API_USERNAME, API_PASSWORD and JWT_SECRET. It is created with Sealed Secrets
+# by scripts/create-sealed-secrets.ps1. The chart only references it and never creates it.
+secrets:
   k8sSecretName: fraud-poc-api-secrets
-  # AWS Secrets Manager secret to read. Every key in its JSON value is copied into the K8s Secret.
-  remoteKey: fraud_poc_secrets
 
 resources:
   requests:
@@ -110,4 +104,3 @@ securityContext:
 serviceAccount:
   create: true
   name: fraud-poc-api-sa
-  iamRoleArn: ""  # Set via environment-specific values file (values-dev.yaml, values-prod.yaml, etc.)

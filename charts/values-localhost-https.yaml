@@ -87,9 +87,6 @@ cors:
     - Accept
     - Origin
 
-externalSecrets:
-  enabled: true
-
 resources:
   requests:
     cpu: 100m
@@ -101,4 +98,3 @@ resources:
 serviceAccount:
   create: true
   name: fraud-poc-api-sa
-  iamRoleArn: ""

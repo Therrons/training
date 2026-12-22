@@ -56,3 +56,7 @@ secrets.json
 /Terraform Template/.claude-flow
 /Terraform Template/.terraform.lock.hcl
 /Terraform Template/DRAFT_steps_2_3.md
+
+# Sealed Secrets output for this PC (per cluster; re-created by scripts/create-sealed-secrets.ps1)
+/deploy/local/sealed-secret.yaml
+/.github/workflows/deploy.yml
