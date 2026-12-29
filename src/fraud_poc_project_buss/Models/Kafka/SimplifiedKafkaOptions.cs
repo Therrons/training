@@ -10,7 +10,8 @@ namespace fraud_poc_project_buss.Models.Kafka
 
         public string? SaslUserName { get; set; }
         public string? SaslPassword { get; set; }
-        public SaslMechanism SaslMechanism { get; set; } = SaslMechanism.Plain;
+        // Only used with SaslPlaintext/SaslSsl. Left null for Plaintext so no SASL settings are sent.
+        public SaslMechanism? SaslMechanism { get; set; }
         public SecurityProtocol SecurityProtocol { get; set; } = SecurityProtocol.SaslSsl;
         public bool AllowAutoCreateTopics { get; set; } = false;
     }

@@ -59,9 +59,16 @@ if ($currentContext -ne $requiredContext) {
 Write-Host "Using Kubernetes context '$currentContext'." -ForegroundColor Cyan
 
 # 2. Tools and controller
-if (-not (Get-Command kubeseal -ErrorAction SilentlyContinue)) {
-    throw "kubeseal was not found. Install the Windows build of kubeseal from https://github.com/bitnami-labs/sealed-secrets/releases and put kubeseal.exe on your PATH."
+# kubeseal is looked for in tools\ first (kept with the repo), then on the PATH.
+$kubesealExe = Join-Path $repoRoot 'tools\kubeseal.exe'
+if (-not (Test-Path $kubesealExe)) {
+    $kubesealCommand = Get-Command kubeseal -ErrorAction SilentlyContinue
+    if (-not $kubesealCommand) {
+        throw "kubeseal was not found. Place kubeseal.exe in the tools folder (download from https://github.com/bitnami-labs/sealed-secrets/releases) or add it to your PATH."
+    }
+    $kubesealExe = $kubesealCommand.Source
 }
+Write-Host "Using kubeseal at $kubesealExe" -ForegroundColor Gray
 
 kubectl get deployment $ControllerName -n $ControllerNamespace *> $null
 if ($LASTEXITCODE -ne 0) {
@@ -111,7 +118,7 @@ $manifest = [ordered]@{
 }
 
 Write-Host "Sealing secret '$SecretName' for namespace '$Namespace'..." -ForegroundColor Cyan
-$sealed = ($manifest | ConvertTo-Json -Depth 5) | kubeseal --controller-name $ControllerName --controller-namespace $ControllerNamespace --format yaml
+$sealed = ($manifest | ConvertTo-Json -Depth 5) | & $kubesealExe --controller-name $ControllerName --controller-namespace $ControllerNamespace --format yaml
 Assert-Success 'kubeseal'
 
 # Drop the plain values from memory as soon as they are sealed

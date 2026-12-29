@@ -5,7 +5,13 @@
 param(
     [string]$Namespace = "fraud-poc-api",
     [string]$AppName = "fraud-poc-api",
-    [string]$SealedSecretFile = "deploy\local\sealed-secret.yaml"
+    [string]$SealedSecretFile = "deploy\local\sealed-secret.yaml",
+    # Image name without tag. Must match the repository in the chart values.
+    [string]$ImageRepository = "therrons982/fraud-poc-api",
+    # Optional. If empty, a version is generated: <yyyyMMdd-HHmmss>-<git short SHA>
+    [string]$ImageTag = "",
+    # Push the built image to the registry (Docker Hub). Needs `docker login` first. Off by default.
+    [switch]$Push
 )
 
 # The script lives in scripts\, but the certs, charts and values paths below are relative to the repo root
@@ -47,6 +53,40 @@ if (-not (Test-Path $SealedSecretFile)) {
 }
 Write-Host "  OK: Sealed secret file found" -ForegroundColor Green
 
+if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
+    Write-Host "ERROR: docker not found" -ForegroundColor Red
+    exit 1
+}
+Write-Host "  OK: docker found" -ForegroundColor Green
+
+Write-Host ""
+
+# Build the API image with a unique, pinned version tag (no 'latest')
+Write-Host "Step 1b: Building API image..." -ForegroundColor Blue
+
+if ([string]::IsNullOrWhiteSpace($ImageTag)) {
+    $sha = (git rev-parse --short HEAD 2>$null)
+    if (-not $sha) { $sha = "nogit" }
+    $ImageTag = "$(Get-Date -Format 'yyyyMMdd-HHmmss')-$sha"
+}
+$imageRef = "${ImageRepository}:${ImageTag}"
+
+docker build -t $imageRef . | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "ERROR: docker build failed for $imageRef" -ForegroundColor Red
+    exit 1
+}
+Write-Host "  OK: Built $imageRef" -ForegroundColor Green
+
+if ($Push) {
+    docker push $imageRef
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "ERROR: docker push failed for $imageRef (run 'docker login' first)" -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "  OK: Pushed $imageRef" -ForegroundColor Green
+}
+
 Write-Host ""
 
 # Clean up existing deployment
@@ -62,7 +102,11 @@ Write-Host ""
 Write-Host "Step 3: Deploying with Helm..." -ForegroundColor Blue
 
 try {
+    # Pinned tag from Step 1b. IfNotPresent: use the image built on this PC unless it is missing locally.
     helm upgrade --install $AppName ./charts -f charts/values-localhost-https.yaml `
+        --set image.repository=$ImageRepository `
+        --set image.tag=$ImageTag `
+        --set image.pullPolicy=IfNotPresent `
         --create-namespace -n $Namespace | Out-Null
     if ($LASTEXITCODE -ne 0) { throw "helm exited with code $LASTEXITCODE" }
     Write-Host "  OK: Helm deployment completed" -ForegroundColor Green

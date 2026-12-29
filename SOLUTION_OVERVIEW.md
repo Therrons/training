@@ -238,6 +238,27 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 - **Credential rotation:** credentials are rotated by re-running `scripts/create-sealed-secrets.ps1` and then `scripts/deploy-https.ps1`. Database credentials are handled by the DBA.
 - **Database SSL:** the application sets `SSLMode=Disable` for the `LOC` and Rancher environments and `SSLMode=Require` for all others. When a database is set up for Production or Staging, its connections must show `ssl = true`. Check with `SELECT a.datname, s.ssl, s.version FROM pg_stat_ssl s JOIN pg_stat_activity a ON a.pid = s.pid WHERE a.datname IS NOT NULL;` while the application is connected. `ssl = false` on Production or Staging means the connection is not encrypted and must be fixed before go-live. The local database (shared with the Rancher instance) is expected to show `ssl = false`.
 
+### 10.1 Runtime stack and internet requirement
+
+**The solution requires an internet connection.** The NuGet packages are restored from `src/nuget-packages` (offline), but the container images, the Helm chart and the `kubeseal` tool are downloaded when they are first used. Each PC that runs the local or Kubernetes setup needs access to the sources below, or to a pre-loaded copy of them.
+
+| Component | Version or source | Used by | Downloaded from |
+|---|---|---|---|
+| Docker Desktop or Rancher Desktop | Installed on the PC | Runs the Compose stack and the Kubernetes cluster | Vendor installer |
+| Kubernetes (Rancher Desktop context `rancher-desktop`) | Installed on the PC | Hosts the API (`fraud-poc-api` namespace) | Rancher Desktop |
+| `kubectl`, `helm` | Bundled with Rancher Desktop | Deployment and secret scripts | Rancher Desktop |
+| `kubeseal` | Latest release, manual download | `scripts/create-sealed-secrets.ps1` seals the application secret | GitHub releases (bitnami-labs/sealed-secrets) |
+| Sealed Secrets controller | Chart from Bitnami, latest (not pinned) | Decrypts the sealed secret in the cluster (`kube-system`) | Bitnami OCI registry (`registry-1.docker.io/bitnamicharts`) and Docker Hub |
+| PostgreSQL | `postgres:16-alpine` | Fraud data store | Docker Hub |
+| Kafka | `bitnamilegacy/kafka:3.9.0` | Transaction event stream | Docker Hub |
+| Kafka UI | `provectuslabs/kafka-ui:latest` | Kafka administration in the browser | Docker Hub |
+| Traefik | `traefik:v3.6` (main Compose file) | Reverse proxy and HTTPS entry point | Docker Hub |
+| Fraud API image | `therrons982/fraud-poc-api:latest` | The application | Docker Hub (`pullPolicy: Always`) |
+| .NET SDK | .NET 10 | Build and test | Microsoft (installed on the PC) |
+| NuGet packages | `src/nuget-packages` | Build and test | Offline, bundled with the repository |
+
+Every PC that sets up the solution needs the internet for the first run. Later runs also need it, because the Fraud API image is pulled on every deployment (`pullPolicy: Always`) and Docker pulls any image not already on the PC.
+
 ---
 
 ## 11. Observations for the team

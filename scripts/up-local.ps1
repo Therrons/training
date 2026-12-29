@@ -109,12 +109,9 @@ Write-Host "Using Kubernetes context '$currentContext'." -ForegroundColor Cyan
 helm status $sealedReleaseName -n $sealedNamespace *> $null
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Installing Sealed Secrets controller..." -ForegroundColor Cyan
-    helm repo add sealed-secrets https://bitnami-labs.github.io/sealed-secrets --force-update
-    Assert-Success 'helm repo add'
-    helm repo update sealed-secrets
-    Assert-Success 'helm repo update'
-    # fullnameOverride gives the controller a fixed name, which kubeseal needs (see create-sealed-secrets.ps1)
-    helm install $sealedReleaseName sealed-secrets/sealed-secrets -n $sealedNamespace `
+    # The chart is published as an OCI artifact (the old GitHub Pages Helm repo no longer resolves).
+    # fullnameOverride gives the controller a fixed name, which kubeseal needs (see create-sealed-secrets.ps1).
+    helm install $sealedReleaseName oci://registry-1.docker.io/bitnamicharts/sealed-secrets -n $sealedNamespace `
         --set fullnameOverride=$sealedControllerName --wait --timeout 5m
     Assert-Success 'helm install sealed-secrets'
 }

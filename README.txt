@@ -19,7 +19,7 @@ Setup Instructions
 6. Run C# solution locally to ensure it can connect and do local testing
 7. Create the application secret (once per PC, and again if the cluster is rebuilt):
    .\scripts\create-sealed-secrets.ps1
-   It asks for the database, Kafka and API credentials. kubeseal must be installed (see the script header).
+   It asks for the database, Kafka and API credentials. kubeseal.exe must be in the tools folder (or on your PATH).
    up-local.ps1 runs this step for you when the secret is missing.
 
 8. Run .\scripts\deploy-https.ps1 as ADMINISTRATOR in powershell to install the C# solution into Rancher Desktop
