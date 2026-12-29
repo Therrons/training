@@ -15,16 +15,8 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
     /// </summary>
     public class ApiTestFixture : IAsyncLifetime
     {
-        private WebApplicationFactory<Program>? _factory;
-
-        // Generated for each run, and used both to configure the API and to log in
-        private readonly string _loginUsername = "integration-analyst";
-        private readonly string _loginPassword = Convert.ToBase64String(System.Security.Cryptography.RandomNumberGenerator.GetBytes(24));
-
-        public string LoginUsername => _loginUsername;
-        public string LoginPassword => _loginPassword;
-        // Assigned in InitializeAsync (xUnit IAsyncLifetime); kept non-nullable so tests can use it without null checks
-        public HttpClient Client { get; private set; } = default!;
+        private WebApplicationFactory<Program> _factory = null!;
+        public HttpClient Client { get; private set; } = null!;
         public string JwtToken { get; private set; } = string.Empty;
 
         public async Task InitializeAsync()
@@ -37,12 +29,8 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
             Environment.SetEnvironmentVariable("DB_NAME", "fraud_db");   // Use the correct database name
             Environment.SetEnvironmentVariable("DB_USERNAME", "postgres");
             Environment.SetEnvironmentVariable("DB_PASSWORD", "postgres");
-            // Read when the host is built, so it must be an environment variable and not in-memory configuration
-            Environment.SetEnvironmentVariable("JwtSettings__Secret", "your-super-duper-secret-key-of-min-32-characters-long");
-            // The whole suite calls the API from one test client address, so the rate limits are raised
-            // here. The rate limiting itself is covered by RequestProtectionTests.
-            Environment.SetEnvironmentVariable("RequestProtection__ApiRequestsPerMinute", "100000");
-            Environment.SetEnvironmentVariable("RequestProtection__LoginAttemptsPerMinute", "100000");
+            Environment.SetEnvironmentVariable("API_USERNAME", "1:fraud-analyst,2:fraud-admin,3:fraud-analyst-or-admin");  // API authentication credentials
+            Environment.SetEnvironmentVariable("API_PASSWORD", "SecurePass123!,AdminPass456!,MixedPass789!");  // one password per entry, same order
 
             // Create test web application factory with test configuration
             _factory = new WebApplicationFactory<Program>()
@@ -65,13 +53,13 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
                         config.AddInMemoryCollection(new Dictionary<string, string?>
                         {
                             // JWT configuration for test - MUST match appsettings.LOC.json values
+                            ["JwtSettings:Secret"] = "local-dev-only-jwt-signing-key-0123456789",
                             ["JwtSettings:Issuer"] = "fraud-poc-api",
                             ["JwtSettings:Audience"] = "fraud-poc-api-client",
                             ["JwtSettings:ExpirationMinutes"] = "60",
-                            // The API login is the configured pair. A new random pair is used for every test run,
-                            // so no test credential is stored in the code or the repository.
-                            ["API_USERNAME"] = _loginUsername,
-                            ["API_PASSWORD"] = _loginPassword,
+                            // API authentication credentials for test
+                            ["API_USERNAME"] = "1:fraud-analyst,2:fraud-admin,3:fraud-analyst-or-admin",
+                            ["API_PASSWORD"] = "SecurePass123!,AdminPass456!,MixedPass789!",
                             // Kafka configuration for test
                             ["KafkaSettings:BrokerSettings:BootstrapServers"] = "localhost:9094",
                             ["KafkaSettings:BrokerSettings:SaslMechanism"] = "Plain",
@@ -103,8 +91,8 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
         {
             var loginRequest = new
             {
-                username = _loginUsername,
-                password = _loginPassword
+                username = "fraud-analyst",
+                password = "SecurePass123!"
             };
 
             var response = await Client.PostAsJsonAsync("/api/fraud/login", loginRequest);

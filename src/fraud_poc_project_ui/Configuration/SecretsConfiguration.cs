@@ -1,20 +1,13 @@
-using System.Diagnostics.CodeAnalysis;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 
 namespace fraud_poc_project.Configuration
 {
-    /// <summary>
-    /// When running locally, loads secrets from a local secrets.json file instead of AWS
-    /// Secrets Manager, so developers don't need AWS access just to run the app on their
-    /// own machine.
-    /// </summary>
-    [ExcludeFromCodeCoverage]
+    // When running locally (environment "loc"), loads secrets from a local secrets.json file
+    // (git-ignored), so developers don't need a cluster just to run the app on their own machine.
+    // In Kubernetes the values come from environment variables set by the chart.
     public static class SecretsConfiguration
     {
-        /// <summary>
-        /// Adds the local secrets.json file as a configuration source when running in the loc environment.
-        /// </summary>
         public static void ConfigureSecrets(this WebApplicationBuilder builder)
         {
             var envName = builder.Environment.EnvironmentName.Trim().ToLower();

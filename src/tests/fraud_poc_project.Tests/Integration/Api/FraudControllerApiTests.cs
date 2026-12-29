@@ -31,8 +31,8 @@ namespace fraud_poc_project.Tests.Integration.Api
             // Arrange
             var loginRequest = new
             {
-                username = _fixture.LoginUsername,
-                password = _fixture.LoginPassword
+                username = "fraud-analyst",
+                password = "SecurePass123!"
             };
 
             // Act
@@ -55,7 +55,7 @@ namespace fraud_poc_project.Tests.Integration.Api
             var loginRequest = new
             {
                 username = "invalid-user",
-                password = _fixture.LoginPassword
+                password = "SecurePass123!"
             };
 
             // Act
@@ -71,7 +71,7 @@ namespace fraud_poc_project.Tests.Integration.Api
             // Arrange
             var loginRequest = new
             {
-                username = _fixture.LoginUsername,
+                username = "fraud-analyst",
                 password = "WrongPassword"
             };
 

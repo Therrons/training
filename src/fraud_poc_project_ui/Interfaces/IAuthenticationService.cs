@@ -1,13 +1,12 @@
-﻿namespace fraud_poc_project.Interfaces
+﻿using fraud_poc_project.Security;
+
+namespace fraud_poc_project.Interfaces
 {
-    /// <summary>
-    /// Validates API login credentials.
-    /// </summary>
     public interface IAuthenticationService
     {
         /// <summary>
-        /// Returns true when the username and password match the configured API credentials.
+        /// Returns the policy of the matching API credential, or null when none match.
         /// </summary>
-        bool ValidateCredentials(string username, string password);
+        AppPolicies? Authenticate(string username, string password);
     }
 }

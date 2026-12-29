@@ -1,7 +1,7 @@
-using System.Diagnostics.CodeAnalysis;
 ﻿using fraud_poc_project.Controllers;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Kafka.Consumer;
+using fraud_poc_project.Security;
 using fraud_poc_project.Services;
 using fraud_poc_project.Settings;
 using fraud_poc_project_buss;
@@ -11,6 +11,7 @@ using fraud_poc_project_buss.Models.Database;
 using fraud_poc_project_buss.Models.Settings;
 using fraud_poc_project_buss.Service;
 using fraud_poc_project_repo;
+using fraud_poc_project_repo.Interfaces;
 using fraud_poc_project_repo.Kafka;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
@@ -24,20 +25,10 @@ using System.Text;
 
 namespace fraud_poc_project.Configuration
 {
-    /// <summary>
-    /// Registers the application services, options, authentication, Kafka and database components.
-    /// </summary>
-    [ExcludeFromCodeCoverage]
     public static class ServiceConfiguration
     {
-        // Must match the Secret value in appsettings.RELEASE.json.
-        private const string DummyJwtSecret = "your-super-duper-secret-key-of-min-32-characters-long";
+        private static Environment_Variables envVariables = null!;
 
-        private static Environment_Variables envVariables = new Environment_Variables();
-
-        /// <summary>
-        /// Registers all application services and configuration with the dependency injection container.
-        /// </summary>
         public static void AddServices_AddDI(this WebApplicationBuilder builder)
         {
             envVariables = new Environment_Variables().Get_Environment_Values(builder);
@@ -58,7 +49,6 @@ namespace fraud_poc_project.Configuration
 
         private static void RegisterRetryPipeline(WebApplicationBuilder builder)
         {
-            // Fail at startup with a clear message if the retry settings are missing from configuration
             var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>()
                 ?? throw new InvalidOperationException("ResiliencePipeLineSettings section is missing from configuration.");
 
@@ -85,20 +75,20 @@ namespace fraud_poc_project.Configuration
         #region Database Operations
         private static string BuildDatabaseConnectionString(WebApplicationBuilder builder)
         {
-            // SSL mode is configurable. It defaults to Disable outside RELEASE; RELEASE must use Require or stricter (checked below).
-            var sslMode = builder.Configuration["Database:SslMode"] ?? "Disable";
-            var trustServerCertificate = builder.Configuration.GetValue<bool>("Database:TrustServerCertificate");
-            TransportSecurity.ValidateDatabase(TransportSecurity.IsRelease(builder.Environment.EnvironmentName), sslMode, trustServerCertificate);
+            // Local and Rancher Desktop connections run without SSL. Every other environment requires SSL.
+            var isLocal = builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
+            var isRancher = builder.Environment.EnvironmentName.Equals("RELEASE", StringComparison.InvariantCultureIgnoreCase);
 
             var connectionString = new StringBuilder();
             connectionString.Append($"Server={envVariables.DBHost};");
             connectionString.Append($"Database={envVariables.DBName};");
             connectionString.Append($"User Id={envVariables.DBUsername};");
             connectionString.Append($"Password={envVariables.DBPassword};");
-            connectionString.Append("Pooling=true;");
-            connectionString.Append("Connection Lifetime=0;");
-            connectionString.Append($"SSLMode={sslMode};");
-            connectionString.Append($"Trust Server Certificate = {(trustServerCertificate ? "true" : "false")};");
+            connectionString.Append($"Pooling=true;");
+            connectionString.Append($"Connection Lifetime=0;");
+
+            connectionString.Append(SslModeFor(isLocal, isRancher));
+            connectionString.Append("Trust Server Certificate = true;");
 
             var result = connectionString.ToString();
             builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?>
@@ -112,21 +102,27 @@ namespace fraud_poc_project.Configuration
         private static void RegisterDatabaseAccess(WebApplicationBuilder builder, string connectionString)
         {
             builder.Services.AddScoped<IFraudRepository, FraudRepository>();
+            builder.Services.AddScoped<IConfiguration>(p => builder.Configuration);
+        }
 
-            // Customer history is read in a singleton evaluation service, so it is registered as a singleton
-            var historySchema = builder.Configuration["Database:DBSchema"] ?? "fr";
-            builder.Services.AddSingleton<ICustomerHistoryProvider>(sp =>
-                new CustomerHistoryProvider(connectionString, historySchema,
-                    sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<CustomerHistoryProvider>>()));
+        /// <summary>
+        /// SSL is turned off only for local and Rancher Desktop connections. Every other environment requires it.
+        /// </summary>
+        public static string SslModeFor(bool isLocal, bool isRancher) =>
+            (isLocal || isRancher) ? "SSLMode=Disable;" : "SSLMode=Require;";
+
+        /// <summary>
+        /// Returns true when the configuration asks for the database to be created on startup ("yes" or "true", any case).
+        /// </summary>
+        public static bool ShouldCreateDatabase(string? flag)
+        {
+            var value = flag?.ToLowerInvariant();
+            return value == "yes" || value == "true";
         }
 
         private static void SetupDatabase(WebApplicationBuilder builder)
         {
-            var createDbFlag = builder.Configuration["Database:CreateDatabaseOnStartup"]?.ToLowerInvariant();
-            var createDb = createDbFlag == "yes" || createDbFlag == "true";
-            TransportSecurity.ValidateStartupDdl(TransportSecurity.IsRelease(builder.Environment.EnvironmentName), createDb);
-
-            if (createDb)
+            if (ShouldCreateDatabase(builder.Configuration["Database:CreateDatabaseOnStartup"]))
             {
                 builder.Services.ConfigureDatabaseServices(builder, builder.Configuration);
             }
@@ -144,11 +140,6 @@ namespace fraud_poc_project.Configuration
                 .AddSingleton<IFraudRule, HighRiskMerchantCategoryRule>()
                 .AddSingleton<IFraudRule, RoundAmountRule>();
 
-            // Rules that also look at the customer's history
-            builder.Services
-                .AddSingleton<IHistoricalFraudRule, VelocityRule>()
-                .AddSingleton<IHistoricalFraudRule, AmountDeviationRule>();
-
             // Register the fraud evaluation service
             builder.Services
                 .AddSingleton<IFraudEvaluationService, FraudEvaluationService>();
@@ -156,7 +147,7 @@ namespace fraud_poc_project.Configuration
 
         private static void RegisterKafka(WebApplicationBuilder builder)
         {
-            builder.Services.AddKafkaConfigurations(builder.Configuration, envVariables, TransportSecurity.IsRelease(builder.Environment.EnvironmentName))
+            builder.Services.AddKafkaConfigurations(builder.Configuration, envVariables)
                .KafkaSetupTopics();
 
             builder.Services.AddSingleton<IFraudProducer, FraudProducer>();
@@ -169,13 +160,7 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
             builder.Services.Configure<LoginSecuritySettings>(builder.Configuration.GetSection("LoginSecuritySettings"));
-            builder.Services.AddSingleton<ILoginAttemptStore, LoginAttemptStore>();
             builder.Services.AddSingleton<ILoginAttemptTracker, LoginAttemptTracker>();
-
-            // Login and query logic live in the buss project; the controller only translates results to HTTP
-            builder.Services.AddScoped<ILoginService, LoginService>();
-            builder.Services.AddScoped<IFraudQueryService, FraudQueryService>();
-            builder.Services.AddSingleton<IAuthenticationMetrics>(sp => sp.GetRequiredService<IMetricsService>());
         }
 
         private static void RegisterJwt(WebApplicationBuilder builder)
@@ -183,19 +168,9 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddScoped<IJwtService, JwtService>();
 
             var jwtSettings = builder.Configuration.GetSection("JwtSettings");
-            // The secret is never stored in appsettings. It comes from JwtSettings__Secret (environment variable)
-            // or, locally, from secrets.json. HS256 needs a key of at least 256 bits (32 bytes).
-            var secret = jwtSettings["Secret"];
-            if (string.IsNullOrWhiteSpace(secret))
-                throw new InvalidOperationException("JWT secret is not configured. Set JwtSettings__Secret (environment variable) or JwtSettings:Secret in secrets.json.");
+            var secret = ValidateJwtSecret(jwtSettings["Secret"]);
 
-            // The placeholder value in appsettings.RELEASE.json is a dummy and must never sign real tokens.
-            if (TransportSecurity.IsRelease(builder.Environment.EnvironmentName) && secret == DummyJwtSecret)
-                throw new InvalidOperationException("The placeholder JWT secret cannot be used in RELEASE. Set JwtSettings__Secret (environment variable) to a real secret.");
-
-            var key = System.Text.Encoding.UTF8.GetBytes(secret);
-            if (key.Length < 32)
-                throw new InvalidOperationException("JWT secret must be at least 32 bytes long.");
+            var key = System.Text.Encoding.ASCII.GetBytes(secret);
 
             builder.Services.AddAuthentication(options =>
             {
@@ -217,14 +192,34 @@ namespace fraud_poc_project.Configuration
                 };
             });
 
-            builder.Services.AddAuthorization();
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy(nameof(AppPolicies.Analyst), policy => policy.RequireRole(AppRoles.Analyst));
+                options.AddPolicy(nameof(AppPolicies.Admin), policy => policy.RequireRole(AppRoles.Admin));
+                // RequireRole with several roles is satisfied by any one of them.
+                options.AddPolicy(nameof(AppPolicies.AnalystOrAdmin), policy => policy.RequireRole(AppRoles.Analyst, AppRoles.Admin));
+            });
+        }
+
+        /// <summary>
+        /// Returns the JWT signing key if it is usable. Refuses a missing, short or placeholder key:
+        /// a key that is public or guessable lets anyone forge tokens.
+        /// </summary>
+        public static string ValidateJwtSecret(string? secret)
+        {
+            if (string.IsNullOrWhiteSpace(secret) || secret.Length < 32 || secret.StartsWith("your-super-duper", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("JwtSettings:Secret must be set to at least 32 characters. Supply it through the JwtSettings__Secret environment variable.");
+
+            return secret;
         }
 
         private static void RegisterTestOnlyControllers(WebApplicationBuilder builder)
         {
             if (ExtensionsHelper.IsDebugMode)
             {
+#if DEBUG
                 builder.Services.AddTransient<LoadSimulatorController>();
+#endif
                 builder.Services.AddTransient<FraudController>();
             }
         }

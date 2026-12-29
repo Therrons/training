@@ -2,103 +2,134 @@ using FluentAssertions;
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Middleware;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Routing;
 using System.Text;
 using Xunit;
 
 namespace fraud_poc_project.Tests.Middleware
 {
+    /// <summary>
+    /// Unit tests for CheckForXssMiddleware. Each test builds an HttpContext directly, so no server is started.
+    /// </summary>
     public class CheckForXssMiddlewareTests
     {
-        // Builds a request for an endpoint, optionally marked with [ValidateXss]
-        private static DefaultHttpContext Request(bool validateXss, string path = "/api/fraud/events",
-            string query = "", string body = "")
+        private static DefaultHttpContext CreateContext(bool withValidateXssAttribute)
         {
             var context = new DefaultHttpContext();
-            context.Request.Path = path;
-            context.Request.QueryString = new QueryString(query);
-            context.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes(body));
-
-            var metadata = validateXss
+            var metadata = withValidateXssAttribute
                 ? new EndpointMetadataCollection(new ValidateXssAttribute())
                 : EndpointMetadataCollection.Empty;
             context.SetEndpoint(new Endpoint(_ => Task.CompletedTask, metadata, "test"));
-
+            context.Request.Path = "/api/fraud/events";
             return context;
         }
 
-        // Runs the middleware and reports whether the rest of the pipeline was reached
-        private static async Task<bool> Invoke(DefaultHttpContext context)
+        private static (CheckForXssMiddleware middleware, Func<bool> nextWasCalled) CreateMiddleware()
         {
-            var reached = false;
-            var middleware = new CheckForXssMiddleware(_ =>
+            var called = false;
+            RequestDelegate next = _ =>
             {
-                reached = true;
+                called = true;
                 return Task.CompletedTask;
-            });
+            };
+            return (new CheckForXssMiddleware(next), () => called);
+        }
+
+        [Fact]
+        public async Task InvokeAsync_WithNoEndpoint_CallsNext()
+        {
+            var context = new DefaultHttpContext();
+            context.Request.Path = "/api/fraud/events";
+            var (middleware, nextWasCalled) = CreateMiddleware();
 
             await middleware.InvokeAsync(context);
-            return reached;
+
+            nextWasCalled().Should().BeTrue();
         }
 
         [Fact]
-        public async Task EndpointWithoutTheAttribute_IsNotChecked()
+        public async Task InvokeAsync_EndpointWithoutAttribute_SkipsCheckAndCallsNext()
         {
-            var context = Request(validateXss: false, query: "?q=%3Cscript%3E");
+            var context = CreateContext(withValidateXssAttribute: false);
+            context.Request.QueryString = new QueryString("?q=%3Cscript%3E");
+            var (middleware, nextWasCalled) = CreateMiddleware();
 
-            (await Invoke(context)).Should().BeTrue();
-            context.Response.StatusCode.Should().Be(200);
+            await middleware.InvokeAsync(context);
+
+            nextWasCalled().Should().BeTrue("endpoints without [ValidateXss] are not checked");
+            context.Response.StatusCode.Should().Be(StatusCodes.Status200OK);
         }
 
         [Fact]
-        public async Task SafeQueryString_ReachesTheEndpoint()
+        public async Task InvokeAsync_CleanRequest_CallsNext()
         {
-            var context = Request(validateXss: true, query: "?customerId=CUST-0001&page=2");
+            var context = CreateContext(withValidateXssAttribute: true);
+            context.Request.QueryString = new QueryString("?customerId=CUST-001");
+            context.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{\"amount\": 100}"));
+            var (middleware, nextWasCalled) = CreateMiddleware();
 
-            (await Invoke(context)).Should().BeTrue();
-            context.Response.StatusCode.Should().Be(200);
+            await middleware.InvokeAsync(context);
+
+            nextWasCalled().Should().BeTrue();
+            context.Response.StatusCode.Should().Be(StatusCodes.Status200OK);
         }
 
         [Fact]
-        public async Task ScriptInTheQueryString_IsRejectedWithBadRequest()
+        public async Task InvokeAsync_XssInPath_Returns400AndDoesNotCallNext()
         {
-            // The query string is URL-decoded before it is checked, so %3C is treated as '<'
-            var context = Request(validateXss: true, query: "?q=%3Cscript%3E");
+            var context = CreateContext(withValidateXssAttribute: true);
+            context.Request.Path = "/api/<script>alert(1)</script>";
+            var (middleware, nextWasCalled) = CreateMiddleware();
 
-            (await Invoke(context)).Should().BeFalse();
-            context.Response.StatusCode.Should().Be(400);
-            context.Response.Headers["XXSValidation"].ToString().Should().Contain("Potential XSS");
+            await middleware.InvokeAsync(context);
+
+            nextWasCalled().Should().BeFalse();
+            context.Response.StatusCode.Should().Be(StatusCodes.Status400BadRequest);
+            context.Response.Headers["XXSValidation"].ToString().Should().Be("Failed - Potential XSS attack");
         }
 
         [Fact]
-        public async Task ScriptInThePath_IsRejectedWithBadRequest()
+        public async Task InvokeAsync_XssInQueryString_Returns400()
         {
-            var context = Request(validateXss: true, path: "/api/<script>");
+            var context = CreateContext(withValidateXssAttribute: true);
+            context.Request.QueryString = new QueryString("?customerId=%3Cscript%3E");
+            var (middleware, nextWasCalled) = CreateMiddleware();
 
-            (await Invoke(context)).Should().BeFalse();
-            context.Response.StatusCode.Should().Be(400);
+            await middleware.InvokeAsync(context);
+
+            nextWasCalled().Should().BeFalse();
+            context.Response.StatusCode.Should().Be(StatusCodes.Status400BadRequest);
         }
 
         [Fact]
-        public async Task MarkupInTheBody_IsRejectedWithBadRequest()
+        public async Task InvokeAsync_XssInBody_Returns400()
         {
-            var context = Request(validateXss: true, body: "{\"customerId\":\"<b>bold</b>\"}");
+            var context = CreateContext(withValidateXssAttribute: true);
+            context.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes("{\"note\": \"<img src=x onerror=alert(1)>\"}"));
+            var (middleware, nextWasCalled) = CreateMiddleware();
 
-            (await Invoke(context)).Should().BeFalse();
-            context.Response.StatusCode.Should().Be(400);
+            await middleware.InvokeAsync(context);
+
+            nextWasCalled().Should().BeFalse();
+            context.Response.StatusCode.Should().Be(StatusCodes.Status400BadRequest);
         }
 
         [Fact]
-        public async Task CleanBody_ReachesTheEndpointAndCanBeReadAgain()
+        public async Task InvokeAsync_CleanBody_IsReadableByNextMiddleware()
         {
-            const string json = "{\"customerId\":\"CUST-0001\",\"amount\":100.5}";
-            var context = Request(validateXss: true, body: json);
+            var context = CreateContext(withValidateXssAttribute: true);
+            const string payload = "{\"amount\": 100}";
+            context.Request.Body = new MemoryStream(Encoding.UTF8.GetBytes(payload));
 
-            (await Invoke(context)).Should().BeTrue();
+            string? seenByNext = null;
+            RequestDelegate next = async ctx =>
+            {
+                using var reader = new StreamReader(ctx.Request.Body, Encoding.UTF8, leaveOpen: true);
+                seenByNext = await reader.ReadToEndAsync();
+            };
 
-            // The middleware reads the body, so it must be rewound for the endpoint
-            using var reader = new StreamReader(context.Request.Body);
-            (await reader.ReadToEndAsync()).Should().Be(json);
+            await new CheckForXssMiddleware(next).InvokeAsync(context);
+
+            seenByNext.Should().Be(payload, "the middleware must rewind the body after reading it");
         }
     }
 }

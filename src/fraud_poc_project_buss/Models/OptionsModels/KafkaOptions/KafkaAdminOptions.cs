@@ -6,5 +6,5 @@ namespace OptionsModels.KafkaOptions;
 public record KafkaAdminOptions
 {
     [Required]
-    public List<KafkaTopicOptions> TopicOptions { get; set; } = null!;
+    public List<KafkaTopicOptions> TopicOptions { get; set; } = null!; // Required: null when missing from config, so validation fails
 }

@@ -1,4 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
 using Confluent.Kafka;
 using Confluent.Kafka.Admin;
 using fraud_poc_project.Settings;
@@ -15,16 +14,12 @@ using System.Linq;
 namespace fraud_poc_project.Configuration
 {
     // Setup Consumer events
-    /// <summary>Registers the Kafka settings and the broker health check, and creates any missing topics.</summary>
-    [ExcludeFromCodeCoverage]
     public static class KafkaConfiguration
     {
-        /// <summary>Loads the Kafka broker, producer, consumer and admin settings, applies the SASL credentials from environment variables, validates them and registers them.</summary>
         public static IServiceCollection AddKafkaConfigurations(
             this IServiceCollection services,
             IConfiguration configuration,
-            Environment_Variables environment_Variables,
-            bool isRelease)
+            Environment_Variables environment_Variables)
         {
             // Load the Kafka broker settings from config, and override the username/password with the values from environment variables.
             var kafkaBrokerSettingsSection = configuration.GetSection("KafkaSettings:BrokerSettings").Get<FraudKafkaBrokerSettings>();
@@ -32,10 +27,13 @@ namespace fraud_poc_project.Configuration
                 throw new InvalidOperationException("Kafka broker settings are not configured.");
             else
             {
-                kafkaBrokerSettingsSection.SaslUserName = environment_Variables.KAFKAUSER;
-                kafkaBrokerSettingsSection.SaslPassword = environment_Variables.KAFKAPASSWORD;
-
-                TransportSecurity.ValidateKafka(isRelease, kafkaBrokerSettingsSection.SecurityProtocol, kafkaBrokerSettingsSection.SaslUserName);
+                // Credentials only apply when the connection uses SASL. On plaintext (RELEASE), they are not sent.
+                if (kafkaBrokerSettingsSection.SecurityProtocol is Confluent.Kafka.SecurityProtocol.SaslPlaintext
+                    or Confluent.Kafka.SecurityProtocol.SaslSsl)
+                {
+                    kafkaBrokerSettingsSection.SaslUserName = environment_Variables.KAFKAUSER;
+                    kafkaBrokerSettingsSection.SaslPassword = environment_Variables.KAFKAPASSWORD;
+                }
 
                 ExtensionsHelper.ValidateOptions(kafkaBrokerSettingsSection);
                 services.AddSingleton<IOptions<FraudKafkaBrokerSettings>>(Options.Create(kafkaBrokerSettingsSection));
@@ -53,7 +51,6 @@ namespace fraud_poc_project.Configuration
 
         // If auto-create-topics is turned on, this checks which Kafka topics we need
         // and creates any that don't already exist on the broker.
-        /// <summary>Creates any configured Kafka topics that do not exist yet, when auto-create topics is turned off.</summary>
         public static void KafkaSetupTopics(this IServiceCollection services)
         {
             // Build a temporary service provider just so we can read the settings we

@@ -11,7 +11,11 @@
     <ItemGroup>
         <PackageReference Include="Castle.Core" Version="5.2.1" />
         <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
-        <PackageReference Include="FluentAssertions" Version="8.11.0" />
+        <PackageReference Include="coverlet.collector" Version="10.1.1">
+          <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+          <PrivateAssets>all</PrivateAssets>
+        </PackageReference>
+        <PackageReference Include="FluentAssertions" Version="7.2.2" />
         <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
         <PackageReference Include="Moq" Version="4.21.0" />
         <PackageReference Include="System.Configuration.ConfigurationManager" Version="10.0.14" />

@@ -10,7 +10,7 @@ namespace fraud_poc_project_buss.Models.Settings
         [Required(ErrorMessage = "GroupId cannot be empty")]
         public string GroupId { get; set; } = string.Empty;
 
-        public CorsSettings? CORS { get; set; }
+        public CorsSettings CORS { get; set; } = new();
     }
 }
 

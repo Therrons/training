@@ -53,10 +53,10 @@ services:
 
       # === Users ===
       - KAFKA_CLIENT_USERS=kafka-user
-      - KAFKA_CLIENT_PASSWORDS=kafka-user-pass
+      - KAFKA_CLIENT_PASSWORDS=${KAFKA_USER_PASSWORD:?Set KAFKA_USER_PASSWORD in Traefik Kakfa Installation/.env}
       - KAFKA_CFG_SUPER_USERS=User:kafka-admin
       - KAFKA_BROKER_USER=kafka-admin
-      - KAFKA_BROKER_PASSWORD=kafka-admin-pass
+      - KAFKA_BROKER_PASSWORD=${KAFKA_ADMIN_PASSWORD:?Set KAFKA_ADMIN_PASSWORD in Traefik Kakfa Installation/.env}
       - ALLOW_PLAINTEXT_LISTENER=yes
 
   kafka-ui:
@@ -76,7 +76,7 @@ services:
       KAFKA_CLUSTERS_0_PROPERTIES_SASL_JAAS_CONFIG: >
         org.apache.kafka.common.security.scram.ScramLoginModule required
         username="kafka-admin"
-        password="kafka-admin-pass";
+        password="${KAFKA_ADMIN_PASSWORD:?Set KAFKA_ADMIN_PASSWORD in Traefik Kakfa Installation/.env}";
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.kafka-ui.rule=Host(`kafka.localhost`)"

@@ -11,7 +11,7 @@
 
 # Local secrets — never commit
 .env
-**/secrets.json
+scripts/.env
 
 # Terraform — never commit state, lock, or real var files
 **/.terraform/
@@ -28,40 +28,35 @@ terraform.tfvars
 !memory-bank/
 !memory-bank/*.md
 
-# Claude Flow working folders — every .claude-flow directory at any depth
-.claude-flow/
-
-# Test result output folders — every TestResults directory at any depth
-TestResults/
-
 # Misc
 /src/Kafka/src/nuget-packages
+/.claude-flow
 /Traefik Kakfa Installation/run traefik kafka ui.txt
 /Deployment_Flow.docx
 /.gitignore
-/test_coverage.xml
-/test_coverage10.xml
-/test_coverage11.xml
-/test_coverage12.xml
-/test_coverage13.xml
-/test_coverage14.xml
-/test_coverage15.xml
-/test_coverage16.xml
-/test_coverage17.xml
-/test_coverage18.xml
-/test_coverage19.xml
-/test_coverage2.xml
-/test_coverage20.xml
-/test_coverage3.xml
-/test_coverage4.xml
-/test_coverage5.xml
-/test_coverage6.xml
-/test_coverage7.xml
-/test_coverage8.xml
-/test_coverage9.xml
-
-# Generated XML documentation output from the build
-/src/fraud_poc_project_ui/fraud_poc_project.xml
+secrets.json
+/charts/.claude-flow
+/nuget-config/TestResults
+/src/.claude-flow/session-state.json
+/src/fraud_poc_project_ui/database/.claude-flow
 /src/tests/code_coverage_results.xml
 /src/tests/coverage_run_command_results.txt
+/src/tests/coverlet.runsettings
+/src/tests/TestResults/.claude-flow/session-state.json
+/src/tests/TestResults/diag.datacollector.26-12-04_11-37-09_57011_5.log
+/src/tests/TestResults/diag.host.26-12-04_11-37-13_63861_5.log
+/src/tests/TestResults/diag.log
+/src/fraud_poc_project_ui/.claude-flow
+/src/tests/fraud_poc_project.Tests/.claude-flow
+/src/tests/.claude-flow
+/src/tests/fraud_poc_project.Tests/Integration/Fixtures/.claude-flow
 /src/tests/Unit_Test_Results.txt
+/src/tests/fraud_poc_project_buss.Tests/.claude-flow
+/src/tests/fraud_poc_project_buss.Tests/CoverageGapTests.cs
+/Terraform Template/.claude-flow
+/Terraform Template/.terraform.lock.hcl
+/Terraform Template/DRAFT_steps_2_3.md
+
+# Sealed Secrets output for this PC (per cluster; re-created by scripts/create-sealed-secrets.ps1)
+/deploy/local/sealed-secret.yaml
+/.github/workflows/deploy.yml

@@ -1,86 +1,97 @@
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Exceptions;
+using fraud_poc_project.Interfaces;
+using fraud_poc_project.Security;
 using fraud_poc_project_buss.Dto;
-using fraud_poc_project_buss.Interfaces;
-using fraud_poc_project_buss.Models;
+using fraud_poc_project_buss.Helper;
+using fraud_poc_project_repo.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace fraud_poc_project.Controllers
 {
-    /// <summary>
-    /// Handles login and fraud event query requests for the fraud API.
-    /// </summary>
     [ValidateXss]
     [ApiController]
-
     [Route("api/fraud")]
     public class FraudController : ControllerBase
     {
-        private readonly ILoginService _loginService;
-        private readonly IFraudQueryService _queryService;
+        private readonly IFraudRepository _repository;
+        private readonly IJwtService _jwtService;
+        private readonly IMetricsService _metricsService;
         private readonly ILogger<FraudController> _logger;
+        private readonly ILoginAttemptTracker _loginTracker;
 
-        /// <summary>
-        /// Initialises the controller with the login, query and logger services.
-        /// </summary>
         public FraudController(
-            ILoginService loginService,
-            IFraudQueryService queryService,
-            ILogger<FraudController> logger)
+            IFraudRepository repository,
+            IJwtService jwtService,
+            IMetricsService metricsService,
+            ILogger<FraudController> logger,
+            ILoginAttemptTracker loginTracker)
         {
-            _loginService = loginService;
-            _queryService = queryService;
+            _repository = repository;
+            _jwtService = jwtService;
+            _metricsService = metricsService;
             _logger = logger;
+            _loginTracker = loginTracker;
         }
 
-        /// <summary>
-        /// Authenticates the supplied credentials and returns a bearer token, or an error result.
-        /// </summary>
         [HttpPost("login")]
         [AllowAnonymous]
-        [EnableRateLimiting(fraud_poc_project.Configuration.RequestProtectionConfiguration.LoginPolicy)]
-        public async Task<IActionResult> Login([FromBody] LoginRequest request)
+        public IActionResult Login([FromBody] LoginRequest request)
         {
             try
             {
-                // Forwarded headers have already been applied, so this is the real caller's address behind a proxy
-                var clientAddress = HttpContext.Connection.RemoteIpAddress?.ToString();
-                var result = await _loginService.LoginAsync(request?.Username, request?.Password, clientAddress);
-
-                switch (result.Outcome)
+                if (request is null || string.IsNullOrWhiteSpace(request.Username) || string.IsNullOrWhiteSpace(request.Password))
                 {
-                    case LoginOutcome.MissingCredentials:
-                        return BadRequest(new { error = "Username and password required" });
-
-                    case LoginOutcome.LockedOut:
-                        Response.Headers["Retry-After"] = result.RetryAfterSeconds.ToString();
-                        return StatusCode(429, new { error = $"Account temporarily locked due to repeated failed logins. Try again after {result.RetryAfterSeconds / 60} minute/s." });
-
-                    case LoginOutcome.InvalidCredentials:
-                        return Unauthorized(new { error = "Invalid credentials" });
-
-                    default:
-                        return Ok(new
-                        {
-                            token = result.Token,
-                            validFrom = result.ValidFrom.ToUniversalTime(),
-                            validTo = result.ValidTo.ToUniversalTime(),
-                            expiresIn = string.Concat(result.ExpirationMinutes, " minutes"),
-                            tokenType = "Bearer"
-                        });
+                    _logger.LogWarning("Login attempt with missing credentials");
+                    _metricsService.RecordAuthenticationAttempt(false);
+                    return BadRequest(new { error = "Username and password required" });
                 }
+
+                if (_loginTracker.IsLockedOut(request.Username, out var lockedUntil))
+                {
+                    var retryAfterSeconds = Math.Max(1, (int)Math.Ceiling((lockedUntil - DateTimeOffset.UtcNow).TotalSeconds));
+
+                    retryAfterSeconds = retryAfterSeconds > 60 ? retryAfterSeconds : 60; // Ensure a minimum of 60 seconds  
+
+                    Response.Headers["Retry-After"] = retryAfterSeconds.ToString();
+                    _logger.LogWarning("Login blocked, account temporarily locked for username: {Username}", request.Username);
+                    _metricsService.RecordAuthenticationAttempt(false);
+                    return StatusCode(429, new { error = $"Account temporarily locked due to repeated failed logins. Try again after {retryAfterSeconds / 60} minute/s." });
+                }
+
+                var token = _jwtService.GenerateToken(request.Username, request.Password);
+
+                if (token == null)
+                {
+                    _loginTracker.RecordFailure(request.Username);
+                    _logger.LogWarning("Failed login attempt for username: {Username}", request.Username);
+                    _metricsService.RecordAuthenticationAttempt(false);
+                    return Unauthorized(new { error = "Invalid credentials" });
+                }
+
+                _loginTracker.RecordSuccess(request.Username);
+                _logger.LogInformationOnly("Successful login for username: {Username}", request.Username);
+                _metricsService.RecordAuthenticationAttempt(true);
+                return Ok(new
+                {
+                    token.Value.token,
+                    validFrom = token.Value.validFrom.ToShortTimeString(),
+                    validTo = token.Value.validTo.ToShortTimeString(),
+                    expiresIn = string.Concat(_jwtService.ExpirationMinutes, " minutes"),
+                    tokenType = "Bearer"
+                });
             }
             catch (AuthenticationException ex)
             {
-                _logger.LogError(ex, "Authentication error for username: {Username}", request?.Username);
-                // The exception text stays in the logs; the caller gets no internal detail
-                return Unauthorized(new { error = "Authentication failed" });
+                _logger.LogError(ex, "Authentication error for username: {Username}", request.Username);
+                _metricsService.RecordAuthenticationAttempt(false);
+                return Unauthorized(new { error = "Authentication failed", detail = ex.Message });
             }
             catch (Exception ex)
             {
@@ -89,44 +100,30 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Queries fraud events matching the supplied filters. Available to analysts and admins.
-        /// </summary>
         [HttpGet("events")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         public async Task<ActionResult<IEnumerable<FraudEventRecord>>> QueryEvents([FromQuery] FraudQueryDto query)
         {
-            var records = await _queryService.QueryEventsAsync(query).ConfigureAwait(false);
+            var records = await _repository.QueryFraudEventsAsync(query, false).ConfigureAwait(false);
             return Ok(records);
         }
 
-        /// <summary>
-        /// Returns the rule results recorded for a fraud event, or 404 if the event does not exist.
-        /// </summary>
         [HttpGet("events/{fraudEventId:long}/rules")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
+        [Authorize(Policy = nameof( AppPolicies.AnalystOrAdmin))]
         public async Task<ActionResult<IEnumerable<FraudRuleSetRecord>>> GetRuleResults(long fraudEventId)
         {
-            var records = await _queryService.GetRuleResultsAsync(fraudEventId).ConfigureAwait(false);
-            if (records == null)
+            // Every stored fraud event has one result per rule, so an empty list means the event does not exist.
+            var records = (await _repository.GetRuleResultsForEventAsync(fraudEventId).ConfigureAwait(false)).ToList();
+            if (records.Count == 0)
                 return NotFound(new { error = $"No fraud event found with id {fraudEventId}." });
 
             return Ok(records);
         }
     }
 
-    /// <summary>
-    /// Credentials submitted to the login endpoint.
-    /// </summary>
     public class LoginRequest
     {
-        /// <summary>
-        /// The login user name.
-        /// </summary>
-        public string? Username { get; set; }
-        /// <summary>
-        /// The login password.
-        /// </summary>
-        public string? Password { get; set; }
+        public string Username { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
     }
 }

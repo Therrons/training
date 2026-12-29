@@ -1,7 +1,8 @@
-using System.Diagnostics.CodeAnalysis;
+#if DEBUG
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Models;
+using fraud_poc_project.Security;
 using fraud_poc_project_buss.Dto;
 using fraud_poc_project_buss.Helper;
 using fraud_poc_project_buss.Models.Kafka;
@@ -15,7 +16,6 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
-using fraud_poc_project_buss.Models;
 
 namespace fraud_poc_project.Controllers
 {
@@ -23,10 +23,8 @@ namespace fraud_poc_project.Controllers
     /// Produces synthetic transaction events to Kafka to simulate load.
     /// </summary>
     [ApiController]
-    [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
     [ValidateXss]
     [Route("api/load")]
-    [ExcludeFromCodeCoverage]
     public class LoadSimulatorController : ControllerBase
     {
         private static readonly string[] TransactionTypes = { "POS", "ATM", "EFT", "CNP" };
@@ -38,12 +36,8 @@ namespace fraud_poc_project.Controllers
         private readonly FraudKafkaConsumerSettings _consumerSettings;
         private readonly ILogger<LoadSimulatorController> _logger;
 
-
         private readonly IServiceScopeFactory _serviceScopeFactory;
 
-        /// <summary>
-        /// Initialises the controller with the producer, consumer settings, logger and scope factory.
-        /// </summary>
         public LoadSimulatorController(
             IFraudProducer producer,
             IOptions<FraudKafkaConsumerSettings> consumerSettings,
@@ -57,11 +51,9 @@ namespace fraud_poc_project.Controllers
             _serviceScopeFactory = serviceScopeFactor;
         }
 
-        /// <summary>
-        /// Produce a batch of synthetic transaction events to the fraud topic.
-        /// </summary>
+        // Produce a batch of synthetic transaction events to the fraud topic.
         [HttpPost("simulate")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrAdmin)]
+        [Authorize(Policy = nameof(AppPolicies.Admin))]
         public async Task<ActionResult<LoadSimulationResult>> Simulate(
             [FromQuery] int count = 50,
             [FromQuery] double highFraudRatio = 0.2,
@@ -178,3 +170,5 @@ namespace fraud_poc_project.Controllers
         private static T Pick<T>(Random rng, T[] items) => items[rng.Next(items.Length)];
     }
 }
+
+#endif // DEBUG

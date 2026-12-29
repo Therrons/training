@@ -42,9 +42,8 @@ ENV ASPNETCORE_URLS="http://0.0.0.0:${APP_PORT}" \
 
 # ── PostgreSQL credentials ────────────────────────────────────────────────────
 # These are declared empty here so Docker knows they exist as env var slots.
-# Real values are injected at `docker run`
-# time via -e flags (set by the GitHub Actions workflow from Secrets Manager).
-# If left empty at runtime, Program.cs falls back to the Secrets Manager SDK.
+# Real values are never baked into the image. In Kubernetes they come from the
+# Kubernetes Secret fraud-poc-api-secrets, created from a SealedSecret (see scripts/create-sealed-secrets.ps1).
 ENV DB_USERNAME="" \
     DB_PASSWORD="" \
     DB_HOST="host.docker.internal" \

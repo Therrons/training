@@ -1,6 +1,6 @@
-using System.Diagnostics.CodeAnalysis;
 using fraud_poc_project.CustomAttributes;
 using fraud_poc_project.Interfaces;
+using fraud_poc_project.Security;
 using fraud_poc_project.Services;
 using fraud_poc_project_buss.Helper;
 using Microsoft.AspNetCore.Authorization;
@@ -9,26 +9,17 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using System;
 using System.Linq;
-using fraud_poc_project_buss.Models;
 
 namespace fraud_poc_project.Controllers
 {
-    /// <summary>
-    /// Exposes fraud detection metrics to analysts and testers.
-    /// </summary>
     [ApiController]
     [ValidateXss]
-    [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
     [Route("api/metrics")]
-    [ExcludeFromCodeCoverage]
     public class MetricsController : ControllerBase
     {
         private readonly IMetricsService _metricsService;
         private readonly ILogger<MetricsController> _logger;
 
-        /// <summary>
-        /// Initialises the controller with the metrics service and logger.
-        /// </summary>
         public MetricsController(
             IMetricsService metricsService,
             ILogger<MetricsController> logger)
@@ -38,11 +29,8 @@ namespace fraud_poc_project.Controllers
         }
 
 
-        /// <summary>
-        /// Returns the current metrics snapshot as JSON.
-        /// </summary>
         [HttpGet("snapshot")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(typeof(MetricsSnapshot), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetMetricsSnapshot()
@@ -62,11 +50,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns the metrics snapshot as a plain text summary.
-        /// </summary>
         [HttpGet("summary")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(typeof(string), StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetMetricsSummary()
@@ -86,11 +71,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns transaction totals, fraud rate and average fraud score.
-        /// </summary>
         [HttpGet("transactions")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetTransactionMetrics()
@@ -117,11 +99,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns transaction processing time statistics.
-        /// </summary>
         [HttpGet("performance")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetPerformanceMetrics()
@@ -152,11 +131,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns execution and trigger statistics for each fraud rule.
-        /// </summary>
         [HttpGet("rules")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetRuleMetrics()
@@ -187,11 +163,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns login attempt totals and the success rate.
-        /// </summary>
         [HttpGet("authentication")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetAuthenticationMetrics()
@@ -217,11 +190,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns timing statistics for database operations.
-        /// </summary>
         [HttpGet("database")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetDatabaseMetrics()
@@ -251,11 +221,8 @@ namespace fraud_poc_project.Controllers
             }
         }
 
-        /// <summary>
-        /// Returns timing statistics for Kafka operations.
-        /// </summary>
         [HttpGet("kafka")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult GetKafkaMetrics()
@@ -289,7 +256,7 @@ namespace fraud_poc_project.Controllers
         /// Reset all metrics (testing only).
         /// </summary>
         [HttpPost("reset")]
-        [Authorize(Roles = AuthorizedRoles.AnalystOrTester)]
+        [Authorize(Policy = nameof(AppPolicies.AnalystOrAdmin))]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public IActionResult ResetMetrics()

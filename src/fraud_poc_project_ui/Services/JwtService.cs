@@ -1,23 +1,18 @@
 
 using fraud_poc_project.Interfaces;
-using fraud_poc_project_buss.Interfaces;
+using fraud_poc_project.Security;
 using fraud_poc_project_buss.Helper;
-using fraud_poc_project_buss.Models;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
 using System.Security.Claims;
 using System.Text;
 
 namespace fraud_poc_project.Services
 {
-    /// <summary>
-    /// Creates and signs JWT bearer tokens for authenticated API users.
-    /// </summary>
     public class JwtService : IJwtService
     {
         private readonly IAuthenticationService _authService;
@@ -28,14 +23,8 @@ namespace fraud_poc_project.Services
         private readonly string _audience;
         private readonly int _expirationMinutes = 60;
 
-        /// <summary>
-        /// Gets the token lifetime in minutes.
-        /// </summary>
         public int ExpirationMinutes => _expirationMinutes;
 
-        /// <summary>
-        /// Initialises the service and reads the JWT settings from configuration.
-        /// </summary>
         public JwtService(
             IConfiguration configuration,
             IAuthenticationService authService,
@@ -54,34 +43,46 @@ namespace fraud_poc_project.Services
             _logger.LogInformationOnly("JwtService initialized with issuer: {Issuer}, audience: {Audience}", _issuer, _audience);
         }
 
-        /// <summary>
-        /// Generates a signed token if the credentials are valid, or returns null otherwise.
-        /// </summary>
         public (string token, DateTime validFrom, DateTime validTo)? GenerateToken(string username, string password)
         {
-            if (!_authService.ValidateCredentials(username, password))
+            var policy = _authService.Authenticate(username, password);
+            if (policy is null)
             {
                 _logger.LogWarning("Token generation failed: invalid credentials for username {Username}", username);
                 return null;
             }
 
-            // Every authenticated API user gets the Analyst role
-            var token = GenerateToken(username, new[] { nameof(AuthenticationRoles.Analyst) });
-            _logger.LogInformationOnly("JWT token generated successfully for username: {Username}", username);
+            var token = GenerateToken(username, policy.Value);
+            _logger.LogInformationOnly("JWT token generated successfully for username: {Username} with policy {Policy}", username, policy.Value);
             return token;
         }
 
-        private (string token, DateTime validFrom, DateTime validTo) GenerateToken(string username, IEnumerable<string> roles)
+        /// <summary>
+        /// Maps an API policy to the role claims in the token. AnalystOrAdmin is granted both roles,
+        /// so a token for it satisfies the Analyst, Admin and AnalystOrAdmin policies.
+        /// </summary>
+        public static IReadOnlyList<string> RolesFor(AppPolicies policy) => policy switch
+        {
+            AppPolicies.Analyst => new[] { AppRoles.Analyst },
+            AppPolicies.Admin => new[] { AppRoles.Admin },
+            AppPolicies.AnalystOrAdmin => new[] { AppRoles.Analyst, AppRoles.Admin },
+            _ => throw new ArgumentOutOfRangeException(nameof(policy), policy, "Unknown API policy.")
+        };
+
+        private (string token, DateTime validFrom, DateTime validTo) GenerateToken(string username, AppPolicies policy)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.UTF8.GetBytes(_secret);
+            var key = Encoding.ASCII.GetBytes(_secret);
 
             var claims = new List<Claim>
             {
                 new Claim(ClaimTypes.NameIdentifier, username),
                 new Claim(ClaimTypes.Name, username)
             };
-            claims.AddRange(roles.Select(role => new Claim(ClaimTypes.Role, role)));
+            foreach (var role in RolesFor(policy))
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {

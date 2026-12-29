@@ -12,13 +12,10 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Compile Remove="Connection\**" />
       <Compile Remove="Helpers\**" />
       <Compile Remove="Kafka\Helpers\**" />
-      <EmbeddedResource Remove="Connection\**" />
       <EmbeddedResource Remove="Helpers\**" />
       <EmbeddedResource Remove="Kafka\Helpers\**" />
-      <None Remove="Connection\**" />
       <None Remove="Helpers\**" />
       <None Remove="Kafka\Helpers\**" />
     </ItemGroup>
@@ -29,7 +26,6 @@
     </ItemGroup>
       
     <ItemGroup>
-        <PackageReference Include="AWSSDK.RDS" Version="4.0.108.2" />
         <PackageReference Include="Confluent.Kafka" Version="2.16.0" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
         <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.14" />

@@ -5,8 +5,6 @@
 -- re-runnable on startup without leaving an overload behind.
 /**================================**==========================================================================**/
 DROP FUNCTION IF EXISTS "${Schema}".fn_select_fraud_events(TIMESTAMP, TIMESTAMP, TEXT, BOOLEAN, TEXT, NUMERIC);
--- Dropped before re-creating because the return columns change. CREATE OR REPLACE cannot change them.
-DROP FUNCTION IF EXISTS "${Schema}".fn_select_fraud_events(TIMESTAMP, TIMESTAMP, TEXT, BOOLEAN, TEXT, NUMERIC, INTEGER, INTEGER);
 
 CREATE OR REPLACE FUNCTION "${Schema}".fn_select_fraud_events(
     IN p_date_from          TIMESTAMP,
@@ -35,8 +33,7 @@ RETURNS TABLE (
     is_flagged          boolean,
     fraud_score         numeric(5,2),
     flagged_reason      text,
-    time_logged         timestamp,
-    rules_config_hash   varchar(64)
+    time_logged         timestamp
 )
 LANGUAGE 'plpgsql'
 AS $BODY$
@@ -59,8 +56,7 @@ BEGIN
         fe.is_flagged,
         fe.fraud_score,
         fe.flagged_reason,
-        fe.time_logged,
-        fe.rules_config_hash
+        fe.time_logged
     FROM "${Schema}".fraud_event fe
     WHERE (p_date_from       IS NULL OR fe.transaction_time >= p_date_from)
       AND (p_date_to         IS NULL OR fe.transaction_time <= p_date_to)
@@ -80,8 +76,6 @@ ALTER FUNCTION "${Schema}".fn_select_fraud_events(TIMESTAMP, TIMESTAMP, TEXT, BO
 /**================================**==========================================================================**/
 -- fn_select_fraud_rule_results - retrieve all rule results for a given fraud event
 /**================================**==========================================================================**/
-DROP FUNCTION IF EXISTS "${Schema}".fn_select_fraud_rule_results(BIGINT);
-
 CREATE OR REPLACE FUNCTION "${Schema}".fn_select_fraud_rule_results(
     IN p_fraud_event_id BIGINT
 )
@@ -91,8 +85,7 @@ RETURNS TABLE (
     rule_code           varchar(100),
     rule_description    varchar(500),
     is_triggered        boolean,
-    score_contribution  numeric(5,2),
-    evidence            text
+    score_contribution  numeric(5,2)
 )
 LANGUAGE 'plpgsql'
 AS $BODY$
@@ -104,8 +97,7 @@ BEGIN
         frr.rule_code,
         frr.rule_description,
         frr.is_triggered,
-        frr.score_contribution,
-        frr.evidence
+        frr.score_contribution
     FROM "${Schema}".fraud_rule_result frr
     WHERE frr.fraud_event_id = p_fraud_event_id
     ORDER BY frr.score_contribution DESC;

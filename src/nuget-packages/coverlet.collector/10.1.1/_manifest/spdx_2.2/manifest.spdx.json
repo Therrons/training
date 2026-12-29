@@ -1,0 +1,4395 @@
+{
+  "files": [
+    {
+      "fileName": "./coverlet-icon.png",
+      "SPDXID": "SPDXRef-File--coverlet-icon.png-B5E935FCF29D09F45EFC43B3A15527D8F57C824E",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e41fc473a625a4ca85fb80136f082a0eafabe8198c73dfcc9aa7ccca27417919"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b5e935fcf29d09f45efc43b3a15527d8f57c824e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.collector.targets",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "017c3adaf5de0e8806966136369c528c19aa938f87d9dcf979f50364d2494d90"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "efea71e1e6c02a1a833b44f9649ef9fb2eada823"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.collector.deps.json",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.collector.deps.json-EFF70A925F1B15F670E9AEDC65429BC79943D42B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0794182e26a6021e606d9706b120498033ee43abac11ca27b27b35bf4ab7e52f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "eff70a925f1b15f670e9aedc65429bc79943d42b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.collector.pdb",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.collector.pdb-8CB2C99D3C0250EA098EF587D9F0DD4C2B01998B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "851722e07c6c8fbfb69ec8101ac65544e1c21655b888abc9c02cc996280b4721"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8cb2c99d3c0250ea098ef587d9f0dd4c2b01998b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.core.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.core.dll-90238BED135EBE7C26CAECD07953782BC875A545",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1459b58f9488dbbc55dde114908c508e657a976cd1236fcf36aebaee0fa4f3f1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90238bed135ebe7c26caecd07953782bc875a545"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.Extensions.FileSystemGlobbing.dll-C656C76BBB626629ED12378B45B2A13B5F7DB4E6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fbaeef3e8988c18bed5fee14179fa983233f8504f73e27156be4ea7146b96a75"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c656c76bbb626629ed12378b45b2a13b5f7db4e6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-A2587905EA2A0B000765137D4AAE1EF67BD131F8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6674a200ae49ee36af214cfaef4a511674d0a17828482e0f3eb5f1c21c241c75"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a2587905ea2a0b000765137d4aae1ef67bd131f8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.TestPlatform.CoreUtilities.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.TestPlatform.CoreUtilities.dll-90111F1A387EA11F3C77A84483C98EAEDC474F5B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "43001bf63cbc4219cbe6749ceb2d7b2a67ef2459ae7f6cfdb84012fb00c89bb2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90111f1a387ea11f3c77a84483c98eaedc474f5b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./VSTestIntegration.md",
+      "SPDXID": "SPDXRef-File--VSTestIntegration.md-A57E9E65B8F1E276C9F4B45BBE3E004246609ED8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "542ebbd02f990d06670ff07c59d3fb871dfd4955985ee2acfe2914d6b7c7583c"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a57e9e65b8f1e276c9f4b45bbe3e004246609ed8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Mono.Cecil.Mdb.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "28cb367972bdc1cd43e4006306af2fd96d37f4ed4b239ee90e1dc7237a93af7f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ff5ca316d3492b5d306e334ea92dedb178f00fed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/NuGet.Versioning.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-NuGet.Versioning.dll-35CDAC7198451166A10E820C5426D662B4F8930B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fc2f75a7a5f3be9b4c3dcfc21644b871bb5a41ada8615c92d778713d2a310670"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "35cdac7198451166a10e820c5426d662b4f8930b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-220A78BC1EAAB5418FC582990A45FA31F9FC868F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1a0b10879dcb410f5671d68af33d40fa57d93d8ba1674a0869549499cdac4e62"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "220a78bc1eaab5418fc582990a45fa31f9fc868f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/NuGet.Frameworks.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-NuGet.Frameworks.dll-7A2C8FC87B859214271AF8363401918ADA401D5B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "52c4e004a50f6e0552ae73843cff4d68f05c94531287f8fa3da78283166b1949"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7a2c8fc87b859214271af8363401918ada401d5b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.core.xml",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7eab3d93d40f49414fbcc3e578fd00df5a24f89399d5b6fe68d01990cd0156ed"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9b00e2c711c503f93a5989b87d6080133f6089e3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D801F341B7EE4B741FF7462397D4B6182F3E6731",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "99a679649d25e57e739029c1853a01f780f5d39973a83b0a559251362579ec94"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d801f341b7ee4b741ff7462397d4b6182f3e6731"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-B6DEBF7F541DE498560426D47C9D5C9B474AE718",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "707971b2b682b863a33346c30f32b702a79365ad3442758d18a90a979c8f16df"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b6debf7f541de498560426d47c9d5c9b474ae718"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-90755CA9421A860B9B15B7B1F5848E38D4E425FC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "540e8f8f72642555e324e297fd9223cf3362cdd3ebf681c4ed80ddb0058356a9"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90755ca9421a860b9b15b7b1f5848e38d4e425fc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-7EA3E3949F982D8A8A0747BFAC6E77267CFBDB46",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f721c8cb2237aea24c0c9f4496a92d149a421cf493cb0954275c8c37a49366d1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7ea3e3949f982d8a8a0747bfac6e77267cfbdb46"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.Extensions.DependencyModel.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.Extensions.DependencyModel.dll-5C006267581D7AD9653856E6059431EAA6A478C8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0952e0004e59b6bdc4d01535f16265bd35df439b5bd4da16229c16a786e77606"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5c006267581d7ad9653856e6059431eaa6a478c8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-38196346AE4BEB08F397123FEAF388073C7958FC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2342df11c612dd3404e8c3754fac524af8348e1d42669f6c06041576d6b01fdf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "38196346ae4beb08f397123feaf388073c7958fc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-54DAAC082F3E2F9145075AA6EEC313C3ED728D45",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f90f0d340f88b7ff104cbb17afe6563a78330042d372af7477a3b5d08ba0862c"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "54daac082f3e2f9145075aa6eec313c3ed728d45"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-31C038C6FE853B0667B9984ABB3489D7065E1BA5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "180a1b31a4acaa90d641d2c8a41df42f95d56b1f8ec19aea89b369f8ccbba405"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "31c038c6fe853b0667b9984abb3489d7065e1ba5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8198250B30BFB5FEBB38CC9D4758BA6C6112F19",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "698b37413d4ea46520a5696a4feb0ee4016a2998ebc0940e840878022ba5114b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b8198250b30bfb5febb38cc9d4758ba6c6112f19"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Mono.Cecil.Rocks.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bf992f3dce364ebcc3200fa7832ef07e20b4e2dbc3a8a6213ce44e3d239db984"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fa38c450742f8f63865649117c1224fbaf88db50"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-930F8F9B76E5692BA29902DA3115F78CFF5CCB76",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4c8937d92b5150d38e8b2843138617aebd8b1493caed9590e2597e7eb0570b79"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "930f8f9b76e5692ba29902da3115f78cff5ccb76"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-5A011A8400A6794A3FA035679D8F43D79EAAE501",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f6a3f1643f7871a2cd296c3b2b2698042173d2713108151adeb2bbc4da38dc24"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5a011a8400a6794a3fa035679d8f43d79eaae501"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-E94D1E4EF0602A9A5077AADED0D6F231F118E67B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ede98c9705d436ce2f20f81248a4892cbd876f86af7fd198adcc9c9e46dca8b8"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e94d1e4ef0602a9a5077aaded0d6f231f118e67b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5BBC3F9A294D764ADB77A9ACE4157EEF375D9C0F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5efaabd36729efdc3a3b28518486bfb13578a26d703bd90e9ee5de2029afa78a"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5bbc3f9a294d764adb77a9ace4157eef375d9c0f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.collector.targets",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "017c3adaf5de0e8806966136369c528c19aa938f87d9dcf979f50364d2494d90"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "efea71e1e6c02a1a833b44f9649ef9fb2eada823"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.Extensions.DependencyModel.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.Extensions.DependencyModel.dll-F6889CD4C4B0B23C99EF913EFBACD7CB0145D3A5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d8ec4261597a4a119b5bd97770c605f668794a0155707c6a785c41405a7494dc"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f6889cd4c4b0b23c99ef913efbacd7cb0145d3a5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Mono.Cecil.Rocks.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bf992f3dce364ebcc3200fa7832ef07e20b4e2dbc3a8a6213ce44e3d239db984"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fa38c450742f8f63865649117c1224fbaf88db50"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./coverlet.collector.nuspec",
+      "SPDXID": "SPDXRef-File--coverlet.collector.nuspec-44C15D058CB5ADB98D08425788A55681574F2C93",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a9143c7453af5e94701d9917fa694825db15e3f123713321d87a0e75252caaab"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "44c15d058cb5adb98d08425788a55681574f2c93"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./[Content_Types].xml",
+      "SPDXID": "SPDXRef-File---Content-Types-.xml-409541AF7A0FA3CA496D3CC2926A22BE035E1FA5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "30a0524b2ee9524710ff98565d2e5f594099ad7717daa4cdf7df90708ad4148e"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "409541af7a0fa3ca496d3cc2926a22be035e1fa5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.core.pdb",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.core.pdb-665A710E25A954FC05C305F6BBA7007AF23B2CAA",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "506eedf5c09b94a70b3548b98dbe83ffbe4d3af14328f2710a62b368410aa88d"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "665a710e25a954fc05c305f6bba7007af23b2caa"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.TestPlatform.PlatformAbstractions.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.TestPlatform.PlatformAbstractions.dll-65A30E65CEBA437A545B5043D24A7E79CB932B7B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "63991819522643c682204f141cdd179bb01b70598198c50393656fe01d3324c1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "65a30e65ceba437a545b5043d24a7e79cb932b7b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-System.Security.Cryptography.Pkcs.dll-C42753A536BDD94FA49E56A13185BA354C6ED688",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fee526bc764c85a873764022d61247a0d68f87dc9efcb7ef0de1b5136d8fc6cc"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c42753a536bdd94fa49e56a13185ba354c6ed688"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.Bcl.AsyncInterfaces.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.Bcl.AsyncInterfaces.dll-08FAB0DE001AD69B9F831BAABBF0B41E1BA80D1D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "82c3eb14261e9eda644d66abebc7a57530ea062c0b0813dc36b0681546d26e49"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "08fab0de001ad69b9f831baabbf0b41e1ba80d1d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Mono.Cecil.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "831dca77470d85cb6ffbea3072daa7a3df5b7c9fcfd9c3f43674a9be99d4bfcf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9693faf12cb4c25062bf3197ab01b1c69be019cc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4A77F1D692FE450A3D07D53ECC03CC12B1CF0BB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3301572c63ff1219c834be4030c337ccb89f7247d1578eb0b9c3d99691b88d02"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d4a77f1d692fe450a3d07d53ecc03cc12b1cf0bb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-25C98365F5CFC3812A1D1FF1DF10902D74C34D2A",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "88c9e84ccb18308f5a5f51aec632bbd62383e67b2c24a91cbededcfeb71f3f67"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "25c98365f5cfc3812a1d1ff1df10902d74c34d2a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/coverlet.collector.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-coverlet.collector.dll-D9017BD7DAA1C3768F609D6ADAC64155BC964163",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fd2c42e973d9f22f3044b40905bd4bc326b0dd59d64de8b057c533040fd6df6d"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d9017bd7daa1c3768f609d6adac64155bc964163"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Microsoft.Extensions.DependencyInjection.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Microsoft.Extensions.DependencyInjection.dll-B653FE05206C6D7F8FFFA3AFE09E93A499F90EA4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "913f764318b64e6167e2be5554496db490adf0d0e2d0bcab7e8bf69bfa8562c6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b653fe05206c6d7f8fffa3afe09e93a499f90ea4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/Mono.Cecil.Pdb.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a332332633fbcb20e8d50e49b4db7bd1557721417122cf0c5f4c42f2332391d0"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "92d5959bd6006211e7951711fec37b7deebdd69d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-99E0C15E5EAC3A9EFF629472C65A340057ACD2D6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4bb237aa85201f309008531eb434736d11c7d6034ca5385741a1338f01a8146e"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "99e0c15e5eac3a9eff629472c65a340057acd2d6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C01179705849354FF0F6966BFC8C27D625C0190",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ccd969748999dfae1789076240db09b173d62edae0946b35eeafd04520397940"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9c01179705849354ff0f6966bfc8c27d625c0190"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-E86A1DE11E50BE187934BA6A2C67613319947245",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cf22985b20dcdfd99223d4d4a84a9c69f9c56b2e9c17dbd4791be1cf2237e21b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e86a1de11e50be187934ba6a2c67613319947245"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-1511CB0A62BD4E254B454439FF359E0E8F59FC9C",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9bd32ed6e33b902a2e56319b316c2ce0da70fde2de572179193fdfa5b9915999"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1511cb0a62bd4e254b454439ff359e0e8f59fc9c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.collector.deps.json",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.collector.deps.json-89B6F65916F9F38B83C7357F468EE28C6F0017D9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9f9814b109b187c36dbd2e2277bdfd526b3b591ca41940522108c4ce765dca23"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "89b6f65916f9f38b83c7357f468ee28c6f0017d9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.Bcl.Cryptography.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.Bcl.Cryptography.dll-2ECA9DE23B80B5D8654D2F548BD9B6E0F9FD59EE",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ae32a6625ce12c79b2f8ba4408246083627e6676ba81bd2894f1ae07d7d6f6d5"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2eca9de23b80b5d8654d2f548bd9b6e0f9fd59ee"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Mono.Cecil.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "831dca77470d85cb6ffbea3072daa7a3df5b7c9fcfd9c3f43674a9be99d4bfcf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9693faf12cb4c25062bf3197ab01b1c69be019cc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.collector.pdb",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.collector.pdb-BC443E2ABABE72B89CE86148A735D4A529293B92",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8fe6eb3c12fa4c4bb8374fdf86267ad226f3fddca8868be2018e9d073add12e6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bc443e2ababe72b89ce86148a735d4a529293b92"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.Extensions.DependencyInjection.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.Extensions.DependencyInjection.dll-9D1606C9D6A3600FF76BDFCFDF31FE1AA7CB7BA6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b43440fac41ec645b22556a7011435c0a52287b3f30445d0035601be44292d3f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9d1606c9d6a3600ff76bdfcfdf31fe1aa7cb7ba6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Mono.Cecil.Pdb.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a332332633fbcb20e8d50e49b4db7bd1557721417122cf0c5f4c42f2332391d0"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "92d5959bd6006211e7951711fec37b7deebdd69d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5F9D4822F788D4003BBFDB0475209C0A9C0BD2AD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "535464ebb941b0bf2221cbd90e4b075481d4949b5cb1ecfd8451bb9bf7275bd2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5f9d4822f788d4003bbfdb0475209c0a9c0bd2ad"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.Bcl.AsyncInterfaces.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.Bcl.AsyncInterfaces.dll-08FAB0DE001AD69B9F831BAABBF0B41E1BA80D1D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "82c3eb14261e9eda644d66abebc7a57530ea062c0b0813dc36b0681546d26e49"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "08fab0de001ad69b9f831baabbf0b41e1ba80d1d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD4260B8D7959504C1A2953A48881331E04565C9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3112441cc8819d6da68395a08be1d5d23a99ee1a2358c466acf0128e3201c7de"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dd4260b8d7959504c1a2953a48881331e04565c9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-B6DEBF7F541DE498560426D47C9D5C9B474AE718",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "707971b2b682b863a33346c30f32b702a79365ad3442758d18a90a979c8f16df"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b6debf7f541de498560426d47c9d5c9b474ae718"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/runtimes/win/lib/net10.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-runtimes-win-lib-net10.0-System.Security.Cryptography.Pkcs.dll-55B135527C4013F2EF49EBD5504CC37F4DA7AEB9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "af14ca7e101cfbfb47f977aca1515f0e70e0b1e2f8b0e8d93c485e414ba9cd8c"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "55b135527c4013f2ef49ebd5504cc37f4da7aeb9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.collector.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.collector.dll-49CFB2F68B6ECA7F0873F1A4E4ECB62ED9FB123C",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6415953047dd024185cf334ef7644216d84f1c89797c1c6dca3bb19a8a063fea"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "49cfb2f68b6eca7f0873f1a4e4ecb62ed9fb123c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-A9B41036CB118B7245AE8E1BD9E83E0E518742A9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "962382e1fb5c5e3f0912adcd668641e3de57ee51fbc324e0aa2e850b30ea7a0a"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a9b41036cb118b7245ae8e1bd9e83e0e518742a9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Mono.Cecil.Mdb.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "28cb367972bdc1cd43e4006306af2fd96d37f4ed4b239ee90e1dc7237a93af7f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ff5ca316d3492b5d306e334ea92dedb178f00fed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-System.Security.Cryptography.Pkcs.dll-0DDAB82BBA41EBE87783734A94FFABA45EE9B652",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4b708dc63be423e9615cc590a21d2584c392f9c086df40653d270f46044e4171"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0ddab82bba41ebe87783734a94ffaba45ee9b652"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-8CA9AA97B355161A47B42B6801E4BC784EBBA785",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4cc89da156817282d044f31dd743713e6526c9b770999ff3678b77c6daea9f63"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8ca9aa97b355161a47b42b6801e4bc784ebba785"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.core.pdb",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.core.pdb-39424DA989AF61133A35527948F37EE43864C9AC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9abbac6a5cae9122c407b285fb72bec36265d26187d1bd1db783892d97edd677"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "39424da989af61133a35527948f37ee43864c9ac"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.TestPlatform.CoreUtilities.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.TestPlatform.CoreUtilities.dll-90111F1A387EA11F3C77A84483C98EAEDC474F5B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "43001bf63cbc4219cbe6749ceb2d7b2a67ef2459ae7f6cfdb84012fb00c89bb2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90111f1a387ea11f3c77a84483c98eaedc474f5b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/NuGet.Versioning.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-NuGet.Versioning.dll-35CDAC7198451166A10E820C5426D662B4F8930B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fc2f75a7a5f3be9b4c3dcfc21644b871bb5a41ada8615c92d778713d2a310670"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "35cdac7198451166a10e820c5426d662b4f8930b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-99E0C15E5EAC3A9EFF629472C65A340057ACD2D6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4bb237aa85201f309008531eb434736d11c7d6034ca5385741a1338f01a8146e"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "99e0c15e5eac3a9eff629472c65a340057acd2d6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-BC5A5A607CCB000EA1B4144442CED543F46733FB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "26ea3c34c8092c62a606f959c1f41dab285be1fecef70eda50abeba2e1f2d6b6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bc5a5a607ccb000ea1b4144442ced543f46733fb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-7EA3E3949F982D8A8A0747BFAC6E77267CFBDB46",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f721c8cb2237aea24c0c9f4496a92d149a421cf493cb0954275c8c37a49366d1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7ea3e3949f982d8a8a0747bfac6e77267cfbdb46"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-3D0B6817873AD16A4AB5078596B00280F03E1FB6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9e92139627450b08a169c1ce686e4c89806e8a4525cf4982ed53ab4292eb6f74"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3d0b6817873ad16a4ab5078596b00280f03e1fb6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-BC5A5A607CCB000EA1B4144442CED543F46733FB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "26ea3c34c8092c62a606f959c1f41dab285be1fecef70eda50abeba2e1f2d6b6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bc5a5a607ccb000ea1b4144442ced543f46733fb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-220A78BC1EAAB5418FC582990A45FA31F9FC868F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1a0b10879dcb410f5671d68af33d40fa57d93d8ba1674a0869549499cdac4e62"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "220a78bc1eaab5418fc582990a45fa31f9fc868f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4A77F1D692FE450A3D07D53ECC03CC12B1CF0BB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3301572c63ff1219c834be4030c337ccb89f7247d1578eb0b9c3d99691b88d02"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d4a77f1d692fe450a3d07d53ecc03cc12b1cf0bb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D801F341B7EE4B741FF7462397D4B6182F3E6731",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "99a679649d25e57e739029c1853a01f780f5d39973a83b0a559251362579ec94"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d801f341b7ee4b741ff7462397d4b6182f3e6731"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-25C98365F5CFC3812A1D1FF1DF10902D74C34D2A",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "88c9e84ccb18308f5a5f51aec632bbd62383e67b2c24a91cbededcfeb71f3f67"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "25c98365f5cfc3812a1d1ff1df10902d74c34d2a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-38196346AE4BEB08F397123FEAF388073C7958FC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2342df11c612dd3404e8c3754fac524af8348e1d42669f6c06041576d6b01fdf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "38196346ae4beb08f397123feaf388073c7958fc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-31C038C6FE853B0667B9984ABB3489D7065E1BA5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "180a1b31a4acaa90d641d2c8a41df42f95d56b1f8ec19aea89b369f8ccbba405"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "31c038c6fe853b0667b9984abb3489d7065e1ba5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C01179705849354FF0F6966BFC8C27D625C0190",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ccd969748999dfae1789076240db09b173d62edae0946b35eeafd04520397940"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9c01179705849354ff0f6966bfc8c27d625c0190"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-2E6CABE3A5E3A84BDBE3631E1A36D3DF192914AD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a2a1eebf3059fc967a925be03d22b02c88317a29dea83e87b9499895e11b9dc4"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2e6cabe3a5e3a84bdbe3631e1a36d3df192914ad"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-103F768F9F5B8210F9248539E664D788832F9008",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0095585da9fb47b90d08ee103713a87bbdccb4c5057f76c45a6710d75a38913"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "103f768f9f5b8210f9248539e664d788832f9008"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.core.xml",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7eab3d93d40f49414fbcc3e578fd00df5a24f89399d5b6fe68d01990cd0156ed"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9b00e2c711c503f93a5989b87d6080133f6089e3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.TestPlatform.PlatformAbstractions.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.TestPlatform.PlatformAbstractions.dll-65A30E65CEBA437A545B5043D24A7E79CB932B7B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "63991819522643c682204f141cdd179bb01b70598198c50393656fe01d3324c1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "65a30e65ceba437a545b5043d24a7e79cb932b7b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/System.Formats.Asn1.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-System.Formats.Asn1.dll-48959EC5040E0A3E9CE2987A2A0E76AEB722168A",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e571f09e21ce390ad62838d616fbc980545cb579ea76fcb8625e7bc2625b8ad8"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "48959ec5040e0a3e9ce2987a2a0e76aeb722168a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-2E6CABE3A5E3A84BDBE3631E1A36D3DF192914AD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a2a1eebf3059fc967a925be03d22b02c88317a29dea83e87b9499895e11b9dc4"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2e6cabe3a5e3a84bdbe3631e1a36d3df192914ad"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-54DAAC082F3E2F9145075AA6EEC313C3ED728D45",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f90f0d340f88b7ff104cbb17afe6563a78330042d372af7477a3b5d08ba0862c"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "54daac082f3e2f9145075aa6eec313c3ed728d45"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-3D0B6817873AD16A4AB5078596B00280F03E1FB6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9e92139627450b08a169c1ce686e4c89806e8a4525cf4982ed53ab4292eb6f74"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3d0b6817873ad16a4ab5078596b00280f03e1fb6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8198250B30BFB5FEBB38CC9D4758BA6C6112F19",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "698b37413d4ea46520a5696a4feb0ee4016a2998ebc0940e840878022ba5114b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b8198250b30bfb5febb38cc9d4758ba6c6112f19"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-E86A1DE11E50BE187934BA6A2C67613319947245",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cf22985b20dcdfd99223d4d4a84a9c69f9c56b2e9c17dbd4791be1cf2237e21b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e86a1de11e50be187934ba6a2c67613319947245"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.collector.deps.json",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.collector.deps.json-C4CE46B1380799AB0E55D2731F017AE919F948EB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f79f7f09052abf595e30fb70d7ee4be3fe0bcb0ccee3b99d6b4df7d7b70c3f5d"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c4ce46b1380799ab0e55d2731f017ae919f948eb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.Bcl.Cryptography.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.Bcl.Cryptography.dll-ACBDABDD758BCD9525C8332B5A92546C91ED55E7",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "664d76d4a7866441c4a6b8f6a92f64ef34f17a02984dc1c946633fa2abd51bbc"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "acbdabdd758bcd9525c8332b5a92546c91ed55e7"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Mono.Cecil.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "831dca77470d85cb6ffbea3072daa7a3df5b7c9fcfd9c3f43674a9be99d4bfcf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9693faf12cb4c25062bf3197ab01b1c69be019cc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-930F8F9B76E5692BA29902DA3115F78CFF5CCB76",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4c8937d92b5150d38e8b2843138617aebd8b1493caed9590e2597e7eb0570b79"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "930f8f9b76e5692ba29902da3115f78cff5ccb76"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-A7037DDE58A282D6A1F6210712CC50756820843B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "359930772dc5951c87bdcc46932f6b40ba4ce2ed1d8487372c1dac44af00cca3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a7037dde58a282d6a1f6210712cc50756820843b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.core.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.core.dll-2B900B0FC4C2DA5BB6804E7F120720E26B0075B9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f7868548d251bb4380a19dd367e19ea3fca9bf964f9a5f21415138d793e023bf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2b900b0fc4c2da5bb6804e7f120720e26b0075b9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.Extensions.FileSystemGlobbing.dll-7CAB84C5B7F6AEEC2F624ED691A2BE881A3BB8EE",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "181c885a0d8d9318b1166d33901d08d578e96081f6eb72268a53b509eceb9a93"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7cab84c5b7f6aeec2f624ed691a2be881a3bb8ee"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/NuGet.Frameworks.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-NuGet.Frameworks.dll-7A2C8FC87B859214271AF8363401918ADA401D5B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "52c4e004a50f6e0552ae73843cff4d68f05c94531287f8fa3da78283166b1949"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7a2c8fc87b859214271af8363401918ada401d5b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net10.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net10.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-A7037DDE58A282D6A1F6210712CC50756820843B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "359930772dc5951c87bdcc46932f6b40ba4ce2ed1d8487372c1dac44af00cca3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a7037dde58a282d6a1f6210712cc50756820843b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/coverlet.core.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-coverlet.core.dll-669D765B8BAAC8FB137582DBB8C765B8EC03040D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "434a2b85838b5d009493de44c945d8fc273e85869b14ea4e30f4a56a209d9db6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "669d765b8baac8fb137582dbb8c765b8ec03040d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-Microsoft.Extensions.FileSystemGlobbing.dll-3507DA0BC45F08C788C30D48B6415659DABBB485",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0990f35e37beacb710912bd231b8cd40f6106433993958094c5d452af2c339dd"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3507da0bc45f08c788c30d48b6415659dabbb485"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/NuGet.Frameworks.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-NuGet.Frameworks.dll-7A2C8FC87B859214271AF8363401918ADA401D5B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "52c4e004a50f6e0552ae73843cff4d68f05c94531287f8fa3da78283166b1949"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7a2c8fc87b859214271af8363401918ada401d5b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-1511CB0A62BD4E254B454439FF359E0E8F59FC9C",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9bd32ed6e33b902a2e56319b316c2ce0da70fde2de572179193fdfa5b9915999"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1511cb0a62bd4e254b454439ff359e0e8f59fc9c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.collector.pdb",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.collector.pdb-7FD7C91B4F6402E02C2F2766026DD649D1AC90E8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "560529f0b7667b7da082d490f483fabe7d503ab0677b56f32b92c0456fc890d6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7fd7c91b4f6402e02c2f2766026dd649d1ac90e8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.Extensions.DependencyInjection.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.Extensions.DependencyInjection.dll-A37390D835C747610051B37B4380D1C066F190D1",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ac8957360ad509dc0fb718726e90cd41c18528d184e907a344ca21fc622a41b2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a37390d835c747610051b37b4380d1c066f190d1"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Mono.Cecil.Pdb.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a332332633fbcb20e8d50e49b4db7bd1557721417122cf0c5f4c42f2332391d0"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "92d5959bd6006211e7951711fec37b7deebdd69d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-90755CA9421A860B9B15B7B1F5848E38D4E425FC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "540e8f8f72642555e324e297fd9223cf3362cdd3ebf681c4ed80ddb0058356a9"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90755ca9421a860b9b15b7b1f5848e38d4e425fc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-103F768F9F5B8210F9248539E664D788832F9008",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0095585da9fb47b90d08ee103713a87bbdccb4c5057f76c45a6710d75a38913"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "103f768f9f5b8210f9248539e664d788832f9008"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.core.xml",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7eab3d93d40f49414fbcc3e578fd00df5a24f89399d5b6fe68d01990cd0156ed"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9b00e2c711c503f93a5989b87d6080133f6089e3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.TestPlatform.PlatformAbstractions.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.TestPlatform.PlatformAbstractions.dll-65A30E65CEBA437A545B5043D24A7E79CB932B7B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "63991819522643c682204f141cdd179bb01b70598198c50393656fe01d3324c1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "65a30e65ceba437a545b5043d24a7e79cb932b7b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/System.Formats.Asn1.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-System.Formats.Asn1.dll-E53E3B97CA77AF23D96CDD9C9B4939B37B6CE9AC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "e93c4c797d303c37c1cb3faac4b9f0bb569f6e3254af7412979433da0138eb76"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e53e3b97ca77af23d96cdd9c9b4939b37b6ce9ac"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5F9D4822F788D4003BBFDB0475209C0A9C0BD2AD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "535464ebb941b0bf2221cbd90e4b075481d4949b5cb1ecfd8451bb9bf7275bd2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5f9d4822f788d4003bbfdb0475209c0a9c0bd2ad"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.Bcl.AsyncInterfaces.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.Bcl.AsyncInterfaces.dll-08FAB0DE001AD69B9F831BAABBF0B41E1BA80D1D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "82c3eb14261e9eda644d66abebc7a57530ea062c0b0813dc36b0681546d26e49"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "08fab0de001ad69b9f831baabbf0b41e1ba80d1d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-7EA3E3949F982D8A8A0747BFAC6E77267CFBDB46",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f721c8cb2237aea24c0c9f4496a92d149a421cf493cb0954275c8c37a49366d1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "7ea3e3949f982d8a8a0747bfac6e77267cfbdb46"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-B6DEBF7F541DE498560426D47C9D5C9B474AE718",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "707971b2b682b863a33346c30f32b702a79365ad3442758d18a90a979c8f16df"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b6debf7f541de498560426d47c9d5c9b474ae718"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-System.Security.Cryptography.Pkcs.dll-2CBF01D647EBFCB1866E1B93B719CFA70718D154",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ed7c835d9187d1701ca8da88cc0ccb9e682528a8991914097776f1db9093df8f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2cbf01d647ebfcb1866e1b93b719cfa70718d154"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-8CA9AA97B355161A47B42B6801E4BC784EBBA785",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4cc89da156817282d044f31dd743713e6526c9b770999ff3678b77c6daea9f63"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8ca9aa97b355161a47b42b6801e4bc784ebba785"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.core.pdb",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.core.pdb-14BC94625565CE715422ED2BD805B5B99A96DCB5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a12207cc8dda44522ac738d3edbb7116c3251996ff0155fa8d6bfe975fda8bce"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "14bc94625565ce715422ed2bd805b5b99a96dcb5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.TestPlatform.CoreUtilities.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.TestPlatform.CoreUtilities.dll-90111F1A387EA11F3C77A84483C98EAEDC474F5B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "43001bf63cbc4219cbe6749ceb2d7b2a67ef2459ae7f6cfdb84012fb00c89bb2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90111f1a387ea11f3c77a84483c98eaedc474f5b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/NuGet.Versioning.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-NuGet.Versioning.dll-35CDAC7198451166A10E820C5426D662B4F8930B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fc2f75a7a5f3be9b4c3dcfc21644b871bb5a41ada8615c92d778713d2a310670"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "35cdac7198451166a10e820c5426d662b4f8930b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-5A011A8400A6794A3FA035679D8F43D79EAAE501",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f6a3f1643f7871a2cd296c3b2b2698042173d2713108151adeb2bbc4da38dc24"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5a011a8400a6794a3fa035679d8f43d79eaae501"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-5A011A8400A6794A3FA035679D8F43D79EAAE501",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f6a3f1643f7871a2cd296c3b2b2698042173d2713108151adeb2bbc4da38dc24"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5a011a8400a6794a3fa035679d8f43d79eaae501"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-220A78BC1EAAB5418FC582990A45FA31F9FC868F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1a0b10879dcb410f5671d68af33d40fa57d93d8ba1674a0869549499cdac4e62"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "220a78bc1eaab5418fc582990a45fa31f9fc868f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-90755CA9421A860B9B15B7B1F5848E38D4E425FC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "540e8f8f72642555e324e297fd9223cf3362cdd3ebf681c4ed80ddb0058356a9"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "90755ca9421a860b9b15b7b1f5848e38d4e425fc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-31C038C6FE853B0667B9984ABB3489D7065E1BA5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "180a1b31a4acaa90d641d2c8a41df42f95d56b1f8ec19aea89b369f8ccbba405"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "31c038c6fe853b0667b9984abb3489d7065e1ba5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-E94D1E4EF0602A9A5077AADED0D6F231F118E67B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ede98c9705d436ce2f20f81248a4892cbd876f86af7fd198adcc9c9e46dca8b8"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e94d1e4ef0602a9a5077aaded0d6f231f118e67b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-BC5A5A607CCB000EA1B4144442CED543F46733FB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "26ea3c34c8092c62a606f959c1f41dab285be1fecef70eda50abeba2e1f2d6b6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bc5a5a607ccb000ea1b4144442ced543f46733fb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D801F341B7EE4B741FF7462397D4B6182F3E6731",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "99a679649d25e57e739029c1853a01f780f5d39973a83b0a559251362579ec94"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d801f341b7ee4b741ff7462397d4b6182f3e6731"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD4260B8D7959504C1A2953A48881331E04565C9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3112441cc8819d6da68395a08be1d5d23a99ee1a2358c466acf0128e3201c7de"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dd4260b8d7959504c1a2953a48881331e04565c9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/runtimes/win/lib/net8.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-runtimes-win-lib-net8.0-System.Security.Cryptography.Pkcs.dll-FD36BD3D08F011EFF923DA2846374455C3238A85",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "11856face4747e9973cac7c06cd170e7283c7892907090e60ca9f5bcc08f80b4"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fd36bd3d08f011eff923da2846374455c3238a85"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.collector.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.collector.dll-D9965002CD40E3E6E02D9FA88301915B4B0192E5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8064e46013825f5fb9298e80a3873def11d68d6221a3078eb4dd31cc38501a64"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d9965002cd40e3e6e02d9fa88301915b4b0192e5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-9247642E29A0C0FCD7AFFDA6BD0F5A269F242155",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "180cb8545f7ab4ecf682ba900bf88937321a7ad611778bc18d417c89a2736927"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9247642e29a0c0fcd7affda6bd0f5a269f242155"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Mono.Cecil.Mdb.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "28cb367972bdc1cd43e4006306af2fd96d37f4ed4b239ee90e1dc7237a93af7f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ff5ca316d3492b5d306e334ea92dedb178f00fed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-38196346AE4BEB08F397123FEAF388073C7958FC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "2342df11c612dd3404e8c3754fac524af8348e1d42669f6c06041576d6b01fdf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "38196346ae4beb08f397123feaf388073c7958fc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD4260B8D7959504C1A2953A48881331E04565C9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3112441cc8819d6da68395a08be1d5d23a99ee1a2358c466acf0128e3201c7de"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dd4260b8d7959504c1a2953a48881331e04565c9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/runtimes/win/lib/net9.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-runtimes-win-lib-net9.0-System.Security.Cryptography.Pkcs.dll-B3DB2FDE96CBE9DCEFFF754B3CE3CA469FE45434",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "61c18868432088276360021c6873c8d7d956b9c03f3e09cd15a2730ea9c83eee"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b3db2fde96cbe9dcefff754b3ce3ca469fe45434"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.collector.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.collector.dll-DBF96F5AD4284AC20028EBEF5A9F3C5591E630C8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c5dc98257d3241248e361a788c3211688ebeee801124028e6c6367a649d804f3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dbf96f5ad4284ac20028ebef5a9f3c5591e630c8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-6904B704B3A693D103303B18551E103CA7F2D213",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9e61f15382415327daa9193a4f7c84b5a7c4376a27bd5ad3f30bb1d061449cd8"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6904b704b3a693d103303b18551e103ca7f2d213"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Mono.Cecil.Mdb.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "28cb367972bdc1cd43e4006306af2fd96d37f4ed4b239ee90e1dc7237a93af7f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ff5ca316d3492b5d306e334ea92dedb178f00fed"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Memory.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Memory.dll-B5C259E4AAADFA4889ADB425E7B961D8740A27C6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9052f3b6f64b7b70e54fa417e46027de1320de0713881fccbcb427ecedda287a"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b5c259e4aaadfa4889adb425e7b961d8740a27c6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Threading.Tasks.Extensions.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Threading.Tasks.Extensions.dll-97A4571D795139B3FB3F738F6993FF88E21FA346",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bb1655039bad6141a4739e39793e787545380f8cb59de6c431d1c92a67bd351b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "97a4571d795139b3fb3f738f6993ff88e21fa346"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-E94D1E4EF0602A9A5077AADED0D6F231F118E67B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ede98c9705d436ce2f20f81248a4892cbd876f86af7fd198adcc9c9e46dca8b8"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e94d1e4ef0602a9a5077aaded0d6f231f118e67b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-930F8F9B76E5692BA29902DA3115F78CFF5CCB76",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4c8937d92b5150d38e8b2843138617aebd8b1493caed9590e2597e7eb0570b79"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "930f8f9b76e5692ba29902da3115f78cff5ccb76"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net8.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net8.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5BBC3F9A294D764ADB77A9ACE4157EEF375D9C0F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5efaabd36729efdc3a3b28518486bfb13578a26d703bd90e9ee5de2029afa78a"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5bbc3f9a294d764adb77a9ace4157eef375d9c0f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-2E6CABE3A5E3A84BDBE3631E1A36D3DF192914AD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a2a1eebf3059fc967a925be03d22b02c88317a29dea83e87b9499895e11b9dc4"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "2e6cabe3a5e3a84bdbe3631e1a36d3df192914ad"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/coverlet.collector.targets",
+      "SPDXID": "SPDXRef-File--build-net9.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "017c3adaf5de0e8806966136369c528c19aa938f87d9dcf979f50364d2494d90"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "efea71e1e6c02a1a833b44f9649ef9fb2eada823"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Microsoft.Extensions.DependencyModel.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Microsoft.Extensions.DependencyModel.dll-8AFA58026E47E2D4769FB1D4B1CC69C9D9A6DB7B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "49ab2abeaff455025adaacf70ead67d86a65351073ee54b107879f5ab873d8d1"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8afa58026e47e2d4769fb1d4b1cc69c9d9a6db7b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/Mono.Cecil.Rocks.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bf992f3dce364ebcc3200fa7832ef07e20b4e2dbc3a8a6213ce44e3d239db984"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fa38c450742f8f63865649117c1224fbaf88db50"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-54DAAC082F3E2F9145075AA6EEC313C3ED728D45",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f90f0d340f88b7ff104cbb17afe6563a78330042d372af7477a3b5d08ba0862c"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "54daac082f3e2f9145075aa6eec313c3ed728d45"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4A77F1D692FE450A3D07D53ECC03CC12B1CF0BB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "3301572c63ff1219c834be4030c337ccb89f7247d1578eb0b9c3d99691b88d02"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d4a77f1d692fe450a3d07d53ecc03cc12b1cf0bb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8198250B30BFB5FEBB38CC9D4758BA6C6112F19",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "698b37413d4ea46520a5696a4feb0ee4016a2998ebc0940e840878022ba5114b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b8198250b30bfb5febb38cc9d4758ba6c6112f19"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/fr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9936291F10E8CE99FD1E4F6DE90A79F3EED54CC9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "af6f7174749c1ea6677637ceb2bce51397627f660b1e74b51d82dc3bebf3aafb"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9936291f10e8ce99fd1e4f6de90a79f3eed54cc9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5BBC3F9A294D764ADB77A9ACE4157EEF375D9C0F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5efaabd36729efdc3a3b28518486bfb13578a26d703bd90e9ee5de2029afa78a"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5bbc3f9a294d764adb77a9ace4157eef375d9c0f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.collector.targets",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "017c3adaf5de0e8806966136369c528c19aa938f87d9dcf979f50364d2494d90"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "efea71e1e6c02a1a833b44f9649ef9fb2eada823"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.Extensions.DependencyModel.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.DependencyModel.dll-E38118E37E9F04898761EB484A509AF34F113198",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "938fc8ba2d8b8bd1cd179b6ed477d9f21d04e725b17726a9a9ca1209ad92df47"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e38118e37e9f04898761eb484a509af34f113198"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Mono.Cecil.Rocks.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "bf992f3dce364ebcc3200fa7832ef07e20b4e2dbc3a8a6213ce44e3d239db984"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "fa38c450742f8f63865649117c1224fbaf88db50"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-8CA9AA97B355161A47B42B6801E4BC784EBBA785",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4cc89da156817282d044f31dd743713e6526c9b770999ff3678b77c6daea9f63"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8ca9aa97b355161a47b42b6801e4bc784ebba785"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-A7037DDE58A282D6A1F6210712CC50756820843B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "359930772dc5951c87bdcc46932f6b40ba4ce2ed1d8487372c1dac44af00cca3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a7037dde58a282d6a1f6210712cc50756820843b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.core.pdb",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.core.pdb-A9184FEFF4D184D8C149F64233DAC4C07746046E",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9bf7247d82763f8b1bd370dfe1188f6245a7040595b610da60da71500e71de64"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a9184feff4d184d8c149f64233dac4c07746046e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-1511CB0A62BD4E254B454439FF359E0E8F59FC9C",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9bd32ed6e33b902a2e56319b316c2ce0da70fde2de572179193fdfa5b9915999"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1511cb0a62bd4e254b454439ff359e0e8f59fc9c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-99E0C15E5EAC3A9EFF629472C65A340057ACD2D6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4bb237aa85201f309008531eb434736d11c7d6034ca5385741a1338f01a8146e"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "99e0c15e5eac3a9eff629472c65a340057acd2d6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.TestPlatform.CoreUtilities.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.TestPlatform.CoreUtilities.dll-BF897DB5F6E8FB3C382DC8C384411AD21DF2DCE9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "b10e59bf35afb4267fd5702c617b7b0d1dc69a8d9ca32eae7207e898a255b3eb"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bf897db5f6e8fb3c382dc8c384411ad21df2dce9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.collector.pdb",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.collector.pdb-CD5D8101451A2A95ADA504B0D3A825AD579886F5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5c46627e1ea1461d8959c340108b71cb95a69b6b4ce4c2eab238bc86a970fdcd"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cd5d8101451a2a95ada504b0d3a825ad579886f5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.core.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.core.dll-1A276CB53D3FEE28319932457D42351B9BF796E8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "eeb23f752b1d9f385c2466e134031c62ee1ca4769728f6af90dafc3302231f07"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1a276cb53d3fee28319932457d42351b9bf796e8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/NuGet.Versioning.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-NuGet.Versioning.dll-505FCAD59CE2AAE645EAA728471CBD6452BF6604",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5ccab32f44a29834becbf640cfac4b119edce8496a02e94ef20e1b1d2e652b26"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "505fcad59ce2aae645eaa728471cbd6452bf6604"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.Extensions.DependencyInjection.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.DependencyInjection.dll-CDC39C4559AD5DCEEAE3EDB893FB3EFFC07990C9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7f36bd731564b26a4ff47f7659f3de1cbc6a15b2795e613fc589701a650688a7"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cdc39c4559ad5dceeae3edb893fb3effc07990c9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.Extensions.FileSystemGlobbing.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.FileSystemGlobbing.dll-3D8863AD20033C063C9572DB74039BEBB8D5D91B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7ab7bce794a6f15fa3d4808fa30bfe06287daa303fb607c8dd8b7fed1df611c5"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3d8863ad20033c063c9572db74039bebb8d5d91b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Security.Cryptography.Cng.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Security.Cryptography.Cng.dll-520FF7AC5BD61E092C4E182C974E551C7D353071",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "13536f7e231decebc056ca65ff1763a937fac16a1f1c9e72749da97d105979ff"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "520ff7ac5bd61e092c4e182c974e551c7d353071"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Mono.Cecil.Pdb.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a332332633fbcb20e8d50e49b4db7bd1557721417122cf0c5f4c42f2332391d0"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "92d5959bd6006211e7951711fec37b7deebdd69d"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/NuGet.Frameworks.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-NuGet.Frameworks.dll-0FFAF69B34EDCB0FA7D232B4C7E8A4711BAD4A0A",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "0c4a08a4f792feecb69d4dd70f1357a0899b9b545d57cb1b6cf9ce4555573701"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0ffaf69b34edcb0fa7d232b4c7e8a4711bad4a0a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Runtime.CompilerServices.Unsafe.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Runtime.CompilerServices.Unsafe.dll-1B96DB5E1494D43E24BA80D2ABB293C56B9346A8",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fd67abc4c4af10affbcd42fd68a2a7bc361b26714afe6965d4d0d139459d8297"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1b96db5e1494d43e24ba80d2abb293c56b9346a8"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Numerics.Vectors.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Numerics.Vectors.dll-4C7C784CD40696AC82CA72CF655675971D15D8A3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a87fc942c07846ca9b53119dc300a935d67f05578909987d19645f1d02764417"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4c7c784cd40696ac82ca72cf655675971d15d8a3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5F9D4822F788D4003BBFDB0475209C0A9C0BD2AD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "535464ebb941b0bf2221cbd90e4b075481d4949b5cb1ecfd8451bb9bf7275bd2"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5f9d4822f788d4003bbfdb0475209c0a9c0bd2ad"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.Bcl.AsyncInterfaces.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.Bcl.AsyncInterfaces.dll-EE4AAB11CAD3FA15A08D7730FBAB9FFAAF9BB2DA",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "71ebd816fc62255b8097a6aa813d73299928b64a3bb6cb0a667c1ce53c2b44f3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ee4aab11cad3fa15a08d7730fbab9ffaaf9bb2da"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-25C98365F5CFC3812A1D1FF1DF10902D74C34D2A",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "88c9e84ccb18308f5a5f51aec632bbd62383e67b2c24a91cbededcfeb71f3f67"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "25c98365f5cfc3812a1d1ff1df10902d74c34d2a"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.VisualStudio.TestPlatform.ObjectModel.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-CADEB90BE4DE2975CBD3DDF80E59DA1F4B8FD93F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "45be620afeb857b854457bbfa5639b406d887d07aa958270a5e3b84d595ddc02"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "cadeb90be4de2975cbd3ddf80e59da1f4b8fd93f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Collections.Immutable.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Collections.Immutable.dll-B54F14C9883132977D6E280F0A90B5773AEBA2A0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "08b4fe148bbb6998b8be8cf7db85d2c1265b4e5be302515aa7cdd7085e90d4ff"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b54f14c9883132977d6e280f0a90b5773aeba2a0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Text.Encodings.Web.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Text.Encodings.Web.dll-1AC78AD4B7A2799F5E63CB705815B2A79B738E93",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "5ad1f348223f281c34b9b857445a1c3412a430026ef049aeac641c53a92408be"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "1ac78ad4b7a2799f5e63cb705815b2a79b738e93"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/pl/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-DC948279C11B5A33A902AACE78871F6FB4864AD5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4488bc3402f56c67d72aea8260e65592b67acafa291e932e785a4073b4475c60"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dc948279c11b5a33a902aace78871f6fb4864ad5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/cs/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD1343B7EA234717181743C871A924B4C031DA50",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "35e66eca1565fec6d84d11114ce177fff38754f0b1a21dcf1a4b2aa60d45cdc0"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "dd1343b7ea234717181743c871a924b4c031da50"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/de/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-E19603025E808CDFB32B7FA45ABEF4BBFE1A65C9",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "69090f8606f9d647b3fa52e2d099ac96473f9727afbface0efe939c231802466"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e19603025e808cdfb32b7fa45abef4bbfe1a65c9"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/de/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9E943AC7DC889AEAC594BEE3AF69530AF5D05156",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "14811522539567d6d94206ef804b9a7921514873ae0e52faddfbd76516fd3b30"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9e943ac7dc889aeac594bee3af69530af5d05156"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C01179705849354FF0F6966BFC8C27D625C0190",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "ccd969748999dfae1789076240db09b173d62edae0946b35eeafd04520397940"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9c01179705849354ff0f6966bfc8c27d625c0190"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/es/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-A03FD981B46E3DE6BCF67FD7A5349F2810838242",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7292a1101d899d50b7685adc35090302c0e0a7b695f0cfd594217a8dfeef0636"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "a03fd981b46e3de6bcf67fd7a5349f2810838242"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-3D0B6817873AD16A4AB5078596B00280F03E1FB6",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9e92139627450b08a169c1ce686e4c89806e8a4525cf4982ed53ab4292eb6f74"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3d0b6817873ad16a4ab5078596b00280f03e1fb6"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/it/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-6459D6FE70F5676F5292E3960E9A4FB69A0D3B14",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "10b2550bb58b9f5c88b6f57776d26107864db7b20baf244984e086cc723e3354"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "6459d6fe70f5676f5292e3960e9a4fb69a0d3b14"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-E86A1DE11E50BE187934BA6A2C67613319947245",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "cf22985b20dcdfd99223d4d4a84a9c69f9c56b2e9c17dbd4791be1cf2237e21b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e86a1de11e50be187934ba6a2c67613319947245"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.collector.deps.json",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.collector.deps.json-8EEDE7AE8A7119BC3CFC6C80DC377BB2F8C47ABD",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "526e2a9842ec98d481e7415a57bcfbdfd19264ebf40a102ce39161e0b60d8972"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "8eede7ae8a7119bc3cfc6c80dc377bb2f8c47abd"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/zh-Hans/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4F5FB5C347AC6EA71A642AD20D64208A68736A5",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1d318cd5d4cdf3c63ceb63b5611e9ecccfacf119e07628f0915b9ce4bd51ea98"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "d4f5fb5c347ac6ea71a642ad20d64208a68736a5"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/ja/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-113002CB1CA1148A34FFFE8A507C8E66FF9A5709",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "01621a604c2804005bf81107e4de068b272d9cccecf425c9f5910198f2ca935e"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "113002cb1ca1148a34fffe8a507c8e66ff9a5709"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.Bcl.Cryptography.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.Bcl.Cryptography.dll-17767D65526028D6EDA6BA429FCBBB23F1212F60",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "63145da3acb2de830fbe133e57a2b4a26bfcc98e4383c2390d41a7e6c85be94b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "17767d65526028d6eda6ba429fcbbb23f1212f60"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/ja/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-934B9659BF0C9218E8CA1F05F051389036BF10D4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "611b4bb158649101e81d2fea03cb2ba453b304f9f3c5b81ff3b6dd76bfc3d91c"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "934b9659bf0c9218e8ca1f05f051389036bf10d4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Mono.Cecil.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "831dca77470d85cb6ffbea3072daa7a3df5b7c9fcfd9c3f43674a9be99d4bfcf"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9693faf12cb4c25062bf3197ab01b1c69be019cc"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Formats.Asn1.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Formats.Asn1.dll-343436C7FBC3C2C176A485466C149032B790474F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "81060bd17b094a816c00a2ea333a3c76045e8cbc7db14b17de71cca7fe13c362"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "343436c7fbc3c2c176a485466c149032b790474f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Text.Json.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Text.Json.dll-F54104C2E761FD1709145192E31CE000DA34F1C4",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f80c939be592939ca3bbbc9ddf61bb137ce201ec38d70005915cb70acf2d4cc3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "f54104c2e761fd1709145192e31ce000da34f1c4"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/net9.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-net9.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-103F768F9F5B8210F9248539E664D788832F9008",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f0095585da9fb47b90d08ee103713a87bbdccb4c5057f76c45a6710d75a38913"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "103f768f9f5b8210f9248539e664d788832f9008"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/coverlet.core.xml",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7eab3d93d40f49414fbcc3e578fd00df5a24f89399d5b6fe68d01990cd0156ed"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9b00e2c711c503f93a5989b87d6080133f6089e3"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/Microsoft.TestPlatform.PlatformAbstractions.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-Microsoft.TestPlatform.PlatformAbstractions.dll-98713D92A4D14A63D9B841BABD953F819B3017A0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "84e6356b11f0d9a16568ad77e5796f4adcfa94c63fa22dd260503317e472a4ad"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "98713d92a4d14a63d9b841babd953f819b3017a0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Buffers.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Buffers.dll-FF2D8B2A8B622D39EB8D963651A45F6DA1FED863",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "aa4d023d710b7dab42ccce349491a4f5e2cee51ee858fac5e4856a72f174d433"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "ff2d8b2a8b622d39eb8d963651a45f6da1fed863"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/ko/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-463A9552E5EF72DEFF6DFEEDF6C8DE39CD55186B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "1cc5344aab6bc5c2cb42481c0a520716309fe1717c40b8efc6e9dbe7c7ee5eb6"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "463a9552e5ef72deff6dfeedf6c8de39cd55186b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Security.Cryptography.Pkcs.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Security.Cryptography.Pkcs.dll-0E8C53BCE43B7C8254BBB9E28EF19BD61946E599",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "7c4a9cd70f47a41e4cc3590c7fc570e9aa9362d5bc6c879aebc782cee138190d"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0e8c53bce43b7c8254bbb9e28ef19bd61946e599"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/fr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-4B3B75F120530B1029386DC4A90DD35D285FD093",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d884ce214643731068a9c6c67197056d07263aabe7eaa6c38dfcc836f8665b17"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4b3b75f120530b1029386dc4a90dd35d285fd093"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/ru/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C364990824BA740A6390AE66B424AF6823E9FBB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a3baf0ee334458369c097141cc693a1486fe523eab726ac0f648a02965083469"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "9c364990824ba740a6390ae66b424af6823e9fbb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/pt-BR/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-E3A5A2A921F2F131F5E452A3F728A2E109DA1938",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "464082c509895556b1af033b1ce97d876f4e28a9c14e2aa1b139043dbb48dfd5"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "e3a5a2a921f2f131f5e452a3f728a2e109da1938"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/ru/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-3C7DA7D9D308C12798DC258B4915AD6DE1941039",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c96ac256ebe38b3dc3bd31e82322c9ccb786ba069b35de48373e0be50abc9532"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "3c7da7d9d308c12798dc258b4915ad6de1941039"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./package/services/metadata/core-properties/nuget.psmdcp",
+      "SPDXID": "SPDXRef-File--package-services-metadata-core-properties-nuget.psmdcp-0E9DFB9DA0E0160A3185F22B928ADDFEB3686872",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "889415e70967101ca946703aff1f7b0b52caa8a766b697dcf3d49fa329b0840d"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "0e9dfb9da0e0160a3185f22b928addfeb3686872"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/es/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-194186D9D921B55A341F4DF18C3C7352351BF3BA",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "d0fd61a21397daae653e8b1fb3b218c3e3a1560bcefe9dfe002130e73ef12483"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "194186d9d921b55a341f4df18c3c7352351bf3ba"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/tr/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-C100ED1393CEE7056997FC215D6041B5CE591813",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4d512b78a479bf592e5e0af18a8b0b54dc81dfa38d265d57f7d717fd20be25cc"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c100ed1393cee7056997fc215d6041b5ce591813"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/pl/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-95F7F00FA297F532B8F04E4361CC86AF6C47B37F",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "4bf08644a077bca83f1ab12e7c9241786470ec3e6ef338a3abec7cc3c0b74be3"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "95f7f00fa297f532b8f04e4361cc86af6c47b37f"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/zh-Hant/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-798CE14E38ABB89C46134D9CBDFAA80EA737DFDF",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "dd28552c7e5cb2d403b5f7ec690852dc5da537ed3d830830dfd2d7e92ef3a95b"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "798ce14e38abb89c46134d9cbdfaa80ea737dfdf"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/ko/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8705FD217555A3EC9E7FC40CB334DE733D3868B",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "9dabcc579a74bb34d817f3fcd122eda044425a12727fc14a7b20eb343f651b31"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "b8705fd217555a3ec9e7fc40cb334de733d3868b"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/System.Reflection.Metadata.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-System.Reflection.Metadata.dll-5F3711940A99BCA33B7FD30B98DA6CE074843D19",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "566baf2eda0ee33f3bfc68304201384e69767a9736ef621d91400620b56ae39f"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5f3711940a99bca33b7fd30b98da6ce074843d19"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/zh-Hans/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-4346073889ECDB73BD74B352FBA54BA22710EC8C",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "8724bc9446de22c8a897b9ee8ad4e209c02f04cf277b78450da1fa7c99b25161"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4346073889ecdb73bd74b352fba54ba22710ec8c"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/tr/Microsoft.TestPlatform.CoreUtilities.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-52F11980B84B8519B5F14F54006864EA047B67E2",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "a3efd23eaa2bcf83fe0695b3460c902ad260cd8d04bdcd7ebcbc0fada2adfe80"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "52f11980b84b8519b5f14f54006864ea047b67e2"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./_rels/.rels",
+      "SPDXID": "SPDXRef-File---rels-.rels-BFA52CE378A754A32DEE359B140EF1C22D69BBDB",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "c669eed6947d4a16379ba86e912dd82db40086cf43ad45594357cbd082b32109"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "bfa52ce378a754a32dee359b140ef1c22d69bbdb"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/cs/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-4613DA31F9AF207AE4EDADCB2DEC0EE1EB0E3D44",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "6f81ff9e2c7e292d24d919d78bc5771f56db23ce04afa221b8c120439579d42a"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "4613da31f9af207ae4edadcb2dec0ee1eb0e3d44"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/it/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5CA6C2A1636CCFA6C5E9F29B01195510A4F25014",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "f6c1d57065c62e4b65559af92703612aaee99c029b56386328d0a406b6e2a631"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "5ca6c2a1636ccfa6c5e9f29b01195510a4f25014"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/pt-BR/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-328C3773BF434CFA92165169FEA2DEEFD06D235E",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "373d097910eca305d48ea5546a8db7fdc62d4fc16c05da341c6850a68bde71a0"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "328c3773bf434cfa92165169fea2deefd06d235e"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    },
+    {
+      "fileName": "./build/netstandard2.0/zh-Hant/Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll",
+      "SPDXID": "SPDXRef-File--build-netstandard2.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-C893B32AB31588284AB926D9F70640A2888D53D0",
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "fb4d90479b747ced043f7f9b3c3ec48fcb5a6c62dfeab94cf436bf81c30393d9"
+        },
+        {
+          "algorithm": "SHA1",
+          "checksumValue": "c893b32ab31588284ab926d9f70640a2888d53d0"
+        }
+      ],
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoInFiles": [
+        "NOASSERTION"
+      ],
+      "copyrightText": "NOASSERTION"
+    }
+  ],
+  "packages": [
+    {
+      "name": "coverlet.collector",
+      "SPDXID": "SPDXRef-RootPackage",
+      "downloadLocation": "NOASSERTION",
+      "packageVerificationCode": {
+        "packageVerificationCodeValue": "1e8445daf863155d57e8007317ebe515a638bcb7"
+      },
+      "filesAnalyzed": true,
+      "licenseConcluded": "NOASSERTION",
+      "licenseInfoFromFiles": [
+        "NOASSERTION"
+      ],
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "versionInfo": "1.0.0",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:swid/tonerdo/spdx.org/coverlet.collector@1.0.0?tag_id=99a1e556-6986-418b-9fa8-8254c4fa9139"
+        }
+      ],
+      "supplier": "Organization: tonerdo",
+      "hasFiles": [
+        "SPDXRef-File--build-netstandard2.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5CA6C2A1636CCFA6C5E9F29B01195510A4F25014",
+        "SPDXRef-File--build-netstandard2.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-4346073889ECDB73BD74B352FBA54BA22710EC8C",
+        "SPDXRef-File--build-netstandard2.0-System.Reflection.Metadata.dll-5F3711940A99BCA33B7FD30B98DA6CE074843D19",
+        "SPDXRef-File--build-netstandard2.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8705FD217555A3EC9E7FC40CB334DE733D3868B",
+        "SPDXRef-File--build-netstandard2.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-95F7F00FA297F532B8F04E4361CC86AF6C47B37F",
+        "SPDXRef-File--build-netstandard2.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-C893B32AB31588284AB926D9F70640A2888D53D0",
+        "SPDXRef-File--build-netstandard2.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-328C3773BF434CFA92165169FEA2DEEFD06D235E",
+        "SPDXRef-File--build-netstandard2.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-4613DA31F9AF207AE4EDADCB2DEC0EE1EB0E3D44",
+        "SPDXRef-File---rels-.rels-BFA52CE378A754A32DEE359B140EF1C22D69BBDB",
+        "SPDXRef-File--build-netstandard2.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-52F11980B84B8519B5F14F54006864EA047B67E2",
+        "SPDXRef-File--build-netstandard2.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-798CE14E38ABB89C46134D9CBDFAA80EA737DFDF",
+        "SPDXRef-File--build-netstandard2.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-C100ED1393CEE7056997FC215D6041B5CE591813",
+        "SPDXRef-File--build-netstandard2.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-194186D9D921B55A341F4DF18C3C7352351BF3BA",
+        "SPDXRef-File--package-services-metadata-core-properties-nuget.psmdcp-0E9DFB9DA0E0160A3185F22B928ADDFEB3686872",
+        "SPDXRef-File--build-netstandard2.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-3C7DA7D9D308C12798DC258B4915AD6DE1941039",
+        "SPDXRef-File--build-netstandard2.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-934B9659BF0C9218E8CA1F05F051389036BF10D4",
+        "SPDXRef-File--build-net8.0-System.Security.Cryptography.Pkcs.dll-0DDAB82BBA41EBE87783734A94FFABA45EE9B652",
+        "SPDXRef-File--build-net8.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+        "SPDXRef-File--build-net8.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-A9B41036CB118B7245AE8E1BD9E83E0E518742A9",
+        "SPDXRef-File--build-net8.0-coverlet.collector.dll-49CFB2F68B6ECA7F0873F1A4E4ECB62ED9FB123C",
+        "SPDXRef-File--build-net10.0-runtimes-win-lib-net10.0-System.Security.Cryptography.Pkcs.dll-55B135527C4013F2EF49EBD5504CC37F4DA7AEB9",
+        "SPDXRef-File--build-net8.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-B6DEBF7F541DE498560426D47C9D5C9B474AE718",
+        "SPDXRef-File--build-net10.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-BC5A5A607CCB000EA1B4144442CED543F46733FB",
+        "SPDXRef-File--build-net8.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-99E0C15E5EAC3A9EFF629472C65A340057ACD2D6",
+        "SPDXRef-File--build-net10.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-930F8F9B76E5692BA29902DA3115F78CFF5CCB76",
+        "SPDXRef-File--build-net10.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-31C038C6FE853B0667B9984ABB3489D7065E1BA5",
+        "SPDXRef-File--build-net10.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-7EA3E3949F982D8A8A0747BFAC6E77267CFBDB46",
+        "SPDXRef-File--build-net10.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-B6DEBF7F541DE498560426D47C9D5C9B474AE718",
+        "SPDXRef-File--build-net10.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+        "SPDXRef-File--VSTestIntegration.md-A57E9E65B8F1E276C9F4B45BBE3E004246609ED8",
+        "SPDXRef-File--build-netstandard2.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-E3A5A2A921F2F131F5E452A3F728A2E109DA1938",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.TestPlatform.PlatformAbstractions.dll-98713D92A4D14A63D9B841BABD953F819B3017A0",
+        "SPDXRef-File--build-netstandard2.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+        "SPDXRef-File--build-net9.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-103F768F9F5B8210F9248539E664D788832F9008",
+        "SPDXRef-File--build-netstandard2.0-System.Text.Json.dll-F54104C2E761FD1709145192E31CE000DA34F1C4",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.Bcl.Cryptography.dll-17767D65526028D6EDA6BA429FCBBB23F1212F60",
+        "SPDXRef-File--build-netstandard2.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-113002CB1CA1148A34FFFE8A507C8E66FF9A5709",
+        "SPDXRef-File--build-net9.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C01179705849354FF0F6966BFC8C27D625C0190",
+        "SPDXRef-File--build-netstandard2.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9E943AC7DC889AEAC594BEE3AF69530AF5D05156",
+        "SPDXRef-File--build-netstandard2.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-E19603025E808CDFB32B7FA45ABEF4BBFE1A65C9",
+        "SPDXRef-File--build-netstandard2.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD1343B7EA234717181743C871A924B4C031DA50",
+        "SPDXRef-File--build-net8.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-31C038C6FE853B0667B9984ABB3489D7065E1BA5",
+        "SPDXRef-File--build-net8.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-38196346AE4BEB08F397123FEAF388073C7958FC",
+        "SPDXRef-File--build-net8.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-7EA3E3949F982D8A8A0747BFAC6E77267CFBDB46",
+        "SPDXRef-File--build-net8.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+        "SPDXRef-File--build-net8.0-Microsoft.Bcl.Cryptography.dll-2ECA9DE23B80B5D8654D2F548BD9B6E0F9FD59EE",
+        "SPDXRef-File--build-net8.0-coverlet.collector.deps.json-89B6F65916F9F38B83C7357F468EE28C6F0017D9",
+        "SPDXRef-File--build-net10.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-E86A1DE11E50BE187934BA6A2C67613319947245",
+        "SPDXRef-File--build-net10.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C01179705849354FF0F6966BFC8C27D625C0190",
+        "SPDXRef-File--build-net10.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-99E0C15E5EAC3A9EFF629472C65A340057ACD2D6",
+        "SPDXRef-File--build-net10.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+        "SPDXRef-File--build-net10.0-Microsoft.Extensions.DependencyInjection.dll-B653FE05206C6D7F8FFFA3AFE09E93A499F90EA4",
+        "SPDXRef-File--build-net10.0-coverlet.collector.dll-D9017BD7DAA1C3768F609D6ADAC64155BC964163",
+        "SPDXRef-File--build-net10.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD4260B8D7959504C1A2953A48881331E04565C9",
+        "SPDXRef-File--build-net8.0-Microsoft.Bcl.AsyncInterfaces.dll-08FAB0DE001AD69B9F831BAABBF0B41E1BA80D1D",
+        "SPDXRef-File--build-net10.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5F9D4822F788D4003BBFDB0475209C0A9C0BD2AD",
+        "SPDXRef-File--build-net10.0-coverlet.collector.pdb-8CB2C99D3C0250EA098EF587D9F0DD4C2B01998B",
+        "SPDXRef-File--build-netstandard2.0-coverlet.core.dll-1A276CB53D3FEE28319932457D42351B9BF796E8",
+        "SPDXRef-File--build-netstandard2.0-coverlet.collector.pdb-CD5D8101451A2A95ADA504B0D3A825AD579886F5",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.TestPlatform.CoreUtilities.dll-BF897DB5F6E8FB3C382DC8C384411AD21DF2DCE9",
+        "SPDXRef-File--build-net9.0-de-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-99E0C15E5EAC3A9EFF629472C65A340057ACD2D6",
+        "SPDXRef-File--build-net9.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-1511CB0A62BD4E254B454439FF359E0E8F59FC9C",
+        "SPDXRef-File--build-netstandard2.0-coverlet.core.pdb-A9184FEFF4D184D8C149F64233DAC4C07746046E",
+        "SPDXRef-File--build-netstandard2.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+        "SPDXRef-File--build-netstandard2.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+        "SPDXRef-File--build-net9.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-2E6CABE3A5E3A84BDBE3631E1A36D3DF192914AD",
+        "SPDXRef-File--build-net9.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-E94D1E4EF0602A9A5077AADED0D6F231F118E67B",
+        "SPDXRef-File--build-net9.0-cs-Microsoft.TestPlatform.CoreUtilities.resources.dll-7EA3E3949F982D8A8A0747BFAC6E77267CFBDB46",
+        "SPDXRef-File--build-net9.0-System.Formats.Asn1.dll-E53E3B97CA77AF23D96CDD9C9B4939B37B6CE9AC",
+        "SPDXRef-File--build-net9.0-Microsoft.TestPlatform.PlatformAbstractions.dll-65A30E65CEBA437A545B5043D24A7E79CB932B7B",
+        "SPDXRef-File--build-net9.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+        "SPDXRef-File--build-net8.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-103F768F9F5B8210F9248539E664D788832F9008",
+        "SPDXRef-File--build-net8.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+        "SPDXRef-File--build-net8.0-Microsoft.Extensions.DependencyInjection.dll-9D1606C9D6A3600FF76BDFCFDF31FE1AA7CB7BA6",
+        "SPDXRef-File--build-net10.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-54DAAC082F3E2F9145075AA6EEC313C3ED728D45",
+        "SPDXRef-File--build-net10.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D801F341B7EE4B741FF7462397D4B6182F3E6731",
+        "SPDXRef-File--build-net10.0-NuGet.Frameworks.dll-7A2C8FC87B859214271AF8363401918ADA401D5B",
+        "SPDXRef-File--build-net10.0-Microsoft.Extensions.FileSystemGlobbing.dll-C656C76BBB626629ED12378B45B2A13B5F7DB4E6",
+        "SPDXRef-File--build-net10.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+        "SPDXRef-File--build-netstandard2.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C364990824BA740A6390AE66B424AF6823E9FBB",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-CADEB90BE4DE2975CBD3DDF80E59DA1F4B8FD93F",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.Bcl.AsyncInterfaces.dll-EE4AAB11CAD3FA15A08D7730FBAB9FFAAF9BB2DA",
+        "SPDXRef-File--build-net9.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5F9D4822F788D4003BBFDB0475209C0A9C0BD2AD",
+        "SPDXRef-File--build-netstandard2.0-System.Numerics.Vectors.dll-4C7C784CD40696AC82CA72CF655675971D15D8A3",
+        "SPDXRef-File--build-net9.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-A7037DDE58A282D6A1F6210712CC50756820843B",
+        "SPDXRef-File--build-net9.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-8CA9AA97B355161A47B42B6801E4BC784EBBA785",
+        "SPDXRef-File--build-netstandard2.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9936291F10E8CE99FD1E4F6DE90A79F3EED54CC9",
+        "SPDXRef-File--build-net9.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8198250B30BFB5FEBB38CC9D4758BA6C6112F19",
+        "SPDXRef-File--build-net9.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-54DAAC082F3E2F9145075AA6EEC313C3ED728D45",
+        "SPDXRef-File--build-net9.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+        "SPDXRef-File--build-net9.0-Microsoft.Extensions.DependencyModel.dll-8AFA58026E47E2D4769FB1D4B1CC69C9D9A6DB7B",
+        "SPDXRef-File--build-net9.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+        "SPDXRef-File--build-net9.0-runtimes-win-lib-net9.0-System.Security.Cryptography.Pkcs.dll-B3DB2FDE96CBE9DCEFFF754B3CE3CA469FE45434",
+        "SPDXRef-File--build-net9.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD4260B8D7959504C1A2953A48881331E04565C9",
+        "SPDXRef-File--build-net9.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-38196346AE4BEB08F397123FEAF388073C7958FC",
+        "SPDXRef-File--build-net9.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+        "SPDXRef-File--build-net9.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-9247642E29A0C0FCD7AFFDA6BD0F5A269F242155",
+        "SPDXRef-File--build-net9.0-coverlet.collector.dll-D9965002CD40E3E6E02D9FA88301915B4B0192E5",
+        "SPDXRef-File--build-net8.0-runtimes-win-lib-net8.0-System.Security.Cryptography.Pkcs.dll-FD36BD3D08F011EFF923DA2846374455C3238A85",
+        "SPDXRef-File--build-net8.0-ko-Microsoft.TestPlatform.CoreUtilities.resources.dll-DD4260B8D7959504C1A2953A48881331E04565C9",
+        "SPDXRef-File--build-net9.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D801F341B7EE4B741FF7462397D4B6182F3E6731",
+        "SPDXRef-File--build-net9.0-NuGet.Versioning.dll-35CDAC7198451166A10E820C5426D662B4F8930B",
+        "SPDXRef-File--build-net9.0-Microsoft.TestPlatform.CoreUtilities.dll-90111F1A387EA11F3C77A84483C98EAEDC474F5B",
+        "SPDXRef-File--build-net9.0-coverlet.core.pdb-14BC94625565CE715422ED2BD805B5B99A96DCB5",
+        "SPDXRef-File--build-net8.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-8CA9AA97B355161A47B42B6801E4BC784EBBA785",
+        "SPDXRef-File--build-net9.0-System.Security.Cryptography.Pkcs.dll-2CBF01D647EBFCB1866E1B93B719CFA70718D154",
+        "SPDXRef-File--build-net9.0-Microsoft.VisualStudio.TestPlatform.ObjectModel.dll-B6DEBF7F541DE498560426D47C9D5C9B474AE718",
+        "SPDXRef-File--build-net9.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+        "SPDXRef-File--build-net9.0-Microsoft.Extensions.DependencyInjection.dll-A37390D835C747610051B37B4380D1C066F190D1",
+        "SPDXRef-File--build-net9.0-coverlet.collector.pdb-7FD7C91B4F6402E02C2F2766026DD649D1AC90E8",
+        "SPDXRef-File--build-net8.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-1511CB0A62BD4E254B454439FF359E0E8F59FC9C",
+        "SPDXRef-File--build-net8.0-NuGet.Frameworks.dll-7A2C8FC87B859214271AF8363401918ADA401D5B",
+        "SPDXRef-File--build-net8.0-Microsoft.Extensions.FileSystemGlobbing.dll-3507DA0BC45F08C788C30D48B6415659DABBB485",
+        "SPDXRef-File--build-net8.0-coverlet.core.dll-669D765B8BAAC8FB137582DBB8C765B8EC03040D",
+        "SPDXRef-File--build-net10.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-A7037DDE58A282D6A1F6210712CC50756820843B",
+        "SPDXRef-File--build-net9.0-NuGet.Frameworks.dll-7A2C8FC87B859214271AF8363401918ADA401D5B",
+        "SPDXRef-File--build-net9.0-Microsoft.Extensions.FileSystemGlobbing.dll-7CAB84C5B7F6AEEC2F624ED691A2BE881A3BB8EE",
+        "SPDXRef-File--build-net9.0-coverlet.core.dll-2B900B0FC4C2DA5BB6804E7F120720E26B0075B9",
+        "SPDXRef-File--build-net8.0-zh-Hans-Microsoft.TestPlatform.CoreUtilities.resources.dll-A7037DDE58A282D6A1F6210712CC50756820843B",
+        "SPDXRef-File--build-net8.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-930F8F9B76E5692BA29902DA3115F78CFF5CCB76",
+        "SPDXRef-File--build-net9.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+        "SPDXRef-File--build-net9.0-Microsoft.Bcl.Cryptography.dll-ACBDABDD758BCD9525C8332B5A92546C91ED55E7",
+        "SPDXRef-File--build-net9.0-coverlet.collector.deps.json-C4CE46B1380799AB0E55D2731F017AE919F948EB",
+        "SPDXRef-File--build-net8.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-E86A1DE11E50BE187934BA6A2C67613319947245",
+        "SPDXRef-File--build-net8.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8198250B30BFB5FEBB38CC9D4758BA6C6112F19",
+        "SPDXRef-File--build-net8.0-System.Formats.Asn1.dll-48959EC5040E0A3E9CE2987A2A0E76AEB722168A",
+        "SPDXRef-File--build-net8.0-ja-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-9C01179705849354FF0F6966BFC8C27D625C0190",
+        "SPDXRef-File--build-net8.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-25C98365F5CFC3812A1D1FF1DF10902D74C34D2A",
+        "SPDXRef-File--build-net8.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D801F341B7EE4B741FF7462397D4B6182F3E6731",
+        "SPDXRef-File--build-net8.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4A77F1D692FE450A3D07D53ECC03CC12B1CF0BB",
+        "SPDXRef-File--build-net10.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-25C98365F5CFC3812A1D1FF1DF10902D74C34D2A",
+        "SPDXRef-File--build-net10.0-ru-Microsoft.TestPlatform.CoreUtilities.resources.dll-B8198250B30BFB5FEBB38CC9D4758BA6C6112F19",
+        "SPDXRef-File--build-net10.0-ja-Microsoft.TestPlatform.CoreUtilities.resources.dll-38196346AE4BEB08F397123FEAF388073C7958FC",
+        "SPDXRef-File--build-net10.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-220A78BC1EAAB5418FC582990A45FA31F9FC868F",
+        "SPDXRef-File--build-net10.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+        "SPDXRef-File--build-net10.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-A2587905EA2A0B000765137D4AAE1EF67BD131F8",
+        "SPDXRef-File--build-net10.0-coverlet.collector.deps.json-EFF70A925F1B15F670E9AEDC65429BC79943D42B",
+        "SPDXRef-File--build-netstandard2.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-4B3B75F120530B1029386DC4A90DD35D285FD093",
+        "SPDXRef-File--build-netstandard2.0-System.Security.Cryptography.Pkcs.dll-0E8C53BCE43B7C8254BBB9E28EF19BD61946E599",
+        "SPDXRef-File--build-netstandard2.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-463A9552E5EF72DEFF6DFEEDF6C8DE39CD55186B",
+        "SPDXRef-File--build-netstandard2.0-System.Buffers.dll-FF2D8B2A8B622D39EB8D963651A45F6DA1FED863",
+        "SPDXRef-File--build-netstandard2.0-System.Formats.Asn1.dll-343436C7FBC3C2C176A485466C149032B790474F",
+        "SPDXRef-File--build-netstandard2.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+        "SPDXRef-File--build-netstandard2.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4F5FB5C347AC6EA71A642AD20D64208A68736A5",
+        "SPDXRef-File--build-netstandard2.0-coverlet.collector.deps.json-8EEDE7AE8A7119BC3CFC6C80DC377BB2F8C47ABD",
+        "SPDXRef-File--build-net9.0-ru-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-E86A1DE11E50BE187934BA6A2C67613319947245",
+        "SPDXRef-File--build-netstandard2.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-6459D6FE70F5676F5292E3960E9A4FB69A0D3B14",
+        "SPDXRef-File--build-net9.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-3D0B6817873AD16A4AB5078596B00280F03E1FB6",
+        "SPDXRef-File--build-netstandard2.0-es-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-A03FD981B46E3DE6BCF67FD7A5349F2810838242",
+        "SPDXRef-File--build-netstandard2.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-DC948279C11B5A33A902AACE78871F6FB4864AD5",
+        "SPDXRef-File--build-netstandard2.0-System.Text.Encodings.Web.dll-1AC78AD4B7A2799F5E63CB705815B2A79B738E93",
+        "SPDXRef-File--build-netstandard2.0-System.Collections.Immutable.dll-B54F14C9883132977D6E280F0A90B5773AEBA2A0",
+        "SPDXRef-File--build-net9.0-it-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-25C98365F5CFC3812A1D1FF1DF10902D74C34D2A",
+        "SPDXRef-File--build-netstandard2.0-System.Runtime.CompilerServices.Unsafe.dll-1B96DB5E1494D43E24BA80D2ABB293C56B9346A8",
+        "SPDXRef-File--build-netstandard2.0-NuGet.Frameworks.dll-0FFAF69B34EDCB0FA7D232B4C7E8A4711BAD4A0A",
+        "SPDXRef-File--build-netstandard2.0-Mono.Cecil.Pdb.dll-92D5959BD6006211E7951711FEC37B7DEEBDD69D",
+        "SPDXRef-File--build-netstandard2.0-System.Security.Cryptography.Cng.dll-520FF7AC5BD61E092C4E182C974E551C7D353071",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.FileSystemGlobbing.dll-3D8863AD20033C063C9572DB74039BEBB8D5D91B",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.DependencyInjection.dll-CDC39C4559AD5DCEEAE3EDB893FB3EFFC07990C9",
+        "SPDXRef-File--build-netstandard2.0-NuGet.Versioning.dll-505FCAD59CE2AAE645EAA728471CBD6452BF6604",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.DependencyModel.dll-E38118E37E9F04898761EB484A509AF34F113198",
+        "SPDXRef-File--build-net9.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5BBC3F9A294D764ADB77A9ACE4157EEF375D9C0F",
+        "SPDXRef-File--build-net9.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4A77F1D692FE450A3D07D53ECC03CC12B1CF0BB",
+        "SPDXRef-File--build-net8.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5BBC3F9A294D764ADB77A9ACE4157EEF375D9C0F",
+        "SPDXRef-File--build-net9.0-pt-BR-Microsoft.TestPlatform.CoreUtilities.resources.dll-930F8F9B76E5692BA29902DA3115F78CFF5CCB76",
+        "SPDXRef-File--build-netstandard2.0-System.Threading.Tasks.Extensions.dll-97A4571D795139B3FB3F738F6993FF88E21FA346",
+        "SPDXRef-File--build-netstandard2.0-System.Memory.dll-B5C259E4AAADFA4889ADB425E7B961D8740A27C6",
+        "SPDXRef-File--build-netstandard2.0-Mono.Cecil.Mdb.dll-FF5CA316D3492B5D306E334EA92DEDB178F00FED",
+        "SPDXRef-File--build-netstandard2.0-Microsoft.Extensions.DependencyInjection.Abstractions.dll-6904B704B3A693D103303B18551E103CA7F2D213",
+        "SPDXRef-File--build-netstandard2.0-coverlet.collector.dll-DBF96F5AD4284AC20028EBEF5A9F3C5591E630C8",
+        "SPDXRef-File--build-net9.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-BC5A5A607CCB000EA1B4144442CED543F46733FB",
+        "SPDXRef-File--build-net8.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-E94D1E4EF0602A9A5077AADED0D6F231F118E67B",
+        "SPDXRef-File--build-net9.0-it-Microsoft.TestPlatform.CoreUtilities.resources.dll-31C038C6FE853B0667B9984ABB3489D7065E1BA5",
+        "SPDXRef-File--build-net9.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-90755CA9421A860B9B15B7B1F5848E38D4E425FC",
+        "SPDXRef-File--build-net9.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-220A78BC1EAAB5418FC582990A45FA31F9FC868F",
+        "SPDXRef-File--build-net8.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-5A011A8400A6794A3FA035679D8F43D79EAAE501",
+        "SPDXRef-File--build-net9.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-5A011A8400A6794A3FA035679D8F43D79EAAE501",
+        "SPDXRef-File--build-net9.0-Microsoft.Bcl.AsyncInterfaces.dll-08FAB0DE001AD69B9F831BAABBF0B41E1BA80D1D",
+        "SPDXRef-File--build-net8.0-zh-Hant-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5F9D4822F788D4003BBFDB0475209C0A9C0BD2AD",
+        "SPDXRef-File--build-net8.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-90755CA9421A860B9B15B7B1F5848E38D4E425FC",
+        "SPDXRef-File--build-net8.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-3D0B6817873AD16A4AB5078596B00280F03E1FB6",
+        "SPDXRef-File--build-net8.0-ko-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-54DAAC082F3E2F9145075AA6EEC313C3ED728D45",
+        "SPDXRef-File--build-net10.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-2E6CABE3A5E3A84BDBE3631E1A36D3DF192914AD",
+        "SPDXRef-File--build-net8.0-Microsoft.TestPlatform.PlatformAbstractions.dll-65A30E65CEBA437A545B5043D24A7E79CB932B7B",
+        "SPDXRef-File--build-net8.0-coverlet.core.xml-9B00E2C711C503F93A5989B87D6080133F6089E3",
+        "SPDXRef-File--build-net10.0-zh-Hant-Microsoft.TestPlatform.CoreUtilities.resources.dll-103F768F9F5B8210F9248539E664D788832F9008",
+        "SPDXRef-File--build-net8.0-pl-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-2E6CABE3A5E3A84BDBE3631E1A36D3DF192914AD",
+        "SPDXRef-File--build-net8.0-de-Microsoft.TestPlatform.CoreUtilities.resources.dll-220A78BC1EAAB5418FC582990A45FA31F9FC868F",
+        "SPDXRef-File--build-net8.0-fr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-BC5A5A607CCB000EA1B4144442CED543F46733FB",
+        "SPDXRef-File--build-net10.0-pt-BR-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-3D0B6817873AD16A4AB5078596B00280F03E1FB6",
+        "SPDXRef-File--build-net8.0-NuGet.Versioning.dll-35CDAC7198451166A10E820C5426D662B4F8930B",
+        "SPDXRef-File--build-net8.0-Microsoft.TestPlatform.CoreUtilities.dll-90111F1A387EA11F3C77A84483C98EAEDC474F5B",
+        "SPDXRef-File--build-net8.0-coverlet.core.pdb-39424DA989AF61133A35527948F37EE43864C9AC",
+        "SPDXRef-File--build-net10.0-zh-Hans-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-8CA9AA97B355161A47B42B6801E4BC784EBBA785",
+        "SPDXRef-File--build-net8.0-coverlet.collector.pdb-BC443E2ABABE72B89CE86148A735D4A529293B92",
+        "SPDXRef-File--build-net10.0-tr-Microsoft.TestPlatform.CoreUtilities.resources.dll-1511CB0A62BD4E254B454439FF359E0E8F59FC9C",
+        "SPDXRef-File--build-net10.0-System.Security.Cryptography.Pkcs.dll-C42753A536BDD94FA49E56A13185BA354C6ED688",
+        "SPDXRef-File--build-net10.0-Microsoft.TestPlatform.PlatformAbstractions.dll-65A30E65CEBA437A545B5043D24A7E79CB932B7B",
+        "SPDXRef-File--build-net10.0-coverlet.core.pdb-665A710E25A954FC05C305F6BBA7007AF23B2CAA",
+        "SPDXRef-File--coverlet.collector.nuspec-44C15D058CB5ADB98D08425788A55681574F2C93",
+        "SPDXRef-File--build-net10.0-es-Microsoft.TestPlatform.CoreUtilities.resources.dll-5A011A8400A6794A3FA035679D8F43D79EAAE501",
+        "SPDXRef-File--build-net10.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+        "SPDXRef-File--build-net10.0-Microsoft.Extensions.DependencyModel.dll-5C006267581D7AD9653856E6059431EAA6A478C8",
+        "SPDXRef-File--build-net10.0-cs-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-D4A77F1D692FE450A3D07D53ECC03CC12B1CF0BB",
+        "SPDXRef-File--build-net10.0-Mono.Cecil.dll-9693FAF12CB4C25062BF3197AB01B1C69BE019CC",
+        "SPDXRef-File--build-net10.0-Microsoft.Bcl.AsyncInterfaces.dll-08FAB0DE001AD69B9F831BAABBF0B41E1BA80D1D",
+        "SPDXRef-File---Content-Types-.xml-409541AF7A0FA3CA496D3CC2926A22BE035E1FA5",
+        "SPDXRef-File--build-net8.0-Mono.Cecil.Rocks.dll-FA38C450742F8F63865649117C1224FBAF88DB50",
+        "SPDXRef-File--build-net8.0-Microsoft.Extensions.DependencyModel.dll-F6889CD4C4B0B23C99EF913EFBACD7CB0145D3A5",
+        "SPDXRef-File--build-net8.0-coverlet.collector.targets-EFEA71E1E6C02A1A833B44F9649EF9FB2EADA823",
+        "SPDXRef-File--build-net10.0-tr-Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll-5BBC3F9A294D764ADB77A9ACE4157EEF375D9C0F",
+        "SPDXRef-File--build-net10.0-pl-Microsoft.TestPlatform.CoreUtilities.resources.dll-E94D1E4EF0602A9A5077AADED0D6F231F118E67B",
+        "SPDXRef-File--build-net10.0-fr-Microsoft.TestPlatform.CoreUtilities.resources.dll-90755CA9421A860B9B15B7B1F5848E38D4E425FC",
+        "SPDXRef-File--build-net10.0-NuGet.Versioning.dll-35CDAC7198451166A10E820C5426D662B4F8930B",
+        "SPDXRef-File--build-net10.0-Microsoft.TestPlatform.CoreUtilities.dll-90111F1A387EA11F3C77A84483C98EAEDC474F5B",
+        "SPDXRef-File--build-net10.0-coverlet.core.dll-90238BED135EBE7C26CAECD07953782BC875A545",
+        "SPDXRef-File--coverlet-icon.png-B5E935FCF29D09F45EFC43B3A15527D8F57C824E"
+      ]
+    }
+  ],
+  "externalDocumentRefs": [],
+  "relationships": [
+    {
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-RootPackage",
+      "spdxElementId": "SPDXRef-DOCUMENT"
+    }
+  ],
+  "spdxVersion": "SPDX-2.2",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "coverlet.collector 1.0.0",
+  "documentNamespace": "http://spdx.org/spdxdocs/coverlet.collector/coverlet.collector/1.0.0/t-T9-guZ9ESpFQu3eEJTiA",
+  "creationInfo": {
+    "created": "2026-11-15T21:57:06Z",
+    "creators": [
+      "Organization: tonerdo",
+      "Tool: Microsoft.SBOMTool-4.1.13"
+    ]
+  },
+  "documentDescribes": [
+    "SPDXRef-RootPackage"
+  ]
+}

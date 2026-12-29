@@ -148,6 +148,8 @@ Managed by versioned SQL scripts in `fraud_poc_project_ui/database/`. They run o
 | `login`, `role` | Legacy tables from the earlier database-login design. Authentication no longer reads them. Candidates for removal. |
 | `login_attempt` | Shared lockout state, keyed by a SHA-256 hash of username and client address (`V1_0_8`). |
 
+The `login` and `role` tables were dropped in V1_0_6. Authentication no longer uses the database (section 6).
+
 Idempotency: Kafka delivery is at-least-once, so the same transaction can arrive twice. The `transaction_id` upsert and the (event, rule) upsert make a redelivery overwrite the same rows instead of duplicating them. V1_0_7 also removes duplicates left by earlier versions before adding the unique constraint.
 
 ---
@@ -158,9 +160,11 @@ Base path `api/fraud`. Swagger is served at `/swagger` in every environment exce
 
 | Method | Route | Auth | Purpose |
 |---|---|---|---|
-| POST | `/api/fraud/login` | Anonymous | Exchanges a username and password for a JWT (Bearer, default 60 minutes). The pair is checked against `API_USERNAME` and `API_PASSWORD` from AWS Secrets Manager, and every authenticated user gets the `Analyst` role. Five failures for the same username from the same client address lock that pair for 15 minutes. Locked attempts return 429 with `Retry-After`. |
-| GET | `/api/fraud/events` | `Analyst` or `Admin` role | Lists stored fraud evaluations, with optional filters and paging. |
-| GET | `/api/fraud/events/{fraudEventId}/rules` | `Analyst` or `Admin` role | Returns the per-rule results for one event. Returns 404 if the event does not exist. |
+| POST | `/api/fraud/login` | Anonymous | Exchanges a username and password for a JWT (Bearer, default 60 minutes). Five failures lock the account for 15 minutes. Locked attempts return 429. |
+| GET | `/api/fraud/events` | `AnalystOrAdmin` policy (Analyst or Admin role) | Lists stored fraud evaluations, with optional filters and paging. |
+| GET | `/api/fraud/events/{fraudEventId}/rules` | `AnalystOrAdmin` policy | Returns the per-rule results for one event. Returns 404 if the event does not exist. |
+
+Login credentials are not stored in a database. `API_USERNAME` holds comma-separated `policy:username` entries, for example `1:fraud-analyst,2:fraud-admin,3:fraud-analyst-or-admin`. `API_PASSWORD` holds one password per entry, in the same position. The number before the colon is an `AppPolicies` value: 1 = Analyst, 2 = Admin, 3 = AnalystOrAdmin. The token role comes from that policy: Analyst gives `Analyst`, Admin gives `Admin`, and AnalystOrAdmin gives `Analyst`. So an AnalystOrAdmin login cannot call Admin-only endpoints. Passwords are compared in constant time against every entry. The app fails at startup if the two lists differ in length or an entry is malformed.
 
 Filters on `GET /api/fraud/events` (all optional):
 
@@ -177,16 +181,16 @@ Filters on `GET /api/fraud/events` (all optional):
 Response shape: a list of `FraudEventRecord`, each with the transaction fields (`Event`), `IsFlagged`, `FraudScore`, `FlaggedReason` and `RuleResults`. Each rule result has `RuleCode`, `RuleDescription`, `IsTriggered` and `ScoreContribution`.
 
 Other endpoints in the same host:
-- `api/metrics/*` (`Analyst` or `Tester`): snapshot, summary, transactions, performance, per-rule stats, authentication, database, Kafka. `POST api/metrics/reset` clears them.
-- `api/load/simulate` (`Analyst` or `Admin`): runs a load simulation.
-- Health probes (`ConfigureHealthChecks`): `/health/liveness` runs no checks, so it never calls the database. `/health/readiness` checks that the database is reachable and that `fraud_event` and `login_attempt` exist. The Kafka broker check is not part of the probes.
+- `api/metrics/*` (AnalystOrAdmin policy): snapshot, summary, transactions, performance, per-rule stats, authentication, database, Kafka. `POST api/metrics/reset` clears them.
+- `api/load/simulate` (Admin policy): runs a load simulation. The controller is compiled only in Debug builds, so the endpoint does not exist in Release.
+- Health checks (`ConfigureHealthChecks`), including a Kafka broker check and Kubernetes probes.
 
 Cross-cutting concerns:
 - **Correlation IDs** (`CorrelationIdMiddleware`, registered in `Program.cs`): reads or generates an `X-Correlation-ID` per HTTP request, echoes it in the response and adds it to the log scope. It applies to API requests only. Kafka processing uses the `CorrelationId` carried in the event payload instead.
 - **XSS validation** (`CheckForXssMiddleware` and `[ValidateXss]` on controllers).
 - **CORS** configured from `CorsSettings`.
 - **Forwarded headers** are only trusted from configured `KnownProxies` (Traefik).
-- **Secrets:** locally, `secrets.json` is loaded when the environment is `loc`. Otherwise configuration comes from environment variables. In the cluster these are set from AWS Secrets Manager, either by `deploy-https.ps1` or by the ExternalSecret in the chart.
+- **Secrets:** the application reads `API_USERNAME`, `API_PASSWORD`, the database and Kafka credentials from configuration (environment variables). The application never calls a cloud secret service. In Kubernetes, the values come from the Kubernetes secret `fraud-poc-api-secrets`, which is created from a SealedSecret (see the Secrets in Kubernetes bullet in section 10). Locally, when the environment is `loc`, `secrets.json` is loaded instead (git-ignored).
 
 ---
 
@@ -197,12 +201,13 @@ Cross-cutting concerns:
 | `FraudRules` | Per-rule thresholds, scores and `Enabled`; `FlagThreshold` 40; `MaxScore` 100. |
 | `KafkaSettings` | Broker settings, topic and partition definitions (`TopicOptions`), `ConsumerSettings` (`TransactionTopic`, `BatchSize` 5, `BatchProcessTimeout` 5 s, `ConsumeMessageIntervalMs` 10, `StartWorkerRetry` 2), producer and idempotence settings. |
 | `ConnectionStrings:PostgreSQL` | Database connection. |
+| `API_USERNAME`, `API_PASSWORD` (environment or `secrets.json`) | API logins in `policy:username` form. See section 6. |
 | `Database:DBSchema` | Schema name, default `fr`. |
 | `LoginSecuritySettings` | Max failed attempts 5, failure window 15 min, lockout 15 min. |
 | `RequestProtection` | Login attempts 10 per minute and API requests 120 per minute, per client IP, with a 64 KB request body limit. The counters are held in memory, so each instance has its own. |
 | `ForwardedHeaders:KnownProxies` | Trusted proxy IPs. |
 
-Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePipeLineSettings` section configures the Polly retry pipeline (`"exception"`) used around database writes and dead-letter production.
+Environment-specific files exist for `RELEASE`, `Test`, `LOC`. All of them use the fraud rule values above. `LOC`, `Test` and `RELEASE` set the login failure window and lockout to 1 minute. The `ResiliencePipeLineSettings` section configures the Polly retry pipeline (`"exception"`) used around database writes and dead-letter production.
 
 ---
 
@@ -220,18 +225,44 @@ Environment-specific files exist for `RELEASE`, `Test`, `LOC`. The `ResiliencePi
 |---|---|---|
 | `fraud_poc_project_buss.Tests` | Each rule's trigger and non-trigger cases, disabled-rule behaviour, scoring and cap, flag threshold, validator rules. | Pure unit tests, no infrastructure. |
 | `fraud_poc_project_repo.Tests` | Repository behaviour. | |
-| `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, plus load and stress test classes. | Integration tests are tagged `Category=Integration` and need a Postgres database and a Kafka broker. |
+| `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, authentication tests (credential parsing and policy-to-role mapping), role-access API tests (each login's token, and endpoint access for Analyst, Admin and AnalystOrAdmin), plus load and stress test classes.
 
-About 305 `[Fact]` and `[Theory]` attributes exist across the test projects.
+There are 167 `[Fact]`/`[Theory]` attributes across the three projects. The most recent run executed 181 test cases, all passing.
+
+Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The following are excluded from coverage: Migrations, `Program`, `Startup`, DTOs, `Helper` classes, `DBConnection` (it needs a live database in its constructor), and `FraudRepositoryException`. Coverage figures change between runs, so take them from the latest report, not from this document.
 
 ---
 
 ## 10. Deployment
 
-- **Local:** `System Prerequisites/docker-compose.kafka.traefik.postgresql.yml` brings up Kafka, Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
-- **Container:** `Dockerfile` builds the image. `deploy.yml` builds and pushes it to Docker Hub on pushes to `develop`, `Docker` and `K8s`. `docker-publish.yml` builds the image and lints and templates the Helm chart. Nothing deploys to a cluster from CI.
-- **Local cluster:** `deploy-https.ps1` reads the database and Kafka credentials from AWS Secrets Manager and installs the chart into a local Kubernetes cluster (Rancher Desktop) over HTTPS. It is run by hand.
-- **Cloud/infra:** `Terraform Template/` and `charts/` (Helm). `CREDENTIAL_ROTATION.md` describes how the AWS secret is rotated.
+- **Local:** `scripts/docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
+- **Container:** `Dockerfile` builds the image. The `docker-publish.yml` workflow publishes it. `scripts/deploy-https.ps1` installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS.
+- **Cloud/infra:** `charts/` (Helm). `deploy.yml` builds the image and pushes it to Docker Hub. It does not use AWS.
+- **Secrets in Kubernetes:** the Sealed Secrets controller (installed in `kube-system` by `scripts/up-local.ps1`) decrypts a SealedSecret into the Kubernetes secret `fraud-poc-api-secrets`. `scripts/create-sealed-secrets.ps1` prompts for the six credentials, generates `JWT_SECRET`, seals the secret for the local cluster, and saves the result to `deploy/local/sealed-secret.yaml` (git-ignored). The chart reads the secret with `secretKeyRef` and never creates it. A sealed file only works on the cluster it was sealed for, so each machine creates its own.
+- **Container hardening:** the chart sets `readOnlyRootFilesystem`. `/tmp` is an emptyDir volume.
+- **Credential rotation:** credentials are rotated by re-running `scripts/create-sealed-secrets.ps1` and then `scripts/deploy-https.ps1`. Database credentials are handled by the DBA.
+- **Database SSL:** the application sets `SSLMode=Disable` for the `LOC` and Rancher environments and `SSLMode=Require` for all others. When a database is set up for Production or Staging, its connections must show `ssl = true`. Check with `SELECT a.datname, s.ssl, s.version FROM pg_stat_ssl s JOIN pg_stat_activity a ON a.pid = s.pid WHERE a.datname IS NOT NULL;` while the application is connected. `ssl = false` on Production or Staging means the connection is not encrypted and must be fixed before go-live. The local database (shared with the Rancher instance) is expected to show `ssl = false`.
+
+### 10.1 Runtime stack and internet requirement
+
+**The solution requires an internet connection.** The NuGet packages are restored from `src/nuget-packages` (offline), but the container images, the Helm chart and the `kubeseal` tool are downloaded when they are first used. Each PC that runs the local or Kubernetes setup needs access to the sources below, or to a pre-loaded copy of them.
+
+| Component | Version or source | Used by | Downloaded from |
+|---|---|---|---|
+| Docker Desktop or Rancher Desktop | Installed on the PC | Runs the Compose stack and the Kubernetes cluster | Vendor installer |
+| Kubernetes (Rancher Desktop context `rancher-desktop`) | Installed on the PC | Hosts the API (`fraud-poc-api` namespace) | Rancher Desktop |
+| `kubectl`, `helm` | Bundled with Rancher Desktop | Deployment and secret scripts | Rancher Desktop |
+| `kubeseal` | Latest release, manual download | `scripts/create-sealed-secrets.ps1` seals the application secret | GitHub releases (bitnami-labs/sealed-secrets) |
+| Sealed Secrets controller | Chart from Bitnami, latest (not pinned) | Decrypts the sealed secret in the cluster (`kube-system`) | Bitnami OCI registry (`registry-1.docker.io/bitnamicharts`) and Docker Hub |
+| PostgreSQL | `postgres:16-alpine` | Fraud data store | Docker Hub |
+| Kafka | `bitnamilegacy/kafka:3.9.0` | Transaction event stream | Docker Hub |
+| Kafka UI | `provectuslabs/kafka-ui:latest` | Kafka administration in the browser | Docker Hub |
+| Traefik | `traefik:v3.6` (main Compose file) | Reverse proxy and HTTPS entry point | Docker Hub |
+| Fraud API image | `therrons982/fraud-poc-api:latest` | The application | Docker Hub (`pullPolicy: Always`) |
+| .NET SDK | .NET 10 | Build and test | Microsoft (installed on the PC) |
+| NuGet packages | `src/nuget-packages` | Build and test | Offline, bundled with the repository |
+
+Every PC that sets up the solution needs the internet for the first run. Later runs also need it, because the Fraud API image is pulled on every deployment (`pullPolicy: Always`) and Docker pulls any image not already on the PC.
 
 ---
 
@@ -239,11 +270,13 @@ About 305 `[Fact]` and `[Theory]` attributes exist across the test projects.
 
 These come from reading the code. They are not defects I confirmed by running it.
 
-1. **Plaintext login password in `README.txt`.** The README lists the login username `fraud-analyst` and its password. It is in git history as well as the current file. Remove it from the repository and rotate that password.
-2. **Score cap vs. default weights.** The default contributions add to 200 against a cap of 100, so when several rules fire, their weights are compressed. This is probably intentional, but the team should confirm it.
+1. **Demo credentials in git history (accepted risk).** An older commit of `README.txt` listed a demo login. The README no longer contains it. The remaining copies in git history need a purge through GitHub Support, which the repository owner has been asked to do. This is known and accepted until the purge is done, so it is not tracked as an open defect.
+2. **Score cap vs. default weights.** The default contributions add to 140 against a cap of 100, so when several rules fire, their weights are compressed. This is probably intentional, but the team should confirm it.
 3. **Per-instance state.** Metrics are in memory per instance.
 4. **Sensitive logging.** I have not checked what `LogSensitiveData` writes. Confirm that it is disabled outside local and test environments.
 5. **Rule description on disabled rules.** Disabled rules are stored with the description "Rule disabled", so the stored description does not say which rule it was. Only the code identifies it.
+6. **AnalystOrAdmin role mapping.** An AnalystOrAdmin login receives both the Analyst and Admin roles. This means it can call Admin-only endpoints such as the load simulator, which is intended but worth remembering when the mixed login is issued.
+7. **Repository coverage excluded (accepted).** `FraudRepository` and `FraudProducer` need a live PostgreSQL or Kafka connection, so they are excluded from the coverage measurement in `src/tests/coverlet.runsettings`. Their behaviour is exercised only indirectly, through the API tests, and has no dedicated unit tests.
 
 ---
 

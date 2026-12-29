@@ -6,6 +6,8 @@
         <ImplicitUsings>disable</ImplicitUsings>
         <GenerateDocumentationFile>True</GenerateDocumentationFile>
         <DocumentationFile>fraud_poc_project.xml</DocumentationFile>
+        <!-- CS1591: missing XML comments on public members. The generated XML file is kept, but the API surface is documented in SOLUTION_OVERVIEW.md rather than member by member. -->
+        <NoWarn>$(NoWarn);CS1591</NoWarn>
         <UserSecretsId>ff8b7950-3516-4b83-9e03-9af24f59945e</UserSecretsId>
         <Configurations>Debug;Release;DOCKER</Configurations>
     </PropertyGroup>
@@ -15,8 +17,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Compile Remove="Interfaces\IJwtService.cs" />
-      <Compile Remove="Interfaces\ILoginAttemptTracker.cs" />
       <Compile Remove="Services\KubernetesPodDiscoveryService.cs" />
       <Compile Remove="Services\MetricsAggregatorService.cs" />
       <Compile Remove="Services\PodIdentityService.cs" />

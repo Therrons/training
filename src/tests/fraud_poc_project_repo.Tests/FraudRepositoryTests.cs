@@ -1,7 +1,7 @@
 using FluentAssertions;
 using fraud_poc_project_buss.Dto;
 using fraud_poc_project_buss.Tests;
-using fraud_poc_project_buss.Interfaces;
+using fraud_poc_project_repo.Interfaces;
 using Moq;
 using Xunit;
 
@@ -105,16 +105,16 @@ namespace fraud_poc_project_repo.Tests
             };
 
             _mockRepository
-                .Setup(r => r.QueryFraudEventsAsync(query))
+                .Setup(r => r.QueryFraudEventsAsync(query, false))
                 .ReturnsAsync(expectedRecords);
 
             // Act
-            var result = await _mockRepository.Object.QueryFraudEventsAsync(query);
+            var result = await _mockRepository.Object.QueryFraudEventsAsync(query, false);
 
             // Assert
             result.Should().HaveCount(2);
             result.Should().AllSatisfy(r => r.Event.CustomerId.Should().Be("CUST-001"));
-            _mockRepository.Verify(r => r.QueryFraudEventsAsync(query), Times.Once);
+            _mockRepository.Verify(r => r.QueryFraudEventsAsync(query, false), Times.Once);
         }
 
         [Fact]
@@ -131,14 +131,45 @@ namespace fraud_poc_project_repo.Tests
             var emptyRecords = new List<FraudEventRecord>();
 
             _mockRepository
-                .Setup(r => r.QueryFraudEventsAsync(query))
+                .Setup(r => r.QueryFraudEventsAsync(query, false))
                 .ReturnsAsync(emptyRecords);
 
             // Act
-            var result = await _mockRepository.Object.QueryFraudEventsAsync(query);
+            var result = await _mockRepository.Object.QueryFraudEventsAsync(query, false);
 
             // Assert
             result.Should().BeEmpty();
+        }
+
+        [Fact]
+        public async Task QueryFlaggedOnlyFraudEventsAsync_ReturnsOnlyFlaggedEvents()
+        {
+            // Arrange
+            var query = new FraudQueryDto
+            {
+                DateFrom = "2024-01-01 00:00:00",
+                DateTo = "2024-01-31 23:59:59",
+                IsFlaggedOnly = true
+            };
+
+            var flaggedRecords = new List<FraudEventRecord>
+            {
+                new FraudEventRecordBuilder()
+                    .WithIsFlagged(true)
+                    .WithFraudScore(50m)
+                    .Build()
+            };
+
+            _mockRepository
+                .Setup(r => r.QueryFlaggedOnlyFraudEventsAsync(query))
+                .ReturnsAsync(flaggedRecords);
+
+            // Act
+            var result = await _mockRepository.Object.QueryFlaggedOnlyFraudEventsAsync(query);
+
+            // Assert
+            result.Should().HaveCount(1);
+            result.All(r => r.IsFlagged).Should().BeTrue();
         }
 
         [Fact]
@@ -217,11 +248,11 @@ namespace fraud_poc_project_repo.Tests
             };
 
             _mockRepository
-                .Setup(r => r.QueryFraudEventsAsync(query))
+                .Setup(r => r.QueryFraudEventsAsync(query, false))
                 .ReturnsAsync(highScoreRecords);
 
             // Act
-            var result = await _mockRepository.Object.QueryFraudEventsAsync(query);
+            var result = await _mockRepository.Object.QueryFraudEventsAsync(query, false);
 
             // Assert
             result.Should().AllSatisfy(r => r.FraudScore.Should().BeGreaterThanOrEqualTo(50m));
@@ -246,11 +277,11 @@ namespace fraud_poc_project_repo.Tests
             };
 
             _mockRepository
-                .Setup(r => r.QueryFraudEventsAsync(query))
+                .Setup(r => r.QueryFraudEventsAsync(query, false))
                 .ReturnsAsync(cnpRecords);
 
             // Act
-            var result = await _mockRepository.Object.QueryFraudEventsAsync(query);
+            var result = await _mockRepository.Object.QueryFraudEventsAsync(query, false);
 
             // Assert
             result.Should().AllSatisfy(r => r.Event.TransactionType.Should().Be("CNP"));
