@@ -27,9 +27,12 @@ terraform.tfvars
 !memory-bank/
 !memory-bank/*.md
 
+# Claude Flow working folders — every .claude-flow directory at any depth
+.claude-flow/
+
 # Misc
 /src/Kafka/src/nuget-packages
-/.claude-flow
 /Traefik Kakfa Installation/run traefik kafka ui.txt
 /Deployment_Flow.docx
 /.gitignore
+/nuget-config/TestResults
