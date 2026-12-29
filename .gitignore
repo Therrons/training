@@ -36,3 +36,9 @@ terraform.tfvars
 /Deployment_Flow.docx
 /.gitignore
 /nuget-config/TestResults
+/src/tests/TestResults
+/src/tests/code_coverage_results.xml
+/src/tests/coverage_run_command_results.txt
+/src/tests/Unit_Test_Results.txt
+/src/fraud_poc_project_ui/secrets.json
+/Workflow.docx
