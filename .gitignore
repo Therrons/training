@@ -28,13 +28,17 @@ terraform.tfvars
 !memory-bank/
 !memory-bank/*.md
 
+# Claude Flow working folders — every .claude-flow directory at any depth
+.claude-flow/
+
+# Test result output folders — every TestResults directory at any depth
+TestResults/
+
 # Misc
 /src/Kafka/src/nuget-packages
-/.claude-flow
 /Traefik Kakfa Installation/run traefik kafka ui.txt
 /Deployment_Flow.docx
 /.gitignore
-/src/tests/.claude-flow
 /test_coverage.xml
 /test_coverage10.xml
 /test_coverage11.xml
