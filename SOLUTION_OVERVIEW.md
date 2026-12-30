@@ -303,7 +303,7 @@ flowchart TD
     end
 ```
 
-**Actions per GitHub job** (the current `docker-publish.yml`, commit `60afe67b`, which is not yet pushed to GitHub):
+**Actions per GitHub job** (the current `docker-publish.yml`):
 
 | Job | Runs when | Actions, in order | Result |
 |---|---|---|---|
