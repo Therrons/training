@@ -4,6 +4,7 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>disable</ImplicitUsings>
+        <Version>1.0.0</Version>
         <GenerateDocumentationFile>True</GenerateDocumentationFile>
         <DocumentationFile>fraud_poc_project.xml</DocumentationFile>
         <!-- CS1591: missing XML comments on public members. The generated XML file is kept, but the API surface is documented in SOLUTION_OVERVIEW.md rather than member by member. -->
