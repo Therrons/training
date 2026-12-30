@@ -66,10 +66,16 @@ namespace fraud_poc_project_buss.Helper
             if (e.Channel?.Length > 50)
                 errors.Add("Channel must be 50 characters or fewer.");
 
-            if (e.CountryCode?.Length > 10)
+            // The rules that use these fields never trigger on a blank value, so an event without them
+            // would be scored as if the check had passed. Reject it here instead.
+            if (string.IsNullOrWhiteSpace(e.CountryCode))
+                errors.Add("CountryCode is required.");
+            else if (e.CountryCode.Length > 10)
                 errors.Add("CountryCode must be 10 characters or fewer.");
 
-            if (e.MerchantCategory?.Length > 100)
+            if (string.IsNullOrWhiteSpace(e.MerchantCategory))
+                errors.Add("MerchantCategory is required.");
+            else if (e.MerchantCategory.Length > 100)
                 errors.Add("MerchantCategory must be 100 characters or fewer.");
 
             if (e.MerchantName?.Length > 250)
