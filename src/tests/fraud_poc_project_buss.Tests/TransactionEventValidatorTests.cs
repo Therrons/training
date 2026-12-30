@@ -83,6 +83,45 @@ namespace fraud_poc_project_buss.Tests
             TransactionEventValidator.Validate(tx, FixedNow).Should().Contain(e => e.StartsWith("Currency"));
         }
 
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("   ")]
+        public void Validate_MissingCountryCode_ReturnsError(string? countryCode)
+        {
+            var tx = new TransactionEventBuilder()
+                .WithCountryCode(countryCode)
+                .WithTransactionTime(FixedNow.AddMinutes(-1))
+                .Build();
+
+            TransactionEventValidator.Validate(tx, FixedNow).Should().Contain("CountryCode is required.");
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData("   ")]
+        public void Validate_MissingMerchantCategory_ReturnsError(string? merchantCategory)
+        {
+            var tx = new TransactionEventBuilder()
+                .WithMerchantCategory(merchantCategory)
+                .WithTransactionTime(FixedNow.AddMinutes(-1))
+                .Build();
+
+            TransactionEventValidator.Validate(tx, FixedNow).Should().Contain("MerchantCategory is required.");
+        }
+
+        [Fact]
+        public void Validate_CountryCodeTooLong_ReturnsError()
+        {
+            var tx = new TransactionEventBuilder()
+                .WithCountryCode("ZAFRICA-LONG")
+                .WithTransactionTime(FixedNow.AddMinutes(-1))
+                .Build();
+
+            TransactionEventValidator.Validate(tx, FixedNow).Should().Contain("CountryCode must be 10 characters or fewer.");
+        }
+
         [Fact]
         public void Validate_UnsupportedTransactionType_ReturnsError()
         {
