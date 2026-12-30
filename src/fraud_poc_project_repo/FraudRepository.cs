@@ -130,10 +130,10 @@ namespace fraud_poc_project_repo
         // When forceFlaggedOnly is true, only flagged transactions are returned (ignores query.IsFlaggedOnly).
         public async Task<IEnumerable<FraudEventRecord>> QueryFraudEventsAsync(FraudQueryDto query, bool forceFlaggedOnly)
         {
+            var results = new List<FraudEventRecord>();
+
             try
             {
-                var results = new List<FraudEventRecord>();
-
                 var pageSize = Math.Clamp(query.PageSize ?? DefaultPageSize, 1, MaxPageSize);
                 var page = Math.Max(query.Page ?? 1, 1);
                 var offset = (int)Math.Min((long)(page - 1) * pageSize, int.MaxValue);
@@ -164,7 +164,6 @@ namespace fraud_poc_project_repo
                 {
                     results.Add(MapFraudEventRecord(reader));
                 }
-                return results;
             }
             catch (Exception ex)
             {
@@ -175,6 +174,8 @@ namespace fraud_poc_project_repo
                 _logger.LogError(ex, "{LogMessage}", logMessage);
                 throw;
             }
+
+            return results;
         }
 
         // Convenience method that returns only flagged fraud events (is_flagged_only = true).
@@ -185,10 +186,10 @@ namespace fraud_poc_project_repo
         // Looks up every rule result that was recorded for one specific fraud event.
         public async Task<IEnumerable<FraudRuleSetRecord>> GetRuleResultsForEventAsync(long fraudEventId)
         {
+            var results = new List<FraudRuleSetRecord>();
+
             try
             {
-                var results = new List<FraudRuleSetRecord>();
-
                 await using var conn = new NpgsqlConnection(_connectionString);
                 await conn.OpenAsync().ConfigureAwait(false);
 
@@ -202,20 +203,21 @@ namespace fraud_poc_project_repo
                 {
                     results.Add(MapFraudRuleResultRecord(reader));
                 }
-                return results;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Failed to retrieve rule results for fraud event={FraudEventId}", fraudEventId);
                 throw;
             }
+
+            return results;
         }
 
         // Turns one database row into a FraudRuleSetRecord object.
         private static FraudRuleSetRecord MapFraudRuleResultRecord(NpgsqlDataReader r) => new()
         {
             FraudEventId = r.GetInt64(r.GetOrdinal("fraud_event_id")),
-            RuleCode = r.DBNullString("rule_code") ?? string.Empty,
+            RuleCode = r.GetString(r.GetOrdinal("rule_code")), // NOT NULL column
             RuleDescription = r.DBNullString("rule_description") ?? string.Empty,
             IsTriggered = r.GetBoolean(r.GetOrdinal("is_triggered")),
             ScoreContribution = r.GetDecimal(r.GetOrdinal("score_contribution"))
@@ -227,15 +229,15 @@ namespace fraud_poc_project_repo
             Event = new TransactionEvent
             {
                 Id = r.GetInt64(r.GetOrdinal("id")),
-                KafkaTopic = r.DBNullString("kafka_topic") ?? string.Empty,
+                KafkaTopic = r.GetString(r.GetOrdinal("kafka_topic")), // NOT NULL columns below use GetString
                 TransactionId = r.GetGuid(r.GetOrdinal("transaction_id")),
-                CustomerId = r.DBNullString("customer_id") ?? string.Empty,
-                AccountId = r.DBNullString("account_id") ?? string.Empty,
+                CustomerId = r.GetString(r.GetOrdinal("customer_id")),
+                AccountId = r.GetString(r.GetOrdinal("account_id")),
                 Amount = r.GetDecimal(r.GetOrdinal("amount")),
-                Currency = r.DBNullString("currency") ?? string.Empty,
+                Currency = r.GetString(r.GetOrdinal("currency")),
                 MerchantName = r.DBNullString("merchant_name"),
                 MerchantCategory = r.DBNullString("merchant_category"),
-                TransactionType = r.DBNullString("transaction_type") ?? string.Empty,
+                TransactionType = r.GetString(r.GetOrdinal("transaction_type")),
                 Channel = r.DBNullString("channel"),
                 CountryCode = r.DBNullString("country_code"),
                 TransactionTime = r.GetDateTime(r.GetOrdinal("transaction_time")),
