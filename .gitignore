@@ -60,3 +60,4 @@ secrets.json
 # Sealed Secrets output for this PC (per cluster; re-created by scripts/create-sealed-secrets.ps1)
 /deploy/local/sealed-secret.yaml
 /.github/workflows/deploy.yml
+/src/tests/code_coverage.xml

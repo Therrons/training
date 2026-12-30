@@ -33,7 +33,7 @@ The solution is four projects plus three test projects.
 | `fraud_poc_project_ui` | Host: the ASP.NET Core API, the Kafka consumer, auth, metrics, health checks, DB migration scripts. | `Program.cs`, `Controllers/`, `Kafka/Consumer/`, `Services/`, `Middleware/`, `database/` (versioned SQL scripts). |
 | `fraud_poc_project_buss` dependencies | — | Referenced by both `repo` and `ui`. |
 | `tests/fraud_poc_project_buss.Tests` | Unit tests for rules, scoring, validation. | One test class per rule. |
-| `tests/fraud_poc_project_repo.Tests` | Repository tests. | `FraudRepositoryTests.cs`. |
+| `tests/fraud_poc_project_repo.Tests` | Repository tests. | `FraudRepositoryTests.cs` (contract), `FraudRepositoryConstructorTests.cs`, `FraudRepositoryIntegrationTests.cs` (needs PostgreSQL). |
 | `tests/fraud_poc_project.Tests` | API, controller, metrics, integration, load and stress tests. | `Integration/`, `LoadTests/`, `StressTests/`. |
 
 Dependency direction: `ui` → `repo` → `buss`. `buss` depends on nothing in the solution, so the rules can be unit-tested without Kafka or a database.
@@ -219,12 +219,23 @@ Environment-specific files exist for `RELEASE`, `Test`, `LOC`. All of them use t
 | Project | What it covers | Notes |
 |---|---|---|
 | `fraud_poc_project_buss.Tests` | Each rule's trigger and non-trigger cases, disabled-rule behaviour, scoring and cap, flag threshold, validator rules. | Pure unit tests, no infrastructure. |
-| `fraud_poc_project_repo.Tests` | Repository behaviour. | |
+| `fraud_poc_project_repo.Tests` | Repository contract tests (mocked interface), constructor configuration checks, and integration tests for `FraudRepository` against a live PostgreSQL database: saving events and rule results, filtering, paging, rollback on failure, and the dead-letter table. | Integration tests need PostgreSQL (see 9.1). |
 | `fraud_poc_project.Tests` | Controller tests, API tests through a test fixture, business integration tests, metrics tests, login-attempt tracker tests, authentication tests (credential parsing and policy-to-role mapping), role-access API tests (each login's token, and endpoint access for Analyst, Admin and AnalystOrAdmin), plus load and stress test classes.
 
-There are 167 `[Fact]`/`[Theory]` attributes across the three projects. The most recent run executed 181 test cases, all passing.
+There are 267 `[Fact]`/`[Theory]` attributes across the test projects (247 facts and 20 theories). A theory runs once for each data row, so the number of test cases in a run is higher than the attribute count. Take the case count from the latest test run, not from this document.
 
-Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The following are excluded from coverage: Migrations, `Program`, `Startup`, DTOs, `Helper` classes, `DBConnection` (it needs a live database in its constructor), and `FraudRepositoryException`. Coverage figures change between runs, so take them from the latest report, not from this document.
+### 9.1 Test dependencies and when tests fail
+
+| Project | Needs running | Fails when |
+|---|---|---|
+| `fraud_poc_project_buss.Tests` | Nothing. Pure unit tests. | A rule's logic, threshold, score or cap changes, or the validator rules change. |
+| `fraud_poc_project_repo.Tests` (contract and constructor tests) | Nothing. | The repository constructor stops reading `ConnectionStrings:PostgreSQL` or `Database:DBSchema`. |
+| `fraud_poc_project_repo.Tests` (`FraudRepositoryIntegrationTests`) | PostgreSQL on `localhost:5432`, database `fraud_db`, with the `fr` schema migrated (the API creates it on first start). Connection string is `postgres`/`postgres` by default, or set the `FRAUD_TEST_PG` environment variable. | PostgreSQL is not running or is unreachable, the `fr` schema is missing, or a stored procedure or function signature changes without the repository code being updated. |
+| `fraud_poc_project.Tests` | PostgreSQL on `localhost:5432` (as above) and Kafka on `localhost:9094` using SASL_PLAINTEXT with the test user from `ApiTestFixture`. Start the docker-compose stack first. | Kafka is not running (the fixture fails with `Broker transport failure`), the broker rejects the test credentials, PostgreSQL is unreachable, or an API route, role or response shape changes. |
+
+The test credentials in `ApiTestFixture` and `FraudRepositoryIntegrationTests` are local test values only. They are not the production secrets.
+
+Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The following are excluded from coverage: Migrations, `Program`, `Startup`, DTOs, `Helper` classes, `DBConnection` (it needs a live database in its constructor), and `FraudProducer` (it needs a live Kafka broker). `FraudRepository` is measured, through the integration tests. Coverage figures change between runs, so take them from the latest report, not from this document.
 
 ---
 
@@ -271,7 +282,7 @@ These come from reading the code. They are not defects I confirmed by running it
 4. **Sensitive logging.** `LogSensitiveData` writes full transaction results. Confirm it is disabled outside local and test environments.
 5. **Rule description on disabled rules.** Disabled rules are stored with the description "Rule disabled", so the stored description does not say which rule it was. Only the code identifies it.
 6. **AnalystOrAdmin role mapping.** An AnalystOrAdmin login receives both the Analyst and Admin roles. This means it can call Admin-only endpoints such as the load simulator, which is intended but worth remembering when the mixed login is issued.
-7. **Repository coverage excluded (accepted).** `FraudRepository` and `FraudProducer` need a live PostgreSQL or Kafka connection, so they are excluded from the coverage measurement in `src/tests/coverlet.runsettings`. Their behaviour is exercised only indirectly, through the API tests, and has no dedicated unit tests.
+7. **Producer coverage excluded (accepted).** `FraudProducer` needs a live Kafka broker, so it is excluded from the coverage measurement in `src/tests/coverlet.runsettings`. Its behaviour is exercised only indirectly, through the API tests. `FraudRepository` is now covered by integration tests that need a running PostgreSQL (see section 9.1).
 
 ---
 
