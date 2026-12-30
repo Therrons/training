@@ -61,3 +61,4 @@ secrets.json
 /deploy/local/sealed-secret.yaml
 /.github/workflows/deploy.yml
 /src/tests/code_coverage.xml
+/SOLUTION_OVERVIEW.pdf
