@@ -87,7 +87,7 @@ All rules implement `IFraudRule` (`RuleCode`, `RuleDescription`, `Evaluate(Trans
 
 Notes on the rules:
 - Amount comparisons use `Math.Abs`, so reversals and negative amounts are treated the same as debits.
-- Category and country matching is case-insensitive. A missing `CountryCode` or `MerchantCategory` never triggers a rule.
+- Category and country matching is case-insensitive. An event with a missing `CountryCode` or `MerchantCategory` is rejected by the validator (section 5.1), so the rules never see it. The rules also skip a blank value, as a safeguard.
 - `HighRiskCategories` is a comma-separated string, parsed into a case-insensitive set.
 
 ### 4.2 Scoring and flagging (`FraudEvaluationService`)
@@ -122,6 +122,7 @@ Runs before scoring. Every failure is collected and the event is dead-lettered w
 
 - `TransactionId` must not be empty.
 - `CustomerId` and `AccountId` are required, max 100 characters.
+- `CountryCode` and `MerchantCategory` are required (blank is rejected). Without them the foreign-country and high-risk-category rules could not be applied, so the event is dead-lettered instead of scored.
 - `Amount` must be non-zero and within ±1 trillion (fits `NUMERIC(18,2)` with headroom).
 - `Currency` must be a 3-letter uppercase ISO code.
 - `TransactionType` is required and must be one of `POS`, `ATM`, `EFT`, `CNP`.
@@ -143,8 +144,6 @@ Managed by versioned SQL scripts in `fraud_poc_project_ui/database/`. They run o
 | `sp_insert_dlt_error` | Writes to `dlt_kafka`. |
 | `fn_select_fraud_events` | Filtered, paged query used by the events endpoint. |
 | `fn_select_fraud_rule_results` | Rule results for one event. |
-
-The `login` and `role` tables were dropped in V1_0_6. Authentication no longer uses the database (section 6).
 
 Idempotency: Kafka delivery is at-least-once, so the same transaction can arrive twice. The `transaction_id` upsert and the (event, rule) upsert make a redelivery overwrite the same rows instead of duplicating them. V1_0_7 also removes duplicates left by earlier versions before adding the unique constraint.
 
@@ -243,8 +242,8 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 
 - **Local:** `scripts/docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
 - **Container:** `Dockerfile` builds the image. `scripts/deploy-https.ps1` builds it on the PC with a version tag (`<yyyyMMdd-HHmmss>-<git short SHA>`), then installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS. Add `-Push` to also push that tag to Docker Hub (needs `docker login` first).
-- **CI (`docker-publish.yml`):** on pull requests to `main`, the workflow builds the image, lints the Helm chart and renders it for `dev`, then comments on the PR. On pushes to `main` and `K8S`, it lints and renders the chart. The `publish-image` job runs on those pushes and on manual runs, and it builds the image and pushes it to Docker Hub as `therrons982/fraud-poc-api` with the commit SHA and `latest` tags. The job uses the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets. It does not run on pull requests.
-- **Cloud/infra:** `charts/` (Helm). The pipeline does not use AWS.
+- **CI (`docker-publish.yml`):** on pull requests to `main`, the workflow builds the image, lints the Helm chart and renders it for `dev`, uploads the rendered manifest as a workflow artifact, then comments on the PR with the result of each check. On pushes to `main` and `K8S`, it lints and renders the chart and uploads the rendered manifest as an artifact. The `publish-image` job runs on those pushes and on manual runs, and it builds the image and pushes it to Docker Hub as `therrons982/fraud-poc-api` with the commit SHA and `latest` tags. The job uses the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets. It does not run on pull requests.
+- **Helm chart:** `charts/` is the Kubernetes deployment, installed by `deploy-https.ps1` and linted by the CI workflow. It has no AWS dependency.
 - **Secrets in Kubernetes:** the Sealed Secrets controller (installed in `kube-system` by `scripts/up-local.ps1`) decrypts a SealedSecret into the Kubernetes secret `fraud-poc-api-secrets`. `scripts/create-sealed-secrets.ps1` prompts for the six credentials, generates `JWT_SECRET`, seals the secret for the local cluster, and saves the result to `deploy/local/sealed-secret.yaml` (git-ignored). The chart reads the secret with `secretKeyRef` and never creates it. A sealed file only works on the cluster it was sealed for, so each machine creates its own.
 - **Container hardening:** the chart sets `readOnlyRootFilesystem`. `/tmp` is an emptyDir volume.
 - **Credential rotation:** credentials are rotated by re-running `scripts/create-sealed-secrets.ps1` and then `scripts/deploy-https.ps1`. Database credentials are handled by the DBA.
@@ -297,8 +296,9 @@ flowchart TD
         PSH["Push to main or K8S"] --> JMAIN["job ci-main"]
         PSH --> JPUB["job publish-image"]
         MAN["Manual run"] --> JPUB
-        JPR -->|"docker build, helm lint, helm template values-dev.yaml"| CMT["Comment on the PR"]
-        JMAIN -->|"helm lint, helm template values-dev.yaml"| LINT["Lint and render result (not stored)"]
+        JPR -->|"docker build, helm lint, helm template values-dev.yaml"| CMT["Comment on the PR with each step's result"]
+        JPR -->|"upload rendered.yaml"| ART1["Artifact rendered-dev-pr-NUMBER"]
+        JMAIN -->|"helm lint, helm template values-dev.yaml"| ART2["Artifact rendered-dev-SHA"]
         JPUB -->|"Dockerfile: build and push"| HUB
     end
 ```
@@ -307,17 +307,17 @@ flowchart TD
 
 | Job | Runs when | Actions, in order | Result |
 |---|---|---|---|
-| `ci-pr` | A pull request targets `main` | 1. Checkout the repository. 2. `docker build` the `Dockerfile` with `APP_PORT=8080` and tag `fraud-poc-api:ci`, not pushed. 3. Install Helm. 4. `helm lint charts`. 5. `helm template` with `values-dev.yaml` into `rendered.yaml`. 6. Post a comment on the PR. | Comment on the PR. Nothing is pushed. |
-| `ci-main` | A push to `main`, `K8S` (its `if` is `github.event_name == 'push'`, so manual runs skip it) | 1. Checkout. 2. Install Helm. 3. `helm lint charts`. 4. `helm template` with `values-dev.yaml` into `rendered-dev.yaml`. | Lint and render result, not stored. No image is built. |
+| `ci-pr` | A pull request targets `main` | 1. Checkout the repository. 2. Docker image builds: `docker build` the `Dockerfile` with `APP_PORT=8080` and tag `fraud-poc-api:ci`, not pushed. 3. Install Helm. 4. Helm lint passed: `helm lint charts`. 5. Helm template rendered for dev: `helm template` with `values-dev.yaml` into `rendered.yaml`. 6. Upload `rendered.yaml` as artifact `rendered-dev-pr-<PR number>` (14 days), only if step 5 succeeded. 7. Comment on the PR with a tick or cross for each of steps 2, 4 and 5. The comment runs even when a check fails, so the failed check is shown. | Comment on the PR and a rendered artifact. Nothing is pushed. |
+| `ci-main` | A push to `main` or `K8S` (its `if` is `github.event_name == 'push'`, so manual runs skip it) | 1. Checkout. 2. Install Helm. 3. `helm lint charts`. 4. `helm template` with `values-dev.yaml` into `rendered-dev.yaml`. 5. Upload `rendered-dev.yaml` as artifact `rendered-dev-<commit SHA>` (14 days). | Rendered artifact. No image is built. |
 | `publish-image` | A push to `main`, `K8S`, or a manual run | 1. Checkout. 2. Log in to Docker Hub with `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. 3. Build the `Dockerfile` and push `therrons982/fraud-poc-api:<commit SHA>` and `:latest`. | Two tags pushed to Docker Hub on every push. |
 
 Points to know from this flow:
 
 - `publish-image` has no `needs:` on `ci-main`, so the image is pushed even when the Helm lint fails. The two jobs run in parallel.
 - Every push to `main` or `K8S` also moves `:latest` on Docker Hub. The local deployment does not use `:latest`.
-- The PR comment says "App started successfully" and "Helm lint & schema validation passed". The job does not start the app and does not run a schema check; only the Docker build and `helm lint` are real checks. The comment text is fixed and should be made accurate or made dynamic.
+- The PR comment lists only the three checks the job runs: "Docker image builds", "Helm lint passed" and "Helm template rendered for dev". Each line shows the outcome of its step (tick, cross, or skipped), so a failed check is visible on the PR. The comment does not say that the app started, because the job does not start it.
 - `deploy-https.ps1` reads the image built on the PC. It never reads the image tag from CI, and CI never runs the deploy script.
-- The `rendered` YAML files are not uploaded as workflow artifacts and are not printed, so the rendered output is discarded when the job ends.
+- The rendered manifests are uploaded as workflow artifacts (kept 14 days), so a reviewer can download the Kubernetes objects a PR or push would produce. Because CI renders only `values-dev.yaml`, the production and staging values are still not rendered in CI.
 
 ---
 

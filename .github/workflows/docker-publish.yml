@@ -27,30 +27,55 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Docker image
+      - name: Docker image builds
+        id: docker_build
         run: docker build --build-arg APP_PORT=8080 -t $IMAGE_NAME:$IMAGE_TAG .
 
       - name: Install Helm
         uses: azure/setup-helm@v4
 
       - name: Helm lint
+        id: helm_lint
         run: helm lint $CHART_PATH
 
-      - name: Render Helm (dev)
+      - name: Helm template rendered for dev
+        id: helm_render
         run: |
           helm template fraud-poc-api $CHART_PATH \
             -f $CHART_PATH/values-dev.yaml \
             > rendered.yaml
 
+      - name: Upload rendered manifests
+        if: steps.helm_render.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-dev-pr-${{ github.event.pull_request.number }}
+          path: rendered.yaml
+          retention-days: 14
+
+      # Runs even when an earlier step failed, so the PR shows which check broke.
       - name: Comment PR summary
+        if: always()
         uses: actions/github-script@v7
         with:
           script: |
-            const body = `✅ CI checks completed.
+            const marks = {
+              success: '✅',
+              failure: '❌',
+              cancelled: '⚪',
+              skipped: '⏭️'
+            };
+            const results = {
+              build: '${{ steps.docker_build.outcome }}',
+              lint: '${{ steps.helm_lint.outcome }}',
+              render: '${{ steps.helm_render.outcome }}'
+            };
+            const mark = (outcome) => marks[outcome] ?? '❔';
+            const body = `CI checks for this pull request:
 
-            - Docker image built
-            - App started successfully
-            - Helm lint & schema validation passed
+            - ${mark(results.build)} Docker image builds
+            - ${mark(results.lint)} Helm lint passed
+            - ${mark(results.render)} Helm template rendered for dev
             `;
             await github.rest.issues.createComment({
               issue_number: context.issue.number,
@@ -80,6 +105,13 @@ jobs:
           helm template fraud-poc-api $CHART_PATH \
             -f $CHART_PATH/values-${{ matrix.env }}.yaml \
             > rendered-${{ matrix.env }}.yaml
+
+      - name: Upload rendered manifests
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-${{ matrix.env }}-${{ github.sha }}
+          path: rendered-${{ matrix.env }}.yaml
+          retention-days: 14
 
   publish-image:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

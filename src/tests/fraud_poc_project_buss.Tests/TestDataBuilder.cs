@@ -16,7 +16,7 @@ namespace fraud_poc_project_buss.Tests
         private decimal _amount = 1000m;
         private string _currency = "ZAR";
         private string? _merchantName = "Test Merchant";
-        private string? _merchantCategory = null;
+        private string? _merchantCategory = "retail";
         private string _transactionType = "POS";
         private string? _channel = null;
         private string? _countryCode = "ZA";
