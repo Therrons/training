@@ -242,8 +242,9 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 ## 10. Deployment
 
 - **Local:** `scripts/docker-compose.traefik.postgresql.yml` brings up Traefik and PostgreSQL. Run the `fraud_poc_project` project with the `loc` environment.
-- **Container:** `Dockerfile` builds the image. The `docker-publish.yml` workflow publishes it. `scripts/deploy-https.ps1` installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS.
-- **Cloud/infra:** `charts/` (Helm). `deploy.yml` builds the image and pushes it to Docker Hub. It does not use AWS.
+- **Container:** `Dockerfile` builds the image. `scripts/deploy-https.ps1` builds it on the PC with a version tag (`<yyyyMMdd-HHmmss>-<git short SHA>`), then installs it into a local Kubernetes cluster (Rancher Desktop) over HTTPS. Add `-Push` to also push that tag to Docker Hub (needs `docker login` first).
+- **CI (`docker-publish.yml`):** on pull requests to `main`, the workflow builds the image, lints the Helm chart and renders it for `dev`, then comments on the PR. On pushes to `main`, `Docker` and `K8s`, and on manual runs, it lints and renders the chart and the `publish-image` job builds the image and pushes it to Docker Hub as `therrons982/fraud-poc-api` with the commit SHA and `latest` tags. The job uses the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets. It does not run on pull requests.
+- **Cloud/infra:** `charts/` (Helm). The pipeline does not use AWS.
 - **Secrets in Kubernetes:** the Sealed Secrets controller (installed in `kube-system` by `scripts/up-local.ps1`) decrypts a SealedSecret into the Kubernetes secret `fraud-poc-api-secrets`. `scripts/create-sealed-secrets.ps1` prompts for the six credentials, generates `JWT_SECRET`, seals the secret for the local cluster, and saves the result to `deploy/local/sealed-secret.yaml` (git-ignored). The chart reads the secret with `secretKeyRef` and never creates it. A sealed file only works on the cluster it was sealed for, so each machine creates its own.
 - **Container hardening:** the chart sets `readOnlyRootFilesystem`. `/tmp` is an emptyDir volume.
 - **Credential rotation:** credentials are rotated by re-running `scripts/create-sealed-secrets.ps1` and then `scripts/deploy-https.ps1`. Database credentials are handled by the DBA.
@@ -264,11 +265,58 @@ Coverage is collected with Coverlet using `src/tests/coverlet.runsettings`. The 
 | Kafka | `bitnamilegacy/kafka:3.9.0` | Transaction event stream | Docker Hub |
 | Kafka UI | `provectuslabs/kafka-ui:latest` | Kafka administration in the browser | Docker Hub |
 | Traefik | `traefik:v3.6` (main Compose file) | Reverse proxy and HTTPS entry point | Docker Hub |
-| Fraud API image | `therrons982/fraud-poc-api:latest` | The application | Docker Hub (`pullPolicy: Always`) |
+| Fraud API image | `therrons982/fraud-poc-api:<version>` (built by `deploy-https.ps1`, or the commit SHA from CI). The chart default is still `latest`, which the deploy script overrides. | The application | Docker Hub (pushed by the `publish-image` job or `deploy-https.ps1 -Push`). The cluster uses the image on the PC with `pullPolicy: IfNotPresent`. |
 | .NET SDK | .NET 10 | Build and test | Microsoft (installed on the PC) |
 | NuGet packages | `src/nuget-packages` | Build and test | Offline, bundled with the repository |
 
-Every PC that sets up the solution needs the internet for the first run. Later runs also need it, because the Fraud API image is pulled on every deployment (`pullPolicy: Always`) and Docker pulls any image not already on the PC.
+Every PC that sets up the solution needs the internet for the first run. Later runs also need it, because Docker pulls any base image not already on the PC. The Fraud API image is built on the PC by `deploy-https.ps1`, so it is not pulled from Docker Hub for a local deployment.
+
+### 10.2 Deployment flow and workflow actions
+
+Two paths exist and they do not call each other. The local path is started by hand with `scripts/deploy-https.ps1`. 
+The CI path is started by GitHub when code is pushed or a pull request is opened. The CI path never deploys to the cluster.
+
+```mermaid
+flowchart TD
+    HUB[("Docker Hub: therrons982/fraud-poc-api")]
+
+    subgraph LOCAL["Local deployment (run by hand on the PC)"]
+        SS["scripts/create-sealed-secrets.ps1<br/>(once per cluster)"] -->|writes| SF["deploy/local/sealed-secret.yaml"]
+        CERT["certs/localhost.crt and localhost.key"] -->|read by| DEP
+        SF -->|read by| DEP
+        DEP["scripts/deploy-https.ps1"] -->|"1. docker build"| DF["Dockerfile"]
+        DF --> IMG["Local image with generated tag"]
+        DEP -->|"2. helm upgrade --install"| CH["charts/ with values-localhost-https.yaml"]
+        CH --> K8S["Kubernetes namespace fraud-poc-api"]
+        DEP -->|"3. kubectl apply secret, create TLS secret, rollout restart"| K8S
+        DEP -.->|"only with -Push: docker push"| HUB
+    end
+
+    subgraph CI[".github/workflows/docker-publish.yml"]
+        PRE["Pull request to main"] --> JPR["job ci-pr"]
+        PSH["Push to main, Docker or K8s, or manual run"] --> JMAIN["job ci-main"]
+        PSH --> JPUB["job publish-image"]
+        JPR -->|"docker build, helm lint, helm template values-dev.yaml"| CMT["Comment on the PR"]
+        JMAIN -->|"helm lint, helm template values-dev.yaml"| LINT["Lint and render result (not stored)"]
+        JPUB -->|"Dockerfile: build and push"| HUB
+    end
+```
+
+**Actions per GitHub job** (the current `docker-publish.yml`, commit `60afe67b`, which is not yet pushed to GitHub):
+
+| Job | Runs when | Actions, in order | Result |
+|---|---|---|---|
+| `ci-pr` | A pull request targets `main` | 1. Checkout the repository. 2. `docker build` the `Dockerfile` with `APP_PORT=8080` and tag `fraud-poc-api:ci`, not pushed. 3. Install Helm. 4. `helm lint charts`. 5. `helm template` with `values-dev.yaml` into `rendered.yaml`. 6. Post a comment on the PR. | Comment on the PR. Nothing is pushed. |
+| `ci-main` | A push to `main`, `Docker` or `K8s`, or a manual run (only the push events, because of its `if`) | 1. Checkout. 2. Install Helm. 3. `helm lint charts`. 4. `helm template` with `values-dev.yaml` into `rendered-dev.yaml`. | Lint and render result, not stored. No image is built. |
+| `publish-image` | A push to `main`, `Docker` or `K8s`, or a manual run | 1. Checkout. 2. Log in to Docker Hub with `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`. 3. Build the `Dockerfile` and push `therrons982/fraud-poc-api:<commit SHA>` and `:latest`. | Two tags pushed to Docker Hub on every push. |
+
+Points to know from this flow:
+
+- `publish-image` has no `needs:` on `ci-main`, so the image is pushed even when the Helm lint fails. The two jobs run in parallel.
+- Every push to `Docker` or `K8s` also moves `:latest` on Docker Hub. The local deployment does not use `:latest`.
+- The PR comment says "App started successfully" and "Helm lint & schema validation passed". The job does not start the app and does not run a schema check; only the Docker build and `helm lint` are real checks. The comment text is fixed and should be made accurate or made dynamic.
+- `deploy-https.ps1` reads the image built on the PC. It never reads the image tag from CI, and CI never runs the deploy script.
+- The `rendered` YAML files are not uploaded as workflow artifacts and are not printed, so the rendered output is discarded when the job ends.
 
 ---
 
