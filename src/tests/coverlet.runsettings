@@ -20,8 +20,6 @@
             [fraud_poc_project_buss]*Dto.*,
             [fraud_poc_project_buss]*Helper.*,
             [fraud_poc_project_repo]*.DBConnection*,
-            [fraud_poc_project_repo]*.FraudRepositoryException*,
-            [fraud_poc_project_repo]*.FraudRepository,
             [fraud_poc_project_repo]*.FraudProducer,
             [fraud_poc_project]*.Kafka.Consumer.*,
             [fraud_poc_project]*.Controllers.LoadSimulatorController*,
@@ -66,8 +64,6 @@
                 <Function>^fraud_poc_project_buss\.Helper\..*</Function>
                 <Function>^fraud_poc_project_buss\.Dto\..*</Function>
                 <Function>^fraud_poc_project_repo\.Connection\.DBConnection\..*</Function>
-                <Function>^fraud_poc_project_repo\.Exceptions\.FraudRepositoryException\..*</Function>
-                <Function>^fraud_poc_project_repo\.FraudRepository\..*</Function>
                 <Function>^fraud_poc_project_repo\.Kafka\.FraudProducer\..*</Function>
                 <Function>^fraud_poc_project\.Kafka\.Consumer\..*</Function>
                 <Function>^fraud_poc_project\.Controllers\.LoadSimulatorController\..*</Function>

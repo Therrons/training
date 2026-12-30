@@ -1,6 +1,7 @@
 ﻿using fraud_poc_project.Controllers;
 using fraud_poc_project.Interfaces;
 using fraud_poc_project.Kafka.Consumer;
+using fraud_poc_project.Security;
 using fraud_poc_project.Services;
 using fraud_poc_project.Settings;
 using fraud_poc_project_buss;
@@ -26,7 +27,7 @@ namespace fraud_poc_project.Configuration
 {
     public static class ServiceConfiguration
     {
-        private static Environment_Variables envVariables;
+        private static Environment_Variables envVariables = null!;
 
         public static void AddServices_AddDI(this WebApplicationBuilder builder)
         {
@@ -48,7 +49,8 @@ namespace fraud_poc_project.Configuration
 
         private static void RegisterRetryPipeline(WebApplicationBuilder builder)
         {
-            var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>();
+            var resilienceSettings = builder.Configuration.GetSection("ResiliencePipeLineSettings").Get<ResiliencePipeLineSettings>()
+                ?? throw new InvalidOperationException("ResiliencePipeLineSettings section is missing from configuration.");
 
             builder.Services.AddResiliencePipeline("exception", x =>
             {
@@ -73,8 +75,9 @@ namespace fraud_poc_project.Configuration
         #region Database Operations
         private static string BuildDatabaseConnectionString(WebApplicationBuilder builder)
         {
-            var isLocal = true; // builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
-            var isRancher = true; // builder.Environment.EnvironmentName.Equals("RELEASE", StringComparison.InvariantCultureIgnoreCase);
+            // Local and Rancher Desktop connections run without SSL. Every other environment requires SSL.
+            var isLocal = builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
+            var isRancher = builder.Environment.EnvironmentName.Equals("RELEASE", StringComparison.InvariantCultureIgnoreCase);
 
             var connectionString = new StringBuilder();
             connectionString.Append($"Server={envVariables.DBHost};");
@@ -84,7 +87,7 @@ namespace fraud_poc_project.Configuration
             connectionString.Append($"Pooling=true;");
             connectionString.Append($"Connection Lifetime=0;");
 
-            connectionString.Append((isLocal || isRancher) ? "SSLMode=Disable;" : "SSLMode=Require;");
+            connectionString.Append(SslModeFor(isLocal, isRancher));
             connectionString.Append("Trust Server Certificate = true;");
 
             var result = connectionString.ToString();
@@ -102,10 +105,24 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddScoped<IConfiguration>(p => builder.Configuration);
         }
 
+        /// <summary>
+        /// SSL is turned off only for local and Rancher Desktop connections. Every other environment requires it.
+        /// </summary>
+        public static string SslModeFor(bool isLocal, bool isRancher) =>
+            (isLocal || isRancher) ? "SSLMode=Disable;" : "SSLMode=Require;";
+
+        /// <summary>
+        /// Returns true when the configuration asks for the database to be created on startup ("yes" or "true", any case).
+        /// </summary>
+        public static bool ShouldCreateDatabase(string? flag)
+        {
+            var value = flag?.ToLowerInvariant();
+            return value == "yes" || value == "true";
+        }
+
         private static void SetupDatabase(WebApplicationBuilder builder)
         {
-            var createDbFlag = builder.Configuration["Database:CreateDatabaseOnStartup"]?.ToLowerInvariant();
-            if (createDbFlag == "yes" || createDbFlag == "true")
+            if (ShouldCreateDatabase(builder.Configuration["Database:CreateDatabaseOnStartup"]))
             {
                 builder.Services.ConfigureDatabaseServices(builder, builder.Configuration);
             }
@@ -151,7 +168,8 @@ namespace fraud_poc_project.Configuration
             builder.Services.AddScoped<IJwtService, JwtService>();
 
             var jwtSettings = builder.Configuration.GetSection("JwtSettings");
-            var secret = jwtSettings["Secret"] ?? throw new InvalidOperationException("JWT Secret not configured");
+            var secret = ValidateJwtSecret(jwtSettings["Secret"]);
+
             var key = System.Text.Encoding.ASCII.GetBytes(secret);
 
             builder.Services.AddAuthentication(options =>
@@ -174,14 +192,34 @@ namespace fraud_poc_project.Configuration
                 };
             });
 
-            builder.Services.AddAuthorization();
+            builder.Services.AddAuthorization(options =>
+            {
+                options.AddPolicy(nameof(AppPolicies.Analyst), policy => policy.RequireRole(AppRoles.Analyst));
+                options.AddPolicy(nameof(AppPolicies.Admin), policy => policy.RequireRole(AppRoles.Admin));
+                // RequireRole with several roles is satisfied by any one of them.
+                options.AddPolicy(nameof(AppPolicies.AnalystOrAdmin), policy => policy.RequireRole(AppRoles.Analyst, AppRoles.Admin));
+            });
+        }
+
+        /// <summary>
+        /// Returns the JWT signing key if it is usable. Refuses a missing, short or placeholder key:
+        /// a key that is public or guessable lets anyone forge tokens.
+        /// </summary>
+        public static string ValidateJwtSecret(string? secret)
+        {
+            if (string.IsNullOrWhiteSpace(secret) || secret.Length < 32 || secret.StartsWith("your-super-duper", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException("JwtSettings:Secret must be set to at least 32 characters. Supply it through the JwtSettings__Secret environment variable.");
+
+            return secret;
         }
 
         private static void RegisterTestOnlyControllers(WebApplicationBuilder builder)
         {
             if (ExtensionsHelper.IsDebugMode)
             {
+#if DEBUG
                 builder.Services.AddTransient<LoadSimulatorController>();
+#endif
                 builder.Services.AddTransient<FraudController>();
             }
         }

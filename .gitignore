@@ -11,6 +11,7 @@
 
 # Local secrets — never commit
 .env
+scripts/.env
 
 # Terraform — never commit state, lock, or real var files
 **/.terraform/
@@ -27,18 +28,36 @@ terraform.tfvars
 !memory-bank/
 !memory-bank/*.md
 
-# Claude Flow working folders — every .claude-flow directory at any depth
-.claude-flow/
-
 # Misc
 /src/Kafka/src/nuget-packages
+/.claude-flow
 /Traefik Kakfa Installation/run traefik kafka ui.txt
 /Deployment_Flow.docx
 /.gitignore
+secrets.json
+/charts/.claude-flow
 /nuget-config/TestResults
-/src/tests/TestResults
+/src/.claude-flow/session-state.json
+/src/fraud_poc_project_ui/database/.claude-flow
 /src/tests/code_coverage_results.xml
 /src/tests/coverage_run_command_results.txt
+/src/tests/coverlet.runsettings
+/src/tests/TestResults/.claude-flow/session-state.json
+/src/tests/TestResults/diag.datacollector.26-12-04_11-37-09_57011_5.log
+/src/tests/TestResults/diag.host.26-12-04_11-37-13_63861_5.log
+/src/tests/TestResults/diag.log
+/src/fraud_poc_project_ui/.claude-flow
+/src/tests/fraud_poc_project.Tests/.claude-flow
+/src/tests/.claude-flow
+/src/tests/fraud_poc_project.Tests/Integration/Fixtures/.claude-flow
 /src/tests/Unit_Test_Results.txt
-/src/fraud_poc_project_ui/secrets.json
-/Workflow.docx
+/src/tests/fraud_poc_project_buss.Tests/.claude-flow
+/src/tests/fraud_poc_project_buss.Tests/CoverageGapTests.cs
+/Terraform Template/.claude-flow
+/Terraform Template/.terraform.lock.hcl
+/Terraform Template/DRAFT_steps_2_3.md
+
+# Sealed Secrets output for this PC (per cluster; re-created by scripts/create-sealed-secrets.ps1)
+/deploy/local/sealed-secret.yaml
+/.github/workflows/deploy.yml
+/src/tests/code_coverage.xml

@@ -6,11 +6,11 @@
         public bool CreateDatabaseOnStartup { get; init; }
 
         // Folder containing the SQL setup scripts (used when CreateDatabaseOnStartup is true).
-        public string ScriptsFolder { get; init; }
+        public string ScriptsFolder { get; init; } = string.Empty;
 
-        public string ConnectionStringReadWrite { get; init; }
+        public string ConnectionStringReadWrite { get; init; } = string.Empty;
 
-        public string DBSchema { get; init; }
+        public string DBSchema { get; init; } = string.Empty;
     }
 }
 

@@ -294,7 +294,7 @@ KAFKA OPERATIONS:
 
     public class RuleMetrics
     {
-        public string RuleCode { get; set; }
+        public string RuleCode { get; set; } = string.Empty;
         public long ExecutionCount { get; set; }
         public long TriggeredCount { get; set; }
         public long TotalExecutionTime { get; set; }
@@ -308,7 +308,7 @@ KAFKA OPERATIONS:
 
     public class OperationMetrics
     {
-        public string OperationType { get; set; }
+        public string OperationType { get; set; } = string.Empty;
         public long Count { get; set; }
         public long TotalTime { get; set; }
         public List<long> Times { get; set; } = new();

@@ -25,7 +25,7 @@ namespace fraud_poc_project.Configuration
                 Options.Create(brokerSettings.Value),
                 preFlightLogger);
 
-            BrokerHealthCheckResult healthResult = null;
+            BrokerHealthCheckResult? healthResult = null;
             try
             {
                 healthResult = await preFlightHealthCheck.WaitForBrokerReadyWithFallbackAsync(

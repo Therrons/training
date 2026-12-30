@@ -77,23 +77,9 @@ cors:
     - Accept
     - Origin
 
-# AWS External Secrets (optional): create a K8s Secret from AWS Secrets Manager/SSM
-externalSecrets:
-  enabled: false
-  # You must create a (Cluster)SecretStore named below, with AWS auth details (IRSA, access key, etc.)
-  secretStoreRef:
-    kind: ClusterSecretStore
-    name: aws-secrets
-  # The K8s Secret to be created by ExternalSecrets, later used by the Deployment
+# Kubernetes Secret with the sensitive settings, created with Sealed Secrets (see values.yaml).
+secrets:
   k8sSecretName: fraud-poc-api-secrets
-  # Map of keys to pull from AWS; change "remoteKey" to the actual AWS secret name or SSM path.
-  data:
-    - secretKey: DB_Id
-      remoteRef:
-        key: /fraud-poc-api/dev/db/id
-    - secretKey: DB_Secret
-      remoteRef:
-        key: /fraud-poc-api/dev/db/secret
 
 resources:
   requests:
@@ -104,4 +90,5 @@ resources:
     memory: 512Mi
 
 serviceAccount:
-  iamRoleArn: "arn:aws:iam::YOUR_DEV_ACCOUNT_ID:role/fraud-poc-api-dev-service-role"  # Replace with your AWS dev account role
+  create: true
+  name: fraud-poc-api-sa

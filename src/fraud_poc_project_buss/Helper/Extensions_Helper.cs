@@ -43,6 +43,7 @@ namespace fraud_poc_project_buss.Helper
         // required fields filled in. 
         public static void ValidateOptions<T>(T options)
         {
+            ArgumentNullException.ThrowIfNull(options);
             var validationContext = new ValidationContext(options);
             var validationResults = new List<ValidationResult>();
             if (Validator.TryValidateObject(options, validationContext, validationResults,

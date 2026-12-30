@@ -15,9 +15,9 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
     /// </summary>
     public class ApiTestFixture : IAsyncLifetime
     {
-        private WebApplicationFactory<Program> _factory;
-        public HttpClient Client { get; private set; }
-        public string JwtToken { get; private set; }
+        private WebApplicationFactory<Program> _factory = null!;
+        public HttpClient Client { get; private set; } = null!;
+        public string JwtToken { get; private set; } = string.Empty;
 
         public async Task InitializeAsync()
         {
@@ -29,8 +29,8 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
             Environment.SetEnvironmentVariable("DB_NAME", "fraud_db");   // Use the correct database name
             Environment.SetEnvironmentVariable("DB_USERNAME", "postgres");
             Environment.SetEnvironmentVariable("DB_PASSWORD", "postgres");
-            Environment.SetEnvironmentVariable("API_USERNAME", "fraud-analyst");  // API authentication credential
-            Environment.SetEnvironmentVariable("API_PASSWORD", "SecurePass123!");  // API authentication credential
+            Environment.SetEnvironmentVariable("API_USERNAME", "1:fraud-analyst,2:fraud-admin,3:fraud-analyst-or-admin");  // API authentication credentials
+            Environment.SetEnvironmentVariable("API_PASSWORD", "SecurePass123!,AdminPass456!,MixedPass789!");  // one password per entry, same order
 
             // Create test web application factory with test configuration
             _factory = new WebApplicationFactory<Program>()
@@ -53,13 +53,13 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
                         config.AddInMemoryCollection(new Dictionary<string, string?>
                         {
                             // JWT configuration for test - MUST match appsettings.LOC.json values
-                            ["JwtSettings:Secret"] = "your-super-duper-secret-key-of-min-32-characters-long",
+                            ["JwtSettings:Secret"] = "local-dev-only-jwt-signing-key-0123456789",
                             ["JwtSettings:Issuer"] = "fraud-poc-api",
                             ["JwtSettings:Audience"] = "fraud-poc-api-client",
                             ["JwtSettings:ExpirationMinutes"] = "60",
                             // API authentication credentials for test
-                            ["API_USERNAME"] = "fraud-analyst",
-                            ["API_PASSWORD"] = "SecurePass123!",
+                            ["API_USERNAME"] = "1:fraud-analyst,2:fraud-admin,3:fraud-analyst-or-admin",
+                            ["API_PASSWORD"] = "SecurePass123!,AdminPass456!,MixedPass789!",
                             // Kafka configuration for test
                             ["KafkaSettings:BrokerSettings:BootstrapServers"] = "localhost:9094",
                             ["KafkaSettings:BrokerSettings:SaslMechanism"] = "Plain",
@@ -124,13 +124,13 @@ namespace fraud_poc_project.Tests.Integration.Fixtures
         private class LoginResponse
         {
             [JsonPropertyName("token")]
-            public string Token { get; set; }
+            public string Token { get; set; } = string.Empty;
 
             [JsonPropertyName("expiresIn")]
-            public string ExpiresIn { get; set; }  // Accept as string since API returns it as a string
+            public string ExpiresIn { get; set; } = string.Empty;  // Accept as string since API returns it as a string
 
             [JsonPropertyName("tokenType")]
-            public string TokenType { get; set; }
+            public string TokenType { get; set; } = string.Empty;
         }
     }
 

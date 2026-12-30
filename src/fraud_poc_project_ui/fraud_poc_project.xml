@@ -4,6 +4,22 @@
         <name>fraud_poc_project</name>
     </assembly>
     <members>
+        <member name="M:fraud_poc_project.Configuration.ServiceConfiguration.SslModeFor(System.Boolean,System.Boolean)">
+            <summary>
+            SSL is turned off only for local and Rancher Desktop connections. Every other environment requires it.
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Configuration.ServiceConfiguration.ShouldCreateDatabase(System.String)">
+            <summary>
+            Returns true when the configuration asks for the database to be created on startup ("yes" or "true", any case).
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Configuration.ServiceConfiguration.ValidateJwtSecret(System.String)">
+            <summary>
+            Returns the JWT signing key if it is usable. Refuses a missing, short or placeholder key:
+            a key that is public or guessable lets anyone forge tokens.
+            </summary>
+        </member>
         <member name="T:fraud_poc_project.Controllers.LoadSimulatorController">
             <summary>
             Produces synthetic transaction events to Kafka to simulate load.
@@ -17,6 +33,45 @@
         <member name="T:fraud_poc_project.Exceptions.AuthenticationException">
             <summary>
             Thrown when authentication/JWT operations fail
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Interfaces.IAuthenticationService.Authenticate(System.String,System.String)">
+            <summary>
+            Returns the policy of the matching API credential, or null when none match.
+            </summary>
+        </member>
+        <member name="T:fraud_poc_project.Services.ApiCredential">
+            <summary>
+            One API login. The policy comes from the number before ':' in API_USERNAME.
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Services.ApiCredential.#ctor(fraud_poc_project.Security.AppPolicies,System.String,System.String)">
+            <summary>
+            One API login. The policy comes from the number before ':' in API_USERNAME.
+            </summary>
+        </member>
+        <member name="T:fraud_poc_project.Services.AuthenticationService">
+            <summary>
+            Checks API logins against the credentials in API_USERNAME and API_PASSWORD.
+            API_USERNAME is a comma-separated list of "policy:username" entries, for example
+            "1:analyst,2:admin". API_PASSWORD is a comma-separated list with one password per entry,
+            in the same order. Passwords must not contain commas.
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Services.AuthenticationService.ParseCredentials(System.String,System.String)">
+            <summary>
+            Splits the two configuration values into credentials. Error messages never include the values.
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Services.AuthenticationService.Authenticate(System.String,System.String)">
+            <summary>
+            Returns the policy of the matching credential, or null when no credential matches.
+            </summary>
+        </member>
+        <member name="M:fraud_poc_project.Services.JwtService.RolesFor(fraud_poc_project.Security.AppPolicies)">
+            <summary>
+            Maps an API policy to the role claims in the token. AnalystOrAdmin is granted both roles,
+            so a token for it satisfies the Analyst, Admin and AnalystOrAdmin policies.
             </summary>
         </member>
     </members>

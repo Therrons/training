@@ -26,7 +26,7 @@ namespace fraud_poc_project.Kafka.Consumer
 {
     public class FraudConsumerWorker : ITransactionEventHandler
     {
-        private IConsumer<string, byte[]> _consumer;
+        private IConsumer<string, byte[]>? _consumer;
         private readonly FraudKafkaBrokerSettings _brokerOptions;
         private readonly FraudKafkaConsumerSettings _consumerOptions;
         private readonly AppSettings _appSettings;
@@ -158,7 +158,7 @@ namespace fraud_poc_project.Kafka.Consumer
             {
                 try
                 {
-                    var consumeResult = _consumer.Consume(TimeSpan.FromMilliseconds(_consumerOptions.ConsumeMessageIntervalMs));
+                    var consumeResult = _consumer!.Consume(TimeSpan.FromMilliseconds(_consumerOptions.ConsumeMessageIntervalMs));
 
                     if (consumeResult?.Message is not null)
                     {
@@ -185,7 +185,7 @@ namespace fraud_poc_project.Kafka.Consumer
                             trigger = "size";
                         else if (timeExpired)
                             trigger = "timeout";
-                        else if (consumeResult.IsPartitionEOF)
+                        else if (consumeResult?.IsPartitionEOF == true)
                             trigger = "eof";
 
                         _logger.LogInformationOnly(
@@ -245,7 +245,7 @@ namespace fraud_poc_project.Kafka.Consumer
                 .Select(g => new TopicPartitionOffset(g.Key, new Offset(g.Max(r => r.Offset.Value) + 1)))
                 .ToList();
 
-            _consumer.Commit(offsets);
+            _consumer!.Commit(offsets);
             _logger.LogDebug("Committed offsets for {PartitionCount} partition(s)", offsets.Count);
         }
 
@@ -261,7 +261,7 @@ namespace fraud_poc_project.Kafka.Consumer
             {
                 // Malformed payloads go to the DLT as raw text. Retrying them would fail the batch forever and block the partition.
                 var raw = consumeResult.Message.Value is null ? string.Empty : Encoding.UTF8.GetString(consumeResult.Message.Value);
-                TransactionEvent transactionEvent;
+                TransactionEvent? transactionEvent;
                 try
                 {
                     transactionEvent = JsonConvert.DeserializeObject<TransactionEvent>(raw);
@@ -427,16 +427,14 @@ namespace fraud_poc_project.Kafka.Consumer
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             var linkedToken = linkedCts.Token;
 
-            int iTotal = messages?.Count ?? 0;
-
-            if (iTotal > 0)
+            if (messages is { Count: > 0 } batch)
             {
-                for (int i = 0; i < iTotal; i++)
+                for (int i = 0; i < batch.Count; i++)
                 {
                     if (linkedToken.IsCancellationRequested) { return; }
 
-                    if (messages[i].transactionEvent == null) continue;
-                    var msg = messages[i];
+                    if (batch[i].transactionEvent == null) continue;
+                    var msg = batch[i];
                     try
                     {
                         await HandleTransactionAsync(msg, linkedToken).ConfigureAwait(false);
@@ -464,8 +462,7 @@ namespace fraud_poc_project.Kafka.Consumer
             using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             var linkedToken = linkedCts.Token;
 
-            int iTotal = messages?.Count ?? 0;
-            if (iTotal == 0) return;
+            if (messages is null || messages.Count == 0) return;
 
             var parallelOptions = new ParallelOptions
             {

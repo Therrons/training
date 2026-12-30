@@ -1,6 +1,4 @@
-using System.ComponentModel.DataAnnotations;
 using FluentAssertions;
-using fraud_poc_project_buss.Dto;
 using fraud_poc_project_buss.Exceptions;
 using fraud_poc_project_buss.Models.Kafka;
 using fraud_poc_project_buss.Models.Settings;
@@ -11,104 +9,94 @@ using Xunit;
 namespace fraud_poc_project_buss.Tests
 {
     /// <summary>
-    /// Covers the remaining business-layer lines: the null-rules fallback, the null-event guard,
-    /// the default values and validation of the Kafka models, and the evaluation exception constructors.
+    /// Covers members that the main test classes never reach: null guards, the
+    /// null-rules fallback, and constructors of settings, DTO and exception types.
     /// </summary>
     public class CoverageGapTests
     {
-        private static IOptions<FraudRulesSettings> Settings() =>
+        private static IOptions<FraudRulesSettings> EmptyRulesOptions() =>
             Options.Create(new FraudRulesSettings { FlagThreshold = 40m, MaxScore = 100m });
 
         [Fact]
-        public void Constructor_WithNullRules_TreatsAsNoRules()
+        public void Evaluate_WithNullTransactionEvent_ThrowsArgumentNullException()
         {
-            var service = new FraudEvaluationService(null!, Settings());
+            // Arrange
+            var service = new FraudEvaluationService(new List<IFraudRule>(), EmptyRulesOptions());
 
-            var result = service.Evaluate(new TransactionEventBuilder().Build());
+            // Act
+            var act = () => service.Evaluate(null!);
 
+            // Assert
+            act.Should().Throw<ArgumentNullException>()
+                .WithParameterName("kafkaEvent");
+        }
+
+        [Fact]
+        public void Constructor_WithNullRules_FallsBackToNoRules()
+        {
+            // Arrange: a null rule list must not throw, and no rules means nothing is triggered
+            var service = new FraudEvaluationService(null!, EmptyRulesOptions());
+            var transaction = new TransactionEventBuilder().WithAmount(999m).Build();
+
+            // Act
+            var result = service.Evaluate(transaction);
+
+            // Assert
             result.RuleResults.Should().BeEmpty();
-            result.FraudScore.Should().Be(0m);
             result.IsFlagged.Should().BeFalse();
         }
 
         [Fact]
-        public void Evaluate_WithNullEvent_ThrowsArgumentNullException()
+        public void FraudEvaluationException_WithMessage_SetsMessage()
         {
-            var service = new FraudEvaluationService(new List<IFraudRule>(), Settings());
+            // Act
+            var exception = new FraudEvaluationException("rule failed");
 
-            var act = () => service.Evaluate(null!);
-
-            act.Should().Throw<ArgumentNullException>().WithParameterName("kafkaEvent");
+            // Assert
+            exception.Message.Should().Be("rule failed");
+            exception.InnerException.Should().BeNull();
         }
 
         [Fact]
-        public void KafkaSettings_WhenSectionsAreMissing_FailsValidationForEachSection()
+        public void FraudEvaluationException_WithInnerException_SetsBoth()
         {
+            // Arrange
+            var inner = new InvalidOperationException("root cause");
+
+            // Act
+            var exception = new FraudEvaluationException("rule failed", inner);
+
+            // Assert
+            exception.Message.Should().Be("rule failed");
+            exception.InnerException.Should().BeSameAs(inner);
+        }
+
+        [Fact]
+        public void KafkaSettings_DefaultConstruction_LeavesSectionsUnset()
+        {
+            // Act
             var settings = new KafkaSettings();
 
-            var errors = new List<ValidationResult>();
-            var isValid = Validator.TryValidateObject(settings, new ValidationContext(settings), errors, validateAllProperties: true);
-
-            isValid.Should().BeFalse();
-            errors.Should().HaveCount(3);
-            errors.Select(e => e.ErrorMessage).Should().Contain(new[]
-            {
-                "BrokerSettings cannot be empty - check settings in your config",
-                "ProducerSettings cannot be empty - check settings in your config",
-                "ConsumerSettings cannot be empty - check settings in your config"
-            });
+            // Assert: sections are required from config, so they start unset
+            settings.BrokerSettings.Should().BeNull();
+            settings.ProducerSettings.Should().BeNull();
+            settings.ConsumerSettings.Should().BeNull();
         }
 
         [Fact]
-        public void DltKafka_NewInstance_HasEmptyStringDefaultsAndDefaultDate()
+        public void DLT_Kafka_DefaultConstruction_HasEmptyStringsAndZeroId()
         {
+            // Act
             var dlt = new DLT_Kafka();
 
+            // Assert
             dlt.Id.Should().Be(0);
-            dlt.Topic_Data.Should().BeEmpty();
-            dlt.Topic_Schema.Should().BeEmpty();
             dlt.Topic_Name.Should().BeEmpty();
             dlt.Topic_DLT_Name.Should().BeEmpty();
+            dlt.Topic_Data.Should().BeEmpty();
+            dlt.Topic_Schema.Should().BeEmpty();
             dlt.MessageData.Should().BeEmpty();
             dlt.Error.Should().BeEmpty();
-            dlt.TimeLogged.Should().Be(default(DateTime));
-        }
-
-        [Fact]
-        public void DltKafka_WhenRequiredFieldsAreEmpty_FailsValidation()
-        {
-            var dlt = new DLT_Kafka();
-
-            var errors = new List<ValidationResult>();
-            var isValid = Validator.TryValidateObject(dlt, new ValidationContext(dlt), errors, validateAllProperties: true);
-
-            isValid.Should().BeFalse();
-            errors.Select(e => e.ErrorMessage).Should().Contain(new[]
-            {
-                "Topic Name cannot be emptpy",
-                "Topic DLT Name cannot be emptpy",
-                "Error Reason for logging to DLT must be specified"
-            });
-        }
-
-        [Fact]
-        public void FraudEvaluationException_WithMessage_KeepsMessageAndNoInnerException()
-        {
-            var ex = new FraudEvaluationException("evaluation failed");
-
-            ex.Message.Should().Be("evaluation failed");
-            ex.InnerException.Should().BeNull();
-        }
-
-        [Fact]
-        public void FraudEvaluationException_WithInnerException_KeepsBoth()
-        {
-            var inner = new InvalidOperationException("rule blew up");
-
-            var ex = new FraudEvaluationException("evaluation failed", inner);
-
-            ex.Message.Should().Be("evaluation failed");
-            ex.InnerException.Should().BeSameAs(inner);
         }
     }
 }

@@ -43,7 +43,7 @@ public class Program
         builder.Services.Configure<ForwardedHeadersOptions>(options =>
         {
             options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-            options.KnownNetworks.Clear();
+            options.KnownIPNetworks.Clear();
             options.KnownProxies.Clear();
 
             foreach (var proxy in builder.Configuration.GetSection("ForwardedHeaders:KnownProxies").GetChildren())
@@ -64,7 +64,7 @@ public class Program
             "Docker Build Version: UNKNOWN";
 
 #if DEBUG
-        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string> { { "file_Path_Name", Path.Combine(writeDir, FileName) } });
+        builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { { "file_Path_Name", Path.Combine(writeDir, FileName) } });
 #endif
 
         var isLocal = builder.Environment.EnvironmentName.Contains("loc", StringComparison.InvariantCultureIgnoreCase);
@@ -97,13 +97,12 @@ public class Program
 
         app.UseAuthentication();
         app.UseAuthorization();
-        app.UseSwagger();
-
-        // Restrict Swagger UI submit methods in production
-        if (!isLocal)
-            app.UseSwaggerUI(settings => settings.SupportedSubmitMethods([SubmitMethod.Get, SubmitMethod.Post, SubmitMethod.Put]));
-        else
+        // Swagger is only served for local development, never in deployed environments.
+        if (isLocal)
+        {
+            app.UseSwagger();
             app.UseSwaggerUI(c => c.DefaultModelRendering(ModelRendering.Example));
+        }
 
         app.ConfigureHealthChecks();
 

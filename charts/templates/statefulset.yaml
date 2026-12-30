@@ -39,17 +39,20 @@ spec:
             - name: BUILD_VERSION
               value: {{ .Values.env.BUILD_VERSION | quote }}
             {{- end }}
-            {{- if and .Values.externalSecrets.enabled .Values.externalSecrets.k8sSecretName }}
-            - name: DB_Id
+            {{- if .Values.secrets.k8sSecretName }}
+            {{- range $key := list "DB_USERNAME" "DB_PASSWORD" "KAFKA_USER" "KAFKA_PASSWORD" "API_USERNAME" "API_PASSWORD" }}
+            - name: {{ $key }}
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.externalSecrets.k8sSecretName }}
-                  key: DB_Id
-            - name: DB_Secret
+                  name: {{ $.Values.secrets.k8sSecretName }}
+                  key: {{ $key }}
+            {{- end }}
+            # JWT signing key: the app reads JwtSettings:Secret, so the JWT_SECRET key is exposed under that name.
+            - name: JwtSettings__Secret
               valueFrom:
                 secretKeyRef:
-                  name: {{ .Values.externalSecrets.k8sSecretName }}
-                  key: DB_Secret
+                  name: {{ $.Values.secrets.k8sSecretName }}
+                  key: JWT_SECRET
             {{- end }}
           readinessProbe:
             httpGet:
@@ -65,9 +68,17 @@ spec:
             periodSeconds: {{ .Values.probes.livenessPeriodSeconds }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
+          securityContext:
+            readOnlyRootFilesystem: {{ .Values.securityContext.readOnlyRootFilesystem }}
           volumeMounts:
+            # Writable scratch space when the root filesystem is read-only
+            - name: tmp
+              mountPath: /tmp
             - name: data
               mountPath: {{ .Values.persistence.mountPath }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
   volumeClaimTemplates:
     - metadata:
         name: data

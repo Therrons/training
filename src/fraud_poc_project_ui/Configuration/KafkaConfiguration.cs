@@ -27,8 +27,13 @@ namespace fraud_poc_project.Configuration
                 throw new InvalidOperationException("Kafka broker settings are not configured.");
             else
             {
-                kafkaBrokerSettingsSection.SaslUserName = environment_Variables.KAFKAUSER;
-                kafkaBrokerSettingsSection.SaslPassword = environment_Variables.KAFKAPASSWORD;
+                // Credentials only apply when the connection uses SASL. On plaintext (RELEASE), they are not sent.
+                if (kafkaBrokerSettingsSection.SecurityProtocol is Confluent.Kafka.SecurityProtocol.SaslPlaintext
+                    or Confluent.Kafka.SecurityProtocol.SaslSsl)
+                {
+                    kafkaBrokerSettingsSection.SaslUserName = environment_Variables.KAFKAUSER;
+                    kafkaBrokerSettingsSection.SaslPassword = environment_Variables.KAFKAPASSWORD;
+                }
 
                 ExtensionsHelper.ValidateOptions(kafkaBrokerSettingsSection);
                 services.AddSingleton<IOptions<FraudKafkaBrokerSettings>>(Options.Create(kafkaBrokerSettingsSection));

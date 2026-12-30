@@ -22,12 +22,11 @@ env:
   DB_HOST: "fraud-poc-project-postgres"
   DB_PORT: "5432"
   DB_NAME: "fraud_db"
-  DB_USERNAME: "therrons"
-  DB_PASSWORD: "therrons"
-  KAFKA_USER: "kafka-admin"
-  KAFKA_PASSWORD: "kafka-admin-pass"
-  API_USERNAME: "fraud-analyst"
-  API_PASSWORD: "SecurePass123!"
+  DB_PASSWORD: ""
+  KAFKA_USER: ""
+  KAFKA_PASSWORD: ""
+  API_USERNAME: ""
+  API_PASSWORD: ""
 
 containerPort: 8083
 
@@ -88,9 +87,6 @@ cors:
     - Accept
     - Origin
 
-externalSecrets:
-  enabled: false
-
 resources:
   requests:
     cpu: 100m
@@ -102,4 +98,3 @@ resources:
 serviceAccount:
   create: true
   name: fraud-poc-api-sa
-  iamRoleArn: ""
